@@ -36,6 +36,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write("results/all_runs.json", json.dumps(self.success_summary()))
         self.write("results/old.log", "old successful evidence\n")
         self.write("native_owner/results/summary.json", '{"status":"passed","old":true}\n')
+        self.write("call_module/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("model/results/summary.json", '{"old":true}\n')
         for kind in ("baseline", "fixed"):
             for suffix in ci_verify.REVIEW_SUFFIXES:
@@ -63,6 +64,7 @@ class EvidenceIsolationTests(unittest.TestCase):
     def fresh_success(self, snapshot, command, logfile):
         self.assertIn("--download-tlc", command)
         self.assertFalse((snapshot / "results").exists())
+        self.assertFalse((snapshot / "call_module/results").exists())
         self.assertFalse((snapshot / "model/results").exists())
         self.assertFalse((snapshot / "review/gemini_fixed_suite.json").exists())
         self.assertFalse((snapshot / "review/gemini_baseline_suite.json").exists())
@@ -78,6 +80,7 @@ class EvidenceIsolationTests(unittest.TestCase):
             (snapshot / layer["log"]).write_text("fresh layer output\n", encoding="utf-8")
         ci_verify.write_json(snapshot / "results/all_runs.json", self.success_summary())
         ci_verify.write_json(snapshot / "native_owner/results/summary.json", {"fresh": True})
+        ci_verify.write_json(snapshot / "call_module/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "model/results/summary.json", {"fresh": True})
         for name in ci_verify.REVIEW_OUTPUTS:
             (snapshot / name).write_text("fresh reviewer output\n", encoding="utf-8")
@@ -127,6 +130,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse(report["full_gate"])
         self.assertFalse((artifacts / "results/all_runs.json").exists())
         self.assertFalse((artifacts / "model/results/summary.json").exists())
+        self.assertFalse((artifacts / "call_module/results/summary.json").exists())
         self.assertFalse((artifacts / "review/gemini_fixed_suite.json").exists())
         self.assertEqual((artifacts / "results/first_runner.log").read_text(), "fresh failure\n")
 

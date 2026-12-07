@@ -2,17 +2,21 @@
 
 VEYRA explores one forward source traversal, direct AArch64 emission and
 independent checking of the final image. The implemented language is deliberately
-small: scalar experiments and a closed native ownership family with typed views,
-spills, cleanup and caller-pinned contracts. It is not yet a general compiler or
-an operating system.
+small: scalar experiments, a closed native ownership family with typed views,
+spills and cleanup, and a checked scalar caller importing that ownership code.
+It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The completed [R3 milestone](reports/R3_EXECUTION_REPORT.md) extends independent
-correspondence to the actual body, view/Ptr spills, helper clobbers and cleanup
-joins: 86,208 body cases and all thirteen integration layers passed locally.
-The preceding [R2 execution report](reports/R2_EXECUTION_REPORT.md) records the
-cleanup audit and continuous-verification milestone. The next step is a small
-callable module composition. Read [native_owner/CONTRACT.md](native_owner/CONTRACT.md)
+The current [R4 milestone](reports/R4_EXECUTION_REPORT.md) implements a native
+caller/callee composition with predeclared contracts, complete final-image
+checking, stack-credit preflight, ownership transfer and checked scalar addition.
+All fourteen local integration layers passed, including 1,316 composed native
+executions. GitHub Actions reruns the full gate on the published commit.
+The [R3 report](reports/R3_EXECUTION_REPORT.md) records the preceding 86,208-case
+body correspondence gate; [R2](reports/R2_EXECUTION_REPORT.md) records cleanup
+preservation and continuous verification. Read
+[call_module/CONTRACT.md](call_module/CONTRACT.md) for the new call boundary,
+[native_owner/CONTRACT.md](native_owner/CONTRACT.md)
 for the exact admitted program and environment, and
 [native_owner/BODY_PRESERVATION.md](native_owner/BODY_PRESERVATION.md) and
 [native_owner/CLEANUP_PRESERVATION.md](native_owner/CLEANUP_PRESERVATION.md) for
@@ -38,7 +42,7 @@ python3 -m venv .venv
 .venv/bin/python run_all.py --download-tlc
 ```
 
-The full runner has thirteen layers and records exits/logs in
+The full runner has fourteen layers and records exits/logs in
 `results/all_runs.json`. The official TLA+v1.7.4 JAR is hash-pinned; it and the
 Python packages are not redistributed. An existing package target may be passed
 as `--deps /path/to/test-package-target`. `--without-external` and `--without-tlc`
@@ -77,6 +81,7 @@ python native_owner/admission_tests.py
 python native_owner/emitter_tests.py --log native_owner/results/emitter_unittest.log --json native_owner/results/emitter_unittest.json
 python native_owner/run_native.py
 python native_owner/decoder_audit.py
+python call_module/tests.py
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
 ```
 
@@ -93,6 +98,11 @@ against modified source or regenerated reports.
 
 ## Implemented boundaries
 
+- The callable composition retains the owner text at its original RVA and adds
+  a 36-instruction scalar caller. The independent checker revalidates the exact
+  final prefix, checks the actual BL and caller recipe, and binds N/K/owner_B/B
+  to a caller-owned expectation. The execution oracle observes the actual call
+  and return; source comparison includes full retired arena bytes and count.
 - The body correspondence audit executes actual setup, bounds, ownership,
   view/Ptr spill/reload, helper and failure instructions up to cleanup entry.
   Its source oracle uses the initial inputs; symbolic provider bytes preserve
@@ -124,13 +134,31 @@ against modified source or regenerated reports.
 
 ## Closed scope
 
-The front end still accepts fourteen operations in one fixed order, with N=1..8,
+The owner front end still accepts fourteen operations in one fixed order, with N=1..8,
 K=16..256 in multiples of16, an overwrite literal and a public stack ceiling.
 Dynamic index/offset tests and the cleanup loop run in actual AArch64 code, but
 there is no general source CFG, register allocator or arbitrary heap ownership.
-Each main uses bank8, F=112, cleanup credit16 and E=128. Both helpers use16-byte
-frames. Every native fixture has536 text bytes,134 instructions,20 fixed-width
+Each owner entry uses bank8, F=112, cleanup credit16 and E=128. Both helpers use16-byte
+frames. Every frozen owner fixture has536 text bytes,134 instructions,20 fixed-width
 fixups and a4,632-byte internal-ABI ELF. It is not Linux-startable or bootable.
+
+The new caller accepts four source operations and four runtime arguments:
+arena/index/offset/delta. It uses bank4 F=48 and E=48+owner_B (176 bytes in the
+default example), performs one owner call, propagates owner failures1..3, and
+adds delta only on success. Addition overflow returns status4 after retirement.
+Its eleven new fixups produce a4,776-byte composed ELF with680 text bytes and170
+instructions. The imported owner remains guarded and its two helpers credited;
+this gate does not convert it to a new entry kind or admit arbitrary imports.
+
+Build the checked-in composed example with standard-library dependencies:
+
+```sh
+python -m call_module.demo --out .ci-artifacts/call-demo
+```
+
+Choose a new or empty output directory. This writes the verified internal-ABI
+ELF, manifest and verification result. Use `call_module/tests.py` for actual
+Unicorn execution; the ELF is not an operating-system executable.
 
 The caller establishes typed arena ownership, initialized buffers, live provider
 headers, valid tags, disjoint nonwrapping extents, SP/x28/return state and resident
@@ -140,9 +168,11 @@ raw arena bytes. Provider release means logical retirement while memory remains
 mapped. The priced `end_view` NOP marks a checked proof weakening, not hardware
 permission revocation.
 
-Normal execution without `expected_interface` binds arena N/K but leaves B
-explicitly unpinned; use `ExpectedInterface` when a caller relies on a particular
-ceiling. A changed valid contract is not an unsafe image under the same contract.
+The standalone owner execution API without `expected_interface` binds arena N/K
+but leaves B explicitly unpinned; use `ExpectedInterface` when a caller relies
+on a particular ceiling. The composed execution API always requires an explicit
+`ExpectedInterface(N, K, owner_B, B)`. A changed valid contract is not an unsafe
+image under the same contract.
 The external machine engine and load parser are independent implementations, while
 the concrete lifetime shadow intentionally depends on verifier-authenticated event
 locations. Source/resource comparison adds separate finite semantic evidence.
@@ -168,6 +198,9 @@ proof for this native code.
 | `REVIEW_REQUEST_R1.md`, `review/RESULTS.md`, `REVIEW_RESPONSE.md` | Follow-up review request and executed dispositions |
 | `spike/`, `ownership/`, `model/` | Earlier scalar/abstract/lifecycle experiments and regressions |
 | `IMPLEMENTATION_PLAN.md` | Ordered implementation gates and completion criteria |
+| `call_module/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Closed native import, scalar caller, whole-image checking and interface binding |
+| `call_module/execution.py`, `oracle.py`, `tests.py`, `demo.py` | Actual call/return observations, source comparison, mutation corpus and example build |
+| `reports/R4_EXECUTION_REPORT.md` | Executed caller/callee composition milestone |
 | `reports/R3_EXECUTION_REPORT.md` | Executed body/view/Ptr correspondence and cleanup-join milestone |
 | `reports/R2_EXECUTION_REPORT.md` | Executed cleanup-preservation and CI milestone |
 | `tools/ci_verify.py`, `.github/workflows/verify.yml` | Isolated full-suite execution and fresh CI artifacts |

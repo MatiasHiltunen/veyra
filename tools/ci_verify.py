@@ -21,7 +21,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIRS = ("results", "native_owner/results", "model/results")
+RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "model/results")
 REVIEW_SUFFIXES = (".json", ".raw.json", ".supplement.json", ".stderr.txt")
 REVIEW_OUTPUTS = tuple("review/gemini_fixed_suite" + suffix for suffix in REVIEW_SUFFIXES)
 EXCLUDED_PATHS = set(RESULT_DIRS) | {

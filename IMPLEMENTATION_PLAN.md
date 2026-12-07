@@ -21,64 +21,49 @@ body cases and the existing external execution and lifecycle gates. The
 the conditional proof boundary. Published commits receive the same full gate
 through GitHub Actions.
 
-## R3 — completed: body correspondence and cleanup-entry establishment
+## R4 — closed callable composition
 
-R3 extends the independent correspondence boundary from the checked prologue's
-exit through the actual main body and its three cold failure paths. It covers
-view/Ptr spills and reloads, immutable offset versions, helper clobbers, view
-termination, put, and the offset-failure release. The target endpoint is the
-cleanup entry already audited in R2.
-
-The audit must establish the actual cleanup-entry values and rights. It cannot
-seed x19/x20 with their intended roles, restore a lost pointer from metadata, or
-replace a callee's executed effects with a declared helper summary.
+R4 adds one scalar caller importing the existing native-owner implementation.
+The caller and imported implementation execute in one checked final image.
+The shared contract is [call_module/CONTRACT.md](call_module/CONTRACT.md).
+This step does not introduce a general linker, credited-entry conversion,
+source-body replay or reusable certificates.
 
 ### Deliverables
 
-1. **Actual body execution.** Start with the prologue-established stack/context
-   and x0/x1/x2 input contract. Execute native setup, tag/payload commits,
-   guards, pointer arithmetic, spills, real helpers and failure edges. Reuse
-   the independent instruction semantics without importing production resource
-   transfers or helper summaries.
-2. **Separate source oracle.** Determine success/index/empty/offset outcomes
-   from the initial source inputs. Compare the selected read, result, status,
-   retirement count, memory effects, preserved context and cleanup-entry state
-   against actual execution.
-3. **Typed locations and lifetime weakening.** Track live view pieces and
-   pointer versions in registers and homes. An ended view invalidates matching
-   authority while leaving stored bits unchanged. Explicit frozen proof markers
-   may remove authority; they cannot create ownership, initialization or access
-   permission. The actual marker instruction/entry conditions must be checked.
-4. **Byte-accurate read identity.** Represent initialized provider bytes
-   symbolically and include every valid byte offset, including unaligned reads,
-   for each N/K shape and valid selected index. Invalid 64-bit inputs are sampled
-   at disclosed boundaries; finite samples are not a proof over all u64 values.
-5. **Mutation and composition evidence.** Wrong homes/versions, missing reloads,
-   stale view use, bypassed weakening, helper corruption, incorrect failure
-   precedence and skipped release must fail through actual executed effects.
-   Positive controls demonstrate semantic evaluation beyond exact templates.
-   Check the body endpoint against R2's cleanup-entry premises without silently
-   resetting state.
-6. **Continuous regression.** Add a mandatory thirteenth layer and retain fresh
-   isolated evidence. Existing cleanup, execution, decoder and lifecycle gates
-   must continue to pass.
+1. **Declared call boundary.** N/K/owner_B, caller credit and caller ceiling
+   precede the body. The caller has bank4 F=48, C=owner_B and E=F+C. Its actual
+   preflight happens before all stores, retaining the callee ceiling at BL.
+2. **Direct emission and native import.** Consume the four caller operations
+   once, append 36 AArch64 instructions to the unchanged 536-byte owner prefix,
+   and patch eleven typed fields. Imported source is never recompiled to discover
+   its interface or implementation.
+3. **Whole-image checking.** Validate the final container, freshly check the
+   exact final owner prefix in the restricted canonical projection, and verify
+   local branch/helper closure. Bind that export to the import, then check the
+   caller. An independent ExpectedInterface also pins the outer caller contract.
+4. **Ownership and arithmetic outcomes.** Transfer the entire typed arena at the
+   actual BL. Propagate owner failures1..3 unchanged. After owner success, add
+   entry x3 with checked u64 overflow; overflow4 preserves the retirement count
+   and occurs after all arena resources have retired.
+5. **Executable evidence.** Compare native outputs and complete arena bytes with
+   the independently evaluated caller and owner source. Observe the actual BL,
+   return, preserved context and retirement state. Mutate final imported bytes,
+   targets, credit, flags, status/count and frame/return behavior.
+6. **Continuous regression.** Require the new composition layer alongside all
+   thirteen preceding layers. Keep fresh source hashes, reports and logs separate
+   from historical imported evidence.
 
-### Completion criteria met locally
+### Acceptance gate
 
-- Every declared body case passes for the unmodified artifacts.
-- Required mutations produce the specified semantic failures; positive controls
-  pass without relying on candidate template admission.
-- The independent audit's tests pass, and the complete runner passes all thirteen
-  layers with external execution and TLC enabled.
-- CI rejects incomplete/skipped summaries, altered inputs and mixed old/new
-  evidence. Its own tests cover those failure modes.
-- Source, tests, instructions and a concise executed report are published
-  together. The GitHub workflow result is checked on the published commit.
-
-This is a test-only preservation model for a closed subset. It does not prove
-the Python verifier sound, the decoder complete, or all AArch64 instructions
-faithful to the architecture. Existing external execution remains complementary
-evidence. Production emission and checking retain standard-library dependencies.
+All sixteen composition tests and the complete fourteen-layer isolated run
+passed, with external execution and TLC enabled. Evidence includes 128 compiled
+shapes, 43 rejected actual-byte/container/import mutations, exact-type/interface
+regressions and 1,316 native differential cases. Copied inputs stayed unchanged
+and the fresh artifact inventory verified. The published commit receives the
+same mandatory full gate through GitHub Actions. The
+[R4 execution report](reports/R4_EXECUTION_REPORT.md) records completed local
+integration evidence and the remaining boundary.
 
 ## Subsequent milestones
 
@@ -89,17 +74,17 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | --- | --- | --- | --- |
 | 1 — complete | Independent cleanup preservation audit and full CI | R2 base/step/exit obligations, semantic mutants and green CI | Maintain as a regression gate |
 | 2 — complete | Extend correspondence to view/Ptr spill/reload, helper clobbers and all cleanup joins | R3's 86,208 body cases, 53 principal semantic mutants, equivalence and lifetime controls, and full CI | Maintain the fixed authority and annotation boundaries as regression premises |
-| 3 — next | Integrate the existing scalar and native-owner slices into a small callable module interface | Guarded/credited call admission, caller-pinned contracts, precise failure and cleanup behavior, source/native differential results | Restrict admitted call shapes; retain full-image validation |
-| 4 | Produce the first independently checked single-CPU freestanding artifact | Explicit boot contract, helper closure, stack/floor establishment and pinned QEMU launch evidence | Keep hosted/internal-ABI execution if the boot boundary is incomplete |
+| 3 — complete | One checked scalar caller around the native-owner import | R4 final-prefix verification, predeclared stack/interface binding, 1,316 native differential cases and full integration | Keep the call recipe and owner representation closed; retain full-image checking |
+| 4 — next | Produce the first independently checked single-CPU freestanding artifact | Explicit boot contract, helper closure, stack/floor establishment and pinned QEMU launch evidence | Keep hosted/internal-ABI execution if the boot boundary is incomplete |
 | 5 | Refine the finite lifecycle model to actual entry/resume and revocation code | Instruction-level adapter validation plus one-/four-CPU tests and model interleavings | Keep the first demonstrator single-CPU; do not infer SMP safety from an abstract model |
 | 6 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 3 should begin with one closed caller/callee composition: declare the
-interface and stack/effect requirements before either body, emit the direct call
-and typed relocation without replay, and validate both actual implementations
-and their boundary. Its first executable oracle must cover success, failure and
-cleanup transfer, plus mutations of the callee contract, target and stack demand.
-Retain full-image checking and the existing narrow ownership representation.
+Step 4 must begin by pinning the actual launch state, loader layout, boot-stage
+helper availability and the register-only establishment of stack/floor before
+ordinary checked entry. The current composed ELF remains an internal-ABI test
+artifact, not a Linux process or boot image. Native boot evidence must include
+a real launch and an independently checked entry contract; the abstract lifecycle
+model cannot supply those observations.
 
 General closures, arbitrary owner containers, concurrent DMA, hostile device
 confinement, reusable certificates and optimizing IR remain outside that step.

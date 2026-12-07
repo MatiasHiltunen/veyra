@@ -1,0 +1,10 @@
+veyra-call-spike 1
+# Runtime x3 is added only after the owner call succeeds and retires the arena.
+import owner slots 8 bytes 64 ceiling 128
+declare main bank4 cleanup_credit 128 ceiling 176
+fn main
+carry delta arg3
+call owner
+add_result delta
+return
+end

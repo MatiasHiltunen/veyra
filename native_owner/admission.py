@@ -10,7 +10,10 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 
-from checker import verify_image
+if __package__:
+    from .checker import verify_image
+else:
+    from checker import verify_image
 
 
 @dataclass(frozen=True)

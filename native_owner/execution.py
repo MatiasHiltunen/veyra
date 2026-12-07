@@ -12,15 +12,38 @@ import struct
 from types import MappingProxyType
 from typing import Mapping
 
-from admission import ExpectedInterface, _exported_interface, verify_for_interface
-from checker import verify_image
-from oracle import admit,MAX,AdmissionError
+if __package__:
+    from .admission import ExpectedInterface, _exported_interface, verify_for_interface
+    from .checker import verify_image
+    from .oracle import admit, MAX, AdmissionError
+else:
+    from admission import ExpectedInterface, _exported_interface, verify_for_interface
+    from checker import verify_image
+    from oracle import admit, MAX, AdmissionError
 
 
 @dataclass(frozen=True)
 class _ShadowMap:
     labels: Mapping[str,int]
     functions: Mapping[str,tuple[int,int]]
+
+
+@dataclass(frozen=True)
+class _CallerContext:
+    """Private, verifier-derived context for the closed R4 outer caller.
+
+    Only the composed public execution API constructs this after whole-image
+    verification and independent interface binding. No flag disables admission
+    or the existing owner lifetime observer.
+    """
+    delta: int
+    entry_abort: int
+    call_pc: int
+    target: int
+    return_pc: int
+    caller_frame: int
+    retained_credit: int
+    owner_abort: int
 
 
 def _freeze_shadow(verdict):
@@ -142,7 +165,7 @@ def admit_layout(a,segments,bias,stack_base,top,sentinel):
             if not (hi<=olo or ohi<=lo):raise AdmissionError(kind+' overlaps '+other)
 
 
-def _execute_with_shadow(elf,a,index,offset,extent,bias,exported,shadow,provenance):
+def _execute_with_shadow(elf,a,index,offset,extent,bias,exported,shadow,provenance,*,caller=None):
     """Private runtime; both public callers obtain shadow through verification."""
     if (type(a.n)is not int or type(a.k)is not int or
             (a.n,a.k)!=(exported.N,exported.K)):
@@ -152,6 +175,11 @@ def _execute_with_shadow(elf,a,index,offset,extent,bias,exported,shadow,provenan
     if type(offset)is not int or not 0<=offset<=MAX:raise AdmissionError('offset must be an exact u64 int')
     if type(extent)is not int or not 0<=extent<=0x400000 or extent%16:
         raise AdmissionError('stack extent must be an aligned exact int within the test stack')
+    if caller is not None:
+        if type(caller) is not _CallerContext:
+            raise AdmissionError('invalid private caller context')
+        if type(caller.delta) is not int or not 0<=caller.delta<=MAX:
+            raise AdmissionError('delta must be an exact u64 int')
     entry,segs=loadmap(elf)
     stack_base=0x40000000;stack_size=0x400000;top=stack_base+stack_size;floor=top-extent
     sentinel=0x60000000
@@ -172,6 +200,8 @@ def _execute_with_shadow(elf,a,index,offset,extent,bias,exported,shadow,provenan
     regs=[getattr(arm,f'UC_ARM64_REG_X{i}') for i in range(31)]
     initial=[0x12340000+i for i in range(31)]
     initial[0:3]=[a.base,index,offset]
+    if caller is not None:
+        initial[3]=caller.delta
     initial[28:31]=[floor,0x2929292929292929,sentinel]
     for reg,value in zip(regs,initial):engine.reg_write(reg,value)
     engine.reg_write(arm.UC_ARM64_REG_SP,top)
@@ -179,8 +209,12 @@ def _execute_with_shadow(elf,a,index,offset,extent,bias,exported,shadow,provenan
     labels=shadow.labels
     release_pc=bias+shadow.functions['release'][0]
     release_ret_pc=bias+shadow.functions['release'][1]-4
-    stack_abort=bias+labels['stack_abort']
+    stack_abort=bias+(labels['stack_abort'] if caller is None else caller.entry_abort)
     stats={'instructions':0,'stack_writes':0,'arena_writes':0,'buffer_reads':0,'release_entries':[],'empty_payload_reads':0}
+    call_phase='before'
+    if caller is not None:
+        stats['call_boundary']={'entries':0,'returns':0,'caller_frame':caller.caller_frame,
+                                'retained_credit':caller.retained_credit,'minimum_sp':top}
     written=set();errors=[]
     lifetime={'view':None,'retirement':None}
 
@@ -191,10 +225,55 @@ def _execute_with_shadow(elf,a,index,offset,extent,bias,exported,shadow,provenan
         engine.emu_stop()
 
     def code(uc,address,size,data):
+        nonlocal call_phase
         stats['instructions']+=1
         if uc.reg_read(regs[28])!=floor:error('x28 changed');return
         sp=uc.reg_read(arm.UC_ARM64_REG_SP)
         if not floor<=sp<=top or sp%16:error('stack extent/alignment');return
+        if caller is not None:
+            boundary=stats['call_boundary']
+            boundary['minimum_sp']=min(boundary['minimum_sp'],sp)
+            if address==bias+caller.owner_abort:
+                error('inner owner stack abort after admitted outer preflight');return
+            if address==bias+caller.call_pc:
+                if call_phase!='before':error('owner resource transferred more than once');return
+                if (sp!=top-caller.caller_frame or sp-floor<caller.retained_credit or
+                    uc.reg_read(regs[29])!=top-16):
+                    error('caller lacks actual frame/retained call credit');return
+                if [uc.reg_read(regs[i]) for i in range(3)]!=[a.base,index,offset]:
+                    error('caller changed original owner arguments');return
+                if uc.reg_read(regs[19])!=caller.delta:
+                    error('caller lost original scalar input');return
+                if bytes(uc.mem_read(a.base,a.extent))!=a.data:
+                    error('caller changed arena before ownership transfer');return
+                call_phase='at_call'
+            if address==bias+caller.target:
+                if call_phase!='at_call' or uc.reg_read(regs[30])!=bias+caller.return_pc:
+                    error('owner entry lacks the checked actual BL edge');return
+                call_phase='inside'
+                boundary['entries']+=1
+            if address==bias+caller.return_pc:
+                if call_phase!='inside':error('owner returned without its unique call');return
+                if (sp!=top-caller.caller_frame or uc.reg_read(regs[29])!=top-16 or
+                    uc.reg_read(regs[30])!=bias+caller.return_pc):
+                    error('owner returned with wrong SP/FP/LR');return
+                for reg in [18]+list(range(19,29)):
+                    expected=caller.delta if reg==19 else initial[reg]
+                    if uc.reg_read(regs[reg])!=expected:
+                        error('owner clobbered caller-preserved register x'+str(reg));return
+                result,status,count=(uc.reg_read(regs[i]) for i in range(3))
+                if status not in (0,1,2,3) or (status and result!=0) or count!=admission['buffer_owners']:
+                    error('owner returned invalid result/status/retirement count');return
+                if lifetime['view'] is not None or lifetime['retirement'] is not None:
+                    error('owner return retains live view/retirement');return
+                if word(a.base)!=0 or word(a.base+8)!=1 or any(word(a.base+16+16*i) for i in range(a.n)):
+                    error('owner return did not retire the all-empty array');return
+                for pointer in admission['owner_pointers']:
+                    if word(pointer-16)!=0 or word(pointer-8)!=1:
+                        error('owner return retains a live buffer obligation');return
+                boundary.update(returns=boundary['returns']+1,owner_result=result,
+                                owner_status=status,owner_released=count)
+                call_phase='returned'
         if address==bias+labels['view']:
             pointer=uc.reg_read(regs[21])
             if pointer not in admission['owner_pointers'] or word(pointer-16)!=1:
@@ -296,9 +375,13 @@ def _execute_with_shadow(elf,a,index,offset,extent,bias,exported,shadow,provenan
     final=bytes(engine.mem_read(a.base,a.extent))
     if terminal:
         assert stats['stack_writes']==stats['arena_writes']==0 and final==a.data
+        if caller is not None:
+            assert call_phase=='before' and stats['call_boundary']['entries']==0
         return {'status':'stack_abort','result':None,'failure':None,'released':0,'data':final,'stats':stats,
                 'provenance':dict(provenance)}
     assert engine.reg_read(arm.UC_ARM64_REG_PC)==sentinel,'bad return/step limit'
+    if caller is not None:
+        assert call_phase=='returned' and stats['call_boundary']['entries']==stats['call_boundary']['returns']==1
     assert lifetime['view'] is None and lifetime['retirement'] is None
     assert engine.reg_read(arm.UC_ARM64_REG_SP)==top
     for i in [18]+list(range(19,31)):
