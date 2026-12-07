@@ -1,3 +1,5 @@
 /.venv/
 __pycache__/
 *.py[cod]
+/.ci-artifacts/
+/native_owner/results/cleanup_preservation.json

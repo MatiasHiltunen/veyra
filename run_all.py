@@ -10,6 +10,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+# Also consumed by the isolated CI runner. A successful full gate must contain
+# this exact ordered set, with no skipped layers or missing late-stage evidence.
+EXPECTED_LAYERS = (
+    'emitter_unittest', 'checker_unittest', 'ownership', 'native',
+    'native_owner_emitter', 'native_owner_checker',
+    'native_owner_cleanup_preservation', 'native_owner_admission',
+    'native_owner_execution', 'native_owner_decoder_audit',
+    'native_owner_gemini_cases', 'model',
+)
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -32,6 +42,7 @@ def main():
         ('native', ['run_experiments.py'] + (['--no-external'] if args.without_external else [])),
         ('native_owner_emitter', ['native_owner/emitter_tests.py', '--log', str(native_results/'emitter_unittest.log'), '--json', str(native_results/'emitter_unittest.json')]),
         ('native_owner_checker', ['native_owner/checker_tests.py']),
+        ('native_owner_cleanup_preservation', ['native_owner/cleanup_preservation_tests.py']),
         ('native_owner_admission', ['native_owner/admission_tests.py']),
         ('native_owner_execution', None if args.without_external else ['native_owner/run_native.py']),
         ('native_owner_decoder_audit', None if args.without_external else ['native_owner/decoder_audit.py']),
@@ -40,6 +51,8 @@ def main():
           '--output', str(ROOT/'review/gemini_fixed_suite.json')]),
         ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
     ]
+    if tuple(name for name, _ in commands) != EXPECTED_LAYERS:
+        raise RuntimeError('runner commands and declared full-gate layers disagree')
     report = {'python': platform.python_version(), 'platform': platform.platform(),
               'external_execution_requested': not args.without_external,
               'tlc_requested': not args.without_tlc, 'layers': []}
@@ -62,7 +75,7 @@ def main():
             (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
             return proc.returncode
     report['status'] = 'passed'
-    report['scope'] = 'Scalar native and closed typed-arena native ownership integration, abstract rule tests and finite protocol models; no general allocator, native OS or soundness theorem.'
+    report['scope'] = 'Scalar native and closed typed-arena native ownership integration, decoded cleanup preservation audit, abstract rule tests and finite protocol models; no general allocator, native OS or soundness theorem.'
     (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
     return 0
 

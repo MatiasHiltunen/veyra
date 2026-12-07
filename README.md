@@ -1,16 +1,26 @@
-# VEYRA — native ownership R1
+# VEYRA — direct native compilation experiments
 
-**7 December 2026.** This revision implements and executes the follow-up to
-Gemini's NO-01–NO-06 code review. The published twelve source/ELF/manifest fixtures
-remain unchanged. The checker now derives resource transitions from decoded
-instructions; numeric manifest authority is strictly typed; caller-interface
-binding and normal/rejected-probe execution are explicit APIs.
+VEYRA explores one forward source traversal, direct AArch64 emission and
+independent checking of the final image. The implemented language is deliberately
+small: scalar experiments and a closed native ownership family with typed views,
+spills, cleanup and caller-pinned contracts. It is not yet a general compiler or
+an operating system.
 
-Read `EXECUTION_REPORT.md` for current executed evidence and limitations,
-`REVIEW_RESPONSE.md` for the finding dispositions, and
-`native_owner/CONTRACT.md` for the exact admitted program and environment.
-`PRE_REVIEW_EXECUTION_REPORT.md`, `BASELINE_EXECUTION_REPORT.md` and `PATCH.md`
-are historical reports, not descriptions of the revised checker.
+The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
+Its first milestone adds an independent decoded cleanup preservation audit and
+continuous verification; [the R2 execution report](reports/R2_EXECUTION_REPORT.md)
+records the completed local integration run. Read [native_owner/CONTRACT.md](native_owner/CONTRACT.md)
+for the exact admitted program and environment, and
+[native_owner/CLEANUP_PRESERVATION.md](native_owner/CLEANUP_PRESERVATION.md) for
+the new audit's assumptions and limits.
+
+Native ownership R1 implemented Gemini's NO-01–NO-06 follow-up. Its twelve frozen
+source/ELF/manifest fixtures remain regression inputs. The checker derives
+resource transitions from decoded instructions, numeric manifest authority is
+strictly typed, and caller binding and rejected-image diagnostic execution are
+explicit APIs. [EXECUTION_REPORT.md](EXECUTION_REPORT.md) and
+[REVIEW_RESPONSE.md](REVIEW_RESPONSE.md) record that historical checkpoint;
+earlier reports retain their original scope and observations.
 
 ## Reproduce
 
@@ -24,16 +34,40 @@ python3 -m venv .venv
 .venv/bin/python run_all.py --download-tlc
 ```
 
-The full runner has eleven layers and records exits/logs in
+The full runner has twelve layers and records exits/logs in
 `results/all_runs.json`. The official TLA+v1.7.4 JAR is hash-pinned; it and the
 Python packages are not redistributed. An existing package target may be passed
 as `--deps /path/to/test-package-target`. `--without-external` and `--without-tlc`
 explicitly skip evidence and do not reproduce the full recorded run.
 
+For a complete run that leaves historical tracked results untouched:
+
+```sh
+.venv/bin/python tools/ci_verify.py --artifacts .ci-artifacts/local-run
+```
+
+Choose a new or empty artifact directory for each run. This wrapper copies the
+current working tree to a temporary directory, removes historical generated
+outputs there, runs every layer, and records the input hashes, actual dependency
+versions, logs and artifact checksums. It requires external execution and TLC,
+rejects skipped or missing layers, and checks that tests did not alter inputs.
+Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
+the hash-pinned JAR. The ordinary `run_all.py` command above writes results in
+place and therefore changes the historical result files in a checkout.
+
+GitHub Actions runs the isolated full gate on pushes to `main`, pull requests
+and manual dispatch. The workflow uploads fresh evidence even on failure; it
+does not commit regenerated logs. Its wrapper regressions can be run separately:
+
+```sh
+python tools/ci_verify_tests.py
+```
+
 Individual relevant commands:
 
 ```sh
 python native_owner/checker_tests.py
+python native_owner/cleanup_preservation_tests.py
 python native_owner/admission_tests.py
 python native_owner/emitter_tests.py --log native_owner/results/emitter_unittest.log --json native_owner/results/emitter_unittest.json
 python native_owner/run_native.py
@@ -46,11 +80,19 @@ retained to preserve authorship; locally executed before/after records are
 separate under `review/`. Reproducing the baseline requires the original code
 archive; `--target-root` points to that extracted snapshot and does not modify it.
 
-Run `sha256sum -c SHA256SUMS` before modifying or rerunning the delivered archive.
-Reruns rewrite logs/results; the inventory then describes the delivered snapshot,
-not the new run.
+The root `SHA256SUMS` belongs to the R1 archive/import at commit
+`7ec64033e16f9b35e8e4503ad0de270beef32232`. It verifies that historical snapshot,
+not later `main` revisions. Each isolated run produces a new artifact inventory;
+Git records the evolving source. Do not use the historical inventory as a check
+against modified source or regenerated reports.
 
-## What changed
+## Implemented boundaries
+
+- The cleanup preservation audit independently executes actual decoded loop and
+  helper instructions and compares them with a separate cleanup transition. Its
+  cutpoint and symbolic-memory premises are explicit. Rejected candidate bytes
+  are used to test mutation sensitivity; reference labels supply boundaries,
+  never memory or resource effects.
 
 - `native_flow.py` consumes actual decoded operands and branches, tracks value
   provenance and rights, derives helper effects, checks all four cleanup joins,
@@ -105,6 +147,7 @@ proof for this native code.
 | --- | --- |
 | `native_owner/CONTRACT.md`, `CHECKER.md`, `ADMISSION.md`, `EMITTER.md` | Contract, derivation and API boundaries |
 | `native_owner/checker.py`, `native_flow.py` | Independent final-image and decoded resource analysis |
+| `native_owner/cleanup_preservation.py`, `cleanup_preservation_tests.py` | Independent cleanup instruction model, local correspondence obligations and mutations |
 | `native_owner/admission.py`, `execution.py`, `oracle.py` | Caller binding, external machine/shadow and independent source evaluator |
 | `native_owner/emitter.py`, `examples/` | Streaming direct emitter and unchanged frozen artifacts |
 | `native_owner/*_tests.py`, `run_native.py`, `decoder_audit.py`, `results/` | Executable regressions and evidence |
@@ -112,7 +155,10 @@ proof for this native code.
 | `review/original_uninspected/`, `review/revised_checker/` | Complete indexed text parts under18,000UTF-8bytes each |
 | `REVIEW_REQUEST_R1.md`, `review/RESULTS.md`, `REVIEW_RESPONSE.md` | Follow-up review request and executed dispositions |
 | `spike/`, `ownership/`, `model/` | Earlier scalar/abstract/lifecycle experiments and regressions |
-| `EXECUTION_REPORT.md`, `SHA256SUMS` | Current evidence and delivered inventory |
+| `IMPLEMENTATION_PLAN.md` | Ordered implementation gates and completion criteria |
+| `reports/R2_EXECUTION_REPORT.md` | Executed cleanup-preservation and CI milestone |
+| `tools/ci_verify.py`, `.github/workflows/verify.yml` | Isolated full-suite execution and fresh CI artifacts |
+| `EXECUTION_REPORT.md`, `SHA256SUMS` | Historical R1 execution report and archive inventory |
 
 Use the bounded text parts individually for Gemini's limited environment. The
 original packet contains the previously missing decoder/execution/oracle/source/
