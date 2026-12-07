@@ -7,12 +7,16 @@ spills, cleanup and caller-pinned contracts. It is not yet a general compiler or
 an operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-Its first milestone adds an independent decoded cleanup preservation audit and
-continuous verification; [the R2 execution report](reports/R2_EXECUTION_REPORT.md)
-records the completed local integration run. Read [native_owner/CONTRACT.md](native_owner/CONTRACT.md)
+The completed [R3 milestone](reports/R3_EXECUTION_REPORT.md) extends independent
+correspondence to the actual body, view/Ptr spills, helper clobbers and cleanup
+joins: 86,208 body cases and all thirteen integration layers passed locally.
+The preceding [R2 execution report](reports/R2_EXECUTION_REPORT.md) records the
+cleanup audit and continuous-verification milestone. The next step is a small
+callable module composition. Read [native_owner/CONTRACT.md](native_owner/CONTRACT.md)
 for the exact admitted program and environment, and
+[native_owner/BODY_PRESERVATION.md](native_owner/BODY_PRESERVATION.md) and
 [native_owner/CLEANUP_PRESERVATION.md](native_owner/CLEANUP_PRESERVATION.md) for
-the new audit's assumptions and limits.
+the audits' assumptions and limits.
 
 Native ownership R1 implemented Gemini's NO-01–NO-06 follow-up. Its twelve frozen
 source/ELF/manifest fixtures remain regression inputs. The checker derives
@@ -34,7 +38,7 @@ python3 -m venv .venv
 .venv/bin/python run_all.py --download-tlc
 ```
 
-The full runner has twelve layers and records exits/logs in
+The full runner has thirteen layers and records exits/logs in
 `results/all_runs.json`. The official TLA+v1.7.4 JAR is hash-pinned; it and the
 Python packages are not redistributed. An existing package target may be passed
 as `--deps /path/to/test-package-target`. `--without-external` and `--without-tlc`
@@ -67,6 +71,7 @@ Individual relevant commands:
 
 ```sh
 python native_owner/checker_tests.py
+python native_owner/body_preservation_tests.py
 python native_owner/cleanup_preservation_tests.py
 python native_owner/admission_tests.py
 python native_owner/emitter_tests.py --log native_owner/results/emitter_unittest.log --json native_owner/results/emitter_unittest.json
@@ -88,6 +93,12 @@ against modified source or regenerated reports.
 
 ## Implemented boundaries
 
+- The body correspondence audit executes actual setup, bounds, ownership,
+  view/Ptr spill/reload, helper and failure instructions up to cleanup entry.
+  Its source oracle uses the initial inputs; symbolic provider bytes preserve
+  read identity at unaligned offsets. View creation requires an existing owner;
+  frozen end/abort markers only weaken authority. Candidate labels cannot
+  replace those annotations.
 - The cleanup preservation audit independently executes actual decoded loop and
   helper instructions and compares them with a separate cleanup transition. Its
   cutpoint and symbolic-memory premises are explicit. Rejected candidate bytes
@@ -147,6 +158,7 @@ proof for this native code.
 | --- | --- |
 | `native_owner/CONTRACT.md`, `CHECKER.md`, `ADMISSION.md`, `EMITTER.md` | Contract, derivation and API boundaries |
 | `native_owner/checker.py`, `native_flow.py` | Independent final-image and decoded resource analysis |
+| `native_owner/body_preservation.py`, `body_preservation_tests.py` | Body/source correspondence, view/Ptr lifetime and cleanup-join evidence |
 | `native_owner/cleanup_preservation.py`, `cleanup_preservation_tests.py` | Independent cleanup instruction model, local correspondence obligations and mutations |
 | `native_owner/admission.py`, `execution.py`, `oracle.py` | Caller binding, external machine/shadow and independent source evaluator |
 | `native_owner/emitter.py`, `examples/` | Streaming direct emitter and unchanged frozen artifacts |
@@ -156,6 +168,7 @@ proof for this native code.
 | `REVIEW_REQUEST_R1.md`, `review/RESULTS.md`, `REVIEW_RESPONSE.md` | Follow-up review request and executed dispositions |
 | `spike/`, `ownership/`, `model/` | Earlier scalar/abstract/lifecycle experiments and regressions |
 | `IMPLEMENTATION_PLAN.md` | Ordered implementation gates and completion criteria |
+| `reports/R3_EXECUTION_REPORT.md` | Executed body/view/Ptr correspondence and cleanup-join milestone |
 | `reports/R2_EXECUTION_REPORT.md` | Executed cleanup-preservation and CI milestone |
 | `tools/ci_verify.py`, `.github/workflows/verify.yml` | Isolated full-suite execution and fresh CI artifacts |
 | `EXECUTION_REPORT.md`, `SHA256SUMS` | Historical R1 execution report and archive inventory |

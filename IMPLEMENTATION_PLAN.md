@@ -6,58 +6,74 @@ implementation and reproducible gates. The RFC's one forward source traversal,
 direct AArch64 emission, closed recipe catalogue and independent final-image
 checking remain constraints on every step below.
 
-## Current milestone: cleanup preservation and continuous verification
+## Completed foundation
 
-**Implemented; complete local integration gate passed.** See
-[the R2 execution report](reports/R2_EXECUTION_REPORT.md). Subsequent steps below
-remain planned work, and published-commit CI results are recorded by GitHub.
+R1 coupled resource checking to decoded instructions, tightened manifest types
+and bound execution to verified interfaces. R2 added the independent cleanup
+preservation audit and continuous verification, published in
+`b48b7faf8c4f258ca25c773cec7675e52e3353b0`. Its local and GitHub full gates passed;
+[the R2 report](reports/R2_EXECUTION_REPORT.md) records its exact scope.
 
-The next assurance gap is the correspondence between the native checker's
-resource transitions and the machine instructions implementing them. R1 made
-those transitions depend on decoded operands. Its unit tests, mutation corpus
-and Unicorn executions do not constitute a preservation theorem.
+R3 now adds independent body correspondence and cleanup-entry establishment.
+Its complete local integration run passed all thirteen layers, including 86,208
+body cases and the existing external execution and lifecycle gates. The
+[R3 report](reports/R3_EXECUTION_REPORT.md) records the executed evidence and
+the conditional proof boundary. Published commits receive the same full gate
+through GitHub Actions.
 
-This milestone adds an independent, executable preservation audit for the
-cleanup loop's induction obligations. It is intentionally small enough to read
-and challenge before extending the source language.
+## R3 — completed: body correspondence and cleanup-entry establishment
+
+R3 extends the independent correspondence boundary from the checked prologue's
+exit through the actual main body and its three cold failure paths. It covers
+view/Ptr spills and reloads, immutable offset versions, helper clobbers, view
+termination, put, and the offset-failure release. The target endpoint is the
+cleanup entry already audited in R2.
+
+The audit must establish the actual cleanup-entry values and rights. It cannot
+seed x19/x20 with their intended roles, restore a lost pointer from metadata, or
+replace a callee's executed effects with a declared helper summary.
 
 ### Deliverables
 
-1. **Independent decoded cleanup execution.** Decode the actual candidate
-   instructions and execute their registers, addresses, memory effects, branches,
-   calls and release-helper frame. Use a verified reference only to establish
-   the interface and audit cutpoints. Never obtain a release effect from a
-   helper name or a label.
-2. **A separate cleanup specification.** Compare initialization, Empty and Full
-   steps, and the all-empty exit with the source-level cleanup transition.
-   Check tag-clear-before-release, provider retirement, untouched memory,
-   cursor/count progress, preserved context and returned result/status/count.
-3. **Finite control coverage with symbolic data.** Cover all admitted N/K
-   shapes and stated cutpoint index/count/tag combinations. Keep untouched data
-   and preserved values symbolic. State the disjointness, nonwrapping,
-   typed-input and instruction-model assumptions explicitly.
-4. **Mutation sensitivity.** Execute rejected candidate bytes against frozen
-   reference cutpoints. Missing release, wrong address/count/branch, bad helper
-   restoration and safe-but-wrong returns must produce specific witnesses.
-   A semantically equivalent encoding must still pass. An unsupported
-   instruction alone does not count as a correspondence witness.
-5. **Full CI and fresh evidence.** Run the twelve-layer gate on pushes and pull
-   requests with pinned test dependencies and TLC. Execute in a temporary
-   snapshot, clear historical output there, record the tested source hashes and
-   environment, and upload only fresh reports. Preserve the R1 evidence as a
-   historical checkpoint.
+1. **Actual body execution.** Start with the prologue-established stack/context
+   and x0/x1/x2 input contract. Execute native setup, tag/payload commits,
+   guards, pointer arithmetic, spills, real helpers and failure edges. Reuse
+   the independent instruction semantics without importing production resource
+   transfers or helper summaries.
+2. **Separate source oracle.** Determine success/index/empty/offset outcomes
+   from the initial source inputs. Compare the selected read, result, status,
+   retirement count, memory effects, preserved context and cleanup-entry state
+   against actual execution.
+3. **Typed locations and lifetime weakening.** Track live view pieces and
+   pointer versions in registers and homes. An ended view invalidates matching
+   authority while leaving stored bits unchanged. Explicit frozen proof markers
+   may remove authority; they cannot create ownership, initialization or access
+   permission. The actual marker instruction/entry conditions must be checked.
+4. **Byte-accurate read identity.** Represent initialized provider bytes
+   symbolically and include every valid byte offset, including unaligned reads,
+   for each N/K shape and valid selected index. Invalid 64-bit inputs are sampled
+   at disclosed boundaries; finite samples are not a proof over all u64 values.
+5. **Mutation and composition evidence.** Wrong homes/versions, missing reloads,
+   stale view use, bypassed weakening, helper corruption, incorrect failure
+   precedence and skipped release must fail through actual executed effects.
+   Positive controls demonstrate semantic evaluation beyond exact templates.
+   Check the body endpoint against R2's cleanup-entry premises without silently
+   resetting state.
+6. **Continuous regression.** Add a mandatory thirteenth layer and retain fresh
+   isolated evidence. Existing cleanup, execution, decoder and lifecycle gates
+   must continue to pass.
 
-### Completion criteria
+### Completion criteria met locally
 
-- Every declared cleanup obligation passes for the unmodified artifacts.
+- Every declared body case passes for the unmodified artifacts.
 - Required mutations produce the specified semantic failures; positive controls
   pass without relying on candidate template admission.
-- The independent audit's tests pass, and the complete runner passes all twelve
+- The independent audit's tests pass, and the complete runner passes all thirteen
   layers with external execution and TLC enabled.
 - CI rejects incomplete/skipped summaries, altered inputs and mixed old/new
   evidence. Its own tests cover those failure modes.
-- Source, tests, instructions and a concise executed report are committed and
-  published. The GitHub workflow run is checked when the integration exposes it.
+- Source, tests, instructions and a concise executed report are published
+  together. The GitHub workflow result is checked on the published commit.
 
 This is a test-only preservation model for a closed subset. It does not prove
 the Python verifier sound, the decoder complete, or all AArch64 instructions
@@ -71,18 +87,24 @@ Each should land as a reviewable commit with its own acceptance evidence.
 
 | Step | Implementation | Acceptance evidence | Scope decision if it fails |
 | --- | --- | --- | --- |
-| 1 — current | Independent cleanup preservation audit and full CI | Base/step/exit obligations, semantic mutants, full suite and fresh CI artifacts | Correct the native transfer/model discrepancy before adding syntax |
-| 2 | Extend the correspondence boundary to view/Ptr spill/reload, helper clobbers and the offset-failure join | Actual-byte transitions preserve immutable offset versions and view lifetimes; wrong-home and expired-view mutants fail independently of the template | Keep the supported ownership forms fixed until the representation is tractable |
-| 3 | Integrate the existing scalar and native-owner slices into a small callable module interface | Guarded/credited call admission, caller-pinned contracts, precise failure and cleanup behavior, source/native differential results | Restrict admitted call shapes; retain full-image validation |
+| 1 — complete | Independent cleanup preservation audit and full CI | R2 base/step/exit obligations, semantic mutants and green CI | Maintain as a regression gate |
+| 2 — complete | Extend correspondence to view/Ptr spill/reload, helper clobbers and all cleanup joins | R3's 86,208 body cases, 53 principal semantic mutants, equivalence and lifetime controls, and full CI | Maintain the fixed authority and annotation boundaries as regression premises |
+| 3 — next | Integrate the existing scalar and native-owner slices into a small callable module interface | Guarded/credited call admission, caller-pinned contracts, precise failure and cleanup behavior, source/native differential results | Restrict admitted call shapes; retain full-image validation |
 | 4 | Produce the first independently checked single-CPU freestanding artifact | Explicit boot contract, helper closure, stack/floor establishment and pinned QEMU launch evidence | Keep hosted/internal-ABI execution if the boot boundary is incomplete |
 | 5 | Refine the finite lifecycle model to actual entry/resume and revocation code | Instruction-level adapter validation plus one-/four-CPU tests and model interleavings | Keep the first demonstrator single-CPU; do not infer SMP safety from an abstract model |
 | 6 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-The precise scope of step 2 should be selected from the current milestone's
-results. General closures, arbitrary owner containers, concurrent DMA, hostile
-device confinement, reusable certificates and optimizing IR remain outside this
-iteration. New dependencies or broader native recipes need an explicit contract
-and a failing test that the change addresses.
+Step 3 should begin with one closed caller/callee composition: declare the
+interface and stack/effect requirements before either body, emit the direct call
+and typed relocation without replay, and validate both actual implementations
+and their boundary. Its first executable oracle must cover success, failure and
+cleanup transfer, plus mutations of the callee contract, target and stack demand.
+Retain full-image checking and the existing narrow ownership representation.
+
+General closures, arbitrary owner containers, concurrent DMA, hostile device
+confinement, reusable certificates and optimizing IR remain outside that step.
+New dependencies or broader native recipes need an explicit contract and a
+failing test that the change addresses.
 
 ## Repository and evidence policy
 

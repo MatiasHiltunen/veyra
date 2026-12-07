@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 EXPECTED_LAYERS = (
     'emitter_unittest', 'checker_unittest', 'ownership', 'native',
     'native_owner_emitter', 'native_owner_checker',
-    'native_owner_cleanup_preservation', 'native_owner_admission',
+    'native_owner_body_preservation', 'native_owner_cleanup_preservation', 'native_owner_admission',
     'native_owner_execution', 'native_owner_decoder_audit',
     'native_owner_gemini_cases', 'model',
 )
@@ -42,6 +42,7 @@ def main():
         ('native', ['run_experiments.py'] + (['--no-external'] if args.without_external else [])),
         ('native_owner_emitter', ['native_owner/emitter_tests.py', '--log', str(native_results/'emitter_unittest.log'), '--json', str(native_results/'emitter_unittest.json')]),
         ('native_owner_checker', ['native_owner/checker_tests.py']),
+        ('native_owner_body_preservation', ['native_owner/body_preservation_tests.py']),
         ('native_owner_cleanup_preservation', ['native_owner/cleanup_preservation_tests.py']),
         ('native_owner_admission', ['native_owner/admission_tests.py']),
         ('native_owner_execution', None if args.without_external else ['native_owner/run_native.py']),
@@ -75,7 +76,7 @@ def main():
             (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
             return proc.returncode
     report['status'] = 'passed'
-    report['scope'] = 'Scalar native and closed typed-arena native ownership integration, decoded cleanup preservation audit, abstract rule tests and finite protocol models; no general allocator, native OS or soundness theorem.'
+    report['scope'] = 'Scalar native and closed typed-arena native ownership integration, decoded body and cleanup preservation audits, abstract rule tests and finite protocol models; no general allocator, native OS or soundness theorem.'
     (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
     return 0
 

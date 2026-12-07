@@ -3,3 +3,4 @@ __pycache__/
 *.py[cod]
 /.ci-artifacts/
 /native_owner/results/cleanup_preservation.json
+/native_owner/results/body_preservation.json
