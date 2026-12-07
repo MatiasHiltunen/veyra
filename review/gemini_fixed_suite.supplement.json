@@ -1,0 +1,104 @@
+{
+  "scope": "Supplemental cases authored for this reproduction; not Gemini script edits",
+  "changed_N4_image_under_N4_contract": [
+    {
+      "index": 0,
+      "failure": 0,
+      "released": 4,
+      "matches_new_N4_source_and_arena": true,
+      "final_arena_sha256": "09e5791d3e6ffe898ed8f3b99e4393e3acaf5ac247be8244b84f3c1fabbade89"
+    },
+    {
+      "index": 3,
+      "failure": 0,
+      "released": 4,
+      "matches_new_N4_source_and_arena": true,
+      "final_arena_sha256": "09e5791d3e6ffe898ed8f3b99e4393e3acaf5ac247be8244b84f3c1fabbade89"
+    },
+    {
+      "index": 4,
+      "failure": 1,
+      "released": 4,
+      "matches_new_N4_source_and_arena": true,
+      "final_arena_sha256": "09e5791d3e6ffe898ed8f3b99e4393e3acaf5ac247be8244b84f3c1fabbade89"
+    },
+    {
+      "index": 5,
+      "failure": 1,
+      "released": 4,
+      "matches_new_N4_source_and_arena": true,
+      "final_arena_sha256": "09e5791d3e6ffe898ed8f3b99e4393e3acaf5ac247be8244b84f3c1fabbade89"
+    }
+  ],
+  "interpretation": "A5 changes the entry contract. An N8 arena is outside its N4 typed precondition.",
+  "old_N8_caller_rejected": {
+    "accepted": false,
+    "image_accepted": true,
+    "reasons": [
+      "caller interface mismatch: N expected 8, exported 4"
+    ],
+    "rejection_stage": "interface_binding",
+    "interface_admission": {
+      "mode": "caller_pinned",
+      "expected": {
+        "N": 8,
+        "K": 64,
+        "B": 128
+      },
+      "exported": {
+        "N": 4,
+        "K": 64,
+        "B": 128
+      },
+      "matches": false,
+      "ceiling_pinned": true
+    },
+    "decoded_constants": {
+      "N": 4,
+      "K": 64,
+      "overwritten_offset_literal": 4095
+    },
+    "frame": {
+      "F": 112,
+      "E": 128,
+      "cleanup_credit": 16,
+      "B": 128,
+      "helper_frame": 16
+    }
+  },
+  "old_B128_caller_rejected": {
+    "accepted": false,
+    "image_accepted": true,
+    "reasons": [
+      "caller interface mismatch: B expected 128, exported 1048576"
+    ],
+    "rejection_stage": "interface_binding",
+    "interface_admission": {
+      "mode": "caller_pinned",
+      "expected": {
+        "N": 8,
+        "K": 64,
+        "B": 128
+      },
+      "exported": {
+        "N": 8,
+        "K": 64,
+        "B": 1048576
+      },
+      "matches": false,
+      "ceiling_pinned": true
+    },
+    "decoded_constants": {
+      "N": 8,
+      "K": 64,
+      "overwritten_offset_literal": 4095
+    },
+    "frame": {
+      "F": 112,
+      "E": 128,
+      "cleanup_credit": 16,
+      "B": 1048576,
+      "helper_frame": 16
+    }
+  }
+}

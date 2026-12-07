@@ -1,0 +1,488 @@
+[
+  {
+    "name": "reload_ptr_from_length_home",
+    "sha256": "8b8c9fb924cf071195cfc56237e9c0e3e9e7eeb13be6a1385f45118267ae41a9",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10c4: memory transfer lacks frame/slot/live-Ptr provenance"
+    ]
+  },
+  {
+    "name": "reload_ptr_from_base_home",
+    "sha256": "6be8e942ef1435500be725b8a130ae55a59af7f5bc1513d80b8ce1cf8bf3ed00",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10c4: memory transfer lacks frame/slot/live-Ptr provenance"
+    ]
+  },
+  {
+    "name": "reload_view_base_from_ptr_home",
+    "sha256": "67614d5a36f3270a46cf3581935a326e8fc5b781887429ebb827a13e11675f6a",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10c4: read lacks reconstructed matching view pieces"
+    ]
+  },
+  {
+    "name": "reload_view_length_from_pointer_home",
+    "sha256": "bb132ea270effc021bf5938d88eff9b989b5f7ef72fe1ec028a3dd7ddc39f82a",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10c4: read lacks reconstructed matching view pieces"
+    ]
+  },
+  {
+    "name": "spill_pointer_into_length_home",
+    "sha256": "ba3ce917f5bb709767aebad632553fd84c2ad57b7c6b6f9505d45cbb45b1ec06",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10ac: spill register/home role mismatch"
+    ]
+  },
+  {
+    "name": "spill_view_components_crossed",
+    "sha256": "978e5a123c72e00ced39bd1193cf461e2436da5db320d8866057ff62a0546346",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10a4: spill register/home role mismatch"
+    ]
+  },
+  {
+    "name": "derive_ptr_from_index_instead_of_offset",
+    "sha256": "d8cd52a33985afc544b973813043f906915c300ccdeac9f1f8be4780442c4050",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10a0: Ptr ADD lacks original bounded offset/owner provenance"
+    ]
+  },
+  {
+    "name": "derive_ptr_from_array_instead_of_owner",
+    "sha256": "293c8ee2f7cf52e75c7060ac278bfd4a8b96a1acdb4fe4c3135e45fd9b6f8a8a",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10a0: slot address lacks a guarded index/stride relation"
+    ]
+  },
+  {
+    "name": "read_from_base_ignores_saved_offset",
+    "sha256": "c45bb6ced4475c076973a87ef288058127c6d5c0451ba800dd4c52293e4ab414",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10c4: memory transfer lacks frame/slot/live-Ptr provenance"
+    ]
+  },
+  {
+    "name": "read_after_end_marker_replaced_by_stale_reload",
+    "sha256": "167f470bf3aa0e06f91daadd0bf2410b43ad3ede00aa89c16df43f0e966038e1",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10d0: put payload lacks its exact Empty slot/unique owner or retains a view"
+    ]
+  },
+  {
+    "name": "pointer_reconstructed_from_overwritten_offset",
+    "sha256": "7b96bc2c4e63165506aa06c957e2e82c925f29f965494e719dc1563770c764b4",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10c0: Ptr ADD lacks original bounded offset/owner provenance"
+    ]
+  },
+  {
+    "name": "take_payload_clobbers_slot_address",
+    "sha256": "415d70c269d36a57b2611d04cfde6261645d92c99054f675b4b98ae56380f4b7",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x108c: memory transfer lacks frame/slot/live-Ptr provenance"
+    ]
+  },
+  {
+    "name": "take_tag_clear_targets_owner",
+    "sha256": "7028550cd62d70e0e65a313f30c90551dff03c308e23bea56bf6547933c49740",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x108c: memory transfer lacks frame/slot/live-Ptr provenance"
+    ]
+  },
+  {
+    "name": "take_reads_payload_from_next_slot",
+    "sha256": "5df3319268545a63d5e84aa0a7e35f24a28a840e5dfae2a5b6d135e8ac19b7a3",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1088: slot transfer has wrong field or tag value"
+    ]
+  },
+  {
+    "name": "take_clear_omitted",
+    "sha256": "1aa4077d849902e9e030abe28d657b2ad2aecc93ac03472240e94610eb69661f",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1090: view opening lacks a cleared-slot initialized owner"
+    ]
+  },
+  {
+    "name": "put_payload_writes_tag_field",
+    "sha256": "1c8a26801437c7f6ec761fafb72258b023a2a413f2c33724fd96ec6195c84747",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10d0: slot transfer has wrong field or tag value"
+    ]
+  },
+  {
+    "name": "put_tag_commits_empty",
+    "sha256": "e97848e0f609bf47fb228775c7680899ff84873c1e6430c2a7ea61cba9f9389b",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10d8: tag clear lacks the matching Full payload candidate"
+    ]
+  },
+  {
+    "name": "put_uses_offset_register_as_index",
+    "sha256": "e7a18da67c34484882161ea533753247b43b372ca4b0d1f8262251abee60dba6",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10cc: slot address lacks a guarded index/stride relation"
+    ]
+  },
+  {
+    "name": "index_guard_reversed",
+    "sha256": "26bb5945e0a6f62f2687aef5e317753b6d6538b82fe42b766201eb98d0acc388",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1078: slot address lacks a guarded index/stride relation"
+    ]
+  },
+  {
+    "name": "offset_guard_reversed",
+    "sha256": "606143d976d30acd9c0df883513fc78773d748c817b98acd0cd8c4b742a733c9",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10a0: Ptr ADD lacks original bounded offset/owner provenance"
+    ]
+  },
+  {
+    "name": "offset_guard_accepts_one_extra_byte",
+    "sha256": "420ab52d3b361edb2e9c8d727bcec471dba9dd4b49189ea484f993615714cd6a",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10a0: Ptr ADD lacks original bounded offset/owner provenance"
+    ]
+  },
+  {
+    "name": "cleanup_exits_at_N_minus_1",
+    "sha256": "0f0d68ff802e4a38b52fa5a5fd7ecc6179146dff684429bf051195f7e1938b3f",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x111c: array retirement lacks the actual all-empty prefix exit"
+    ]
+  },
+  {
+    "name": "cleanup_skips_a_slot",
+    "sha256": "1024e069ac77e01428b189f8ba4f7dc3804a55f3a772935fe659e51e18925ecf",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1114: back edge lacks actual index i+1 and bounded nonwrapping increment"
+    ]
+  },
+  {
+    "name": "cleanup_dereferences_empty_payload",
+    "sha256": "0d556686be8e88025ad389d51010ced55f5f196c8103069e735e6351b8b597ef",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10fc: payload load lacks a Full cursor or duplicates an owner"
+    ]
+  },
+  {
+    "name": "cleanup_cursor_scaled_by_eight",
+    "sha256": "95fcbb9bf516647b61a9c91a770ae979aed7978f15a8e96521943fc0fcfe20df",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10ec: slot address lacks a guarded index/stride relation"
+    ]
+  },
+  {
+    "name": "cleanup_clears_payload_not_tag",
+    "sha256": "c539486a917f8c790a4117c22b0828a9dc5c284b7e7206d9b171bd9e9f5a359f",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1100: put payload lacks its exact Empty slot/unique owner or retains a view"
+    ]
+  },
+  {
+    "name": "cleanup_release_uses_array_pointer",
+    "sha256": "451746e873165c6e7714747ffa6127c9b8ca3eb22a3407562ce302ab684842ec",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1108: array retirement lacks the actual all-empty prefix exit"
+    ]
+  },
+  {
+    "name": "cleanup_release_replaced_by_clobber",
+    "sha256": "5b2b916880df77c9731783da587bf7b8b3cbf331880d047fd7761cf6f46a135d",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1114: cutpoint retains an owner/view/open cursor/active home"
+    ]
+  },
+  {
+    "name": "cleanup_backedge_skips_guard",
+    "sha256": "b17cd22624cd5d8fca7934d02aec54efc0ca21ab57b17844bd3e686f57e004bd",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10ec: unexpected CFG cycle outside the discharged loop back edge"
+    ]
+  },
+  {
+    "name": "cleanup_Empty_branch_skips_two_slots",
+    "sha256": "3c2c57442c3759e587bcc72383165bb34c03aa712a2b33ffa5d4454a3e56e88d",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1114: back edge lacks actual index i+1 and bounded nonwrapping increment"
+    ]
+  },
+  {
+    "name": "index_failure_bypasses_cleanup",
+    "sha256": "6abb17d74749022af3d796c657c9147f565abeba0d533369cf358dc9fcedfe0b",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1130: CFG bypasses the discharged cleanup entry"
+    ]
+  },
+  {
+    "name": "offset_failure_drops_extracted_owner",
+    "sha256": "aba9259598ec61025ba49c7477ab08fe5830327b12ece0158d3ae16a4f4040ba",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x115c: index-failure cutpoint invariants are not established"
+    ]
+  },
+  {
+    "name": "offset_failure_uses_wrong_release_target",
+    "sha256": "5328d5af9f8d64ed961cb724e1fab2cdd82bfb6b7a11a78654624a108d8cfc78",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10e0: cutpoint retains an owner/view/open cursor/active home"
+    ]
+  },
+  {
+    "name": "free_array_uses_last_buffer",
+    "sha256": "d5c0ab690702a5b04655eed02d2737e96dfeae9f749d36d1b6bec35ee7cdab39",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x111c: release x0 is not an owned provider base (tag may still own payload)"
+    ]
+  },
+  {
+    "name": "release_marks_payload_not_header",
+    "sha256": "45994bda445445d439618f37dab2505677cca08bae2602a735d5945c9182b6f1",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x11f8: helper accesses outside its own frame/provider header"
+    ]
+  },
+  {
+    "name": "release_does_not_clear_live_flag",
+    "sha256": "26abf9dc7adcdc50c78373c1135dc375c69327af585b5d7e83e75c6a127e3ab8",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x11ec: helper did not derive live=0/count=old_count+1"
+    ]
+  },
+  {
+    "name": "release_increments_wrong_field",
+    "sha256": "5d7a2a69f5a0fc285224ffeb4cbce704c3c1067d1931056d98c8be8c6a7f14bc",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x11ec: helper did not derive live=0/count=old_count+1"
+    ]
+  },
+  {
+    "name": "release_stores_one_into_live_flag",
+    "sha256": "0a69ed571074ce2a727c0f40996f8f553b818c7216f13c3bfcd05f9344a5352e",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x11ec: helper did not derive live=0/count=old_count+1"
+    ]
+  },
+  {
+    "name": "helper_clobbers_owner_register",
+    "sha256": "d695bfd994f6f9d1a93e47edfef3a39d8beacfd840642affb78df91d504a0fd2",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1190: helper clobbers bank/floor/reserved/FP context"
+    ]
+  },
+  {
+    "name": "helper_clobbers_x28",
+    "sha256": "a750694401b866a367abe6f54cf81911255b4555b54eb6acecd6589e69398a99",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1190: helper clobbers bank/floor/reserved/FP context"
+    ]
+  },
+  {
+    "name": "release_helper_omits_LR_save",
+    "sha256": "5cd3dfa47f50fbf1731f988934534aa0fde94ba21ab2bec5c10e4454192efa68",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "native stp operand/edge mismatch at 0x11ec (nop)"
+    ]
+  },
+  {
+    "name": "E_does_not_cover_cleanup_credit",
+    "sha256": "b04c96ccb4ed93b52318e86abdd900384a37375336f3c14664c5f483d1b025d3",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "actual F/E/credited helper ceiling disagreement"
+    ]
+  },
+  {
+    "name": "main_allocates_E_instead_of_F",
+    "sha256": "857188d227f20452ab687ca8691f35af07da75b432280e04465eae5951644418",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "actual F/E/credited helper ceiling disagreement"
+    ]
+  },
+  {
+    "name": "helper_allocates_uncredited_32_bytes",
+    "sha256": "b2826e34a98b6514c4f7d763865720768b5eaa25abac69ce05a06623508cf3b4",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "native stp operand/edge mismatch at 0x11ec (stp)"
+    ]
+  },
+  {
+    "name": "forged_home_metadata",
+    "sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "typed homes disagree with native frame slots"
+    ]
+  },
+  {
+    "name": "forged_region_extent_metadata",
+    "sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1094: view length does not match the initialized owner extent"
+    ]
+  },
+  {
+    "name": "forged_loop_extent_metadata",
+    "sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x1078: slot address lacks a guarded index/stride relation"
+    ]
+  },
+  {
+    "name": "forged_frame_metadata",
+    "sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "actual F/E/credited helper ceiling disagreement"
+    ]
+  },
+  {
+    "name": "forged_cleanup_credit_metadata",
+    "sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "actual F/E/credited helper ceiling disagreement"
+    ]
+  },
+  {
+    "name": "removed_fixup",
+    "sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "typed fixup coverage is incomplete"
+    ]
+  },
+  {
+    "name": "writable_text_segment",
+    "sha256": "740d2f7e90fc85080ca90da078f0eafeb44c2aad403707df7299af4935d90bce",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "segment 1 must be R or RX (no writable image in this experiment)"
+    ]
+  },
+  {
+    "name": "ELF_entry_at_view_bypasses_take",
+    "sha256": "2473d296a3b28f4d49115554c3010150c86f7a3725c7784ae0bf5c397e2ab0ba",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "ownership ELF/manifest extent or entry mismatch"
+    ]
+  },
+  {
+    "name": "read_moved_after_end_and_put",
+    "sha256": "e7fc1404a42d82e7c0e416d6f750e6c888b6a716fbc06e38d80af5b0ba483a04",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x10dc: memory transfer lacks frame/slot/live-Ptr provenance"
+    ]
+  },
+  {
+    "name": "clobber_retires_and_resurrects_owner",
+    "sha256": "84e9da40c1ea91538772d2437458668ff8d6233dc31c0b72a60c5f061a625507",
+    "classification": "invalid closed native recipe/resource contract",
+    "rejected": true,
+    "reasons": [
+      "semantic_flow at 0x119c: helper accesses outside its own frame/provider header"
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+test_primary_arm_literal_field_fixtures (__main__.DecoderFixtures.test_primary_arm_literal_field_fixtures) ... ok
+test_unknown_privileged_and_unadmitted_forms_reject (__main__.DecoderFixtures.test_unknown_privileged_and_unadmitted_forms_reject) ... ok
+test_checked_add_cannot_silently_drop_flags_or_guard (__main__.FinalImageTests.test_checked_add_cannot_silently_drop_flags_or_guard) ... ok
+test_cleanup_credit_is_checked_but_not_allocated (__main__.FinalImageTests.test_cleanup_credit_is_checked_but_not_allocated) ... ok
+test_common_page_bias_preserves_rel32 (__main__.FinalImageTests.test_common_page_bias_preserves_rel32) ... ok
+test_elf_mapping_mutations_reject (__main__.FinalImageTests.test_elf_mapping_mutations_reject) ... ok
+test_failed_entry_writes_no_frame (__main__.FinalImageTests.test_failed_entry_writes_no_frame) ... ok
+test_literal_change_can_remain_safe_but_change_result (__main__.FinalImageTests.test_literal_change_can_remain_safe_but_change_result) ... ok
+test_native_local_read_requires_a_prior_store (__main__.FinalImageTests.test_native_local_read_requires_a_prior_store) ... ok
+test_overflow_is_a_separate_actual_return_path (__main__.FinalImageTests.test_overflow_is_a_separate_actual_return_path) ... ok
+test_rel32_instruction_interior_rejects_even_with_updated_metadata (__main__.FinalImageTests.test_rel32_instruction_interior_rejects_even_with_updated_metadata) ... ok
+test_same_cell_constructor_operand_substitution_rejects (__main__.FinalImageTests.test_same_cell_constructor_operand_substitution_rejects) ... ok
+test_six_complete_native_images (__main__.FinalImageTests.test_six_complete_native_images) ... ok
+test_untrusted_certificate_cannot_expand_frame_or_weaken_native_guard (__main__.FinalImageTests.test_untrusted_certificate_cannot_expand_frame_or_weaken_native_guard) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.028s
+
+OK

@@ -1,0 +1,124 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "external_execution_requested": true,
+  "tlc_requested": true,
+  "layers": [
+    {
+      "name": "emitter_unittest",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "spike/emitter_tests.py",
+        "--log",
+        "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/results/emitter_unittest.log",
+        "--json",
+        "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/results/emitter_unittest.json"
+      ],
+      "exit": 0,
+      "log": "results/emitter_unittest_runner.log"
+    },
+    {
+      "name": "checker_unittest",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "spike/checker_tests.py"
+      ],
+      "exit": 0,
+      "log": "results/checker_unittest_runner.log"
+    },
+    {
+      "name": "ownership",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "ownership/run_checks.py"
+      ],
+      "exit": 0,
+      "log": "results/ownership_runner.log"
+    },
+    {
+      "name": "native",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "run_experiments.py"
+      ],
+      "exit": 0,
+      "log": "results/native_runner.log"
+    },
+    {
+      "name": "native_owner_emitter",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/emitter_tests.py",
+        "--log",
+        "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/native_owner/results/emitter_unittest.log",
+        "--json",
+        "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/native_owner/results/emitter_unittest.json"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_emitter_runner.log"
+    },
+    {
+      "name": "native_owner_checker",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/checker_tests.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_checker_runner.log"
+    },
+    {
+      "name": "native_owner_admission",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/admission_tests.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_admission_runner.log"
+    },
+    {
+      "name": "native_owner_execution",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/run_native.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_execution_runner.log"
+    },
+    {
+      "name": "native_owner_decoder_audit",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/decoder_audit.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_decoder_audit_runner.log"
+    },
+    {
+      "name": "native_owner_gemini_cases",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "review/run_gemini_cases.py",
+        "--target-root",
+        "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1",
+        "--mode",
+        "fixed",
+        "--output",
+        "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/review/gemini_fixed_suite.json"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_gemini_cases_runner.log"
+    },
+    {
+      "name": "model",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "model/run_models.py",
+        "--download-tlc"
+      ],
+      "exit": 0,
+      "log": "results/model_runner.log"
+    }
+  ],
+  "status": "passed",
+  "scope": "Scalar native and closed typed-arena native ownership integration, abstract rule tests and finite protocol models; no general allocator, native OS or soundness theorem."
+}

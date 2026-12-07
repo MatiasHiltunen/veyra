@@ -1,0 +1,90 @@
+{
+  ".gitignore": {
+    "bytes": 45,
+    "sha256": "7cd9817bb7efd0d6d32f1542215e17659caa143c33ae7d79bfa699e0ea890a27"
+  },
+  "Lifecycle.cfg": {
+    "bytes": 127,
+    "sha256": "944e16acde70b3d9e57b155325fdb1a59d335a3ff1d22ca79b54585186009196"
+  },
+  "Lifecycle.tla": {
+    "bytes": 7762,
+    "sha256": "96df3bfd240938809c5b81022f94e2cd38e1884ba1fc1e3d872393dc9f80e680"
+  },
+  "Lifecycle_fixed.cfg": {
+    "bytes": 127,
+    "sha256": "944e16acde70b3d9e57b155325fdb1a59d335a3ff1d22ca79b54585186009196"
+  },
+  "Lifecycle_idle_overwrite.cfg": {
+    "bytes": 136,
+    "sha256": "b3c009cced6935a00f239a11d8d90078ff2d1f8412f8576fcd7fde3c8b8c153a"
+  },
+  "Lifecycle_missing_drain.cfg": {
+    "bytes": 135,
+    "sha256": "1b8f32b84bd5102b5951d3bbc284e129da89de9ea4cbb290e4cf5b905e88c5a5"
+  },
+  "Lifecycle_stale_epoch.cfg": {
+    "bytes": 133,
+    "sha256": "49f20852596dfcb34e87f7caa51a7f82a85cbab3cdaeb9a8965a30aa5da05937"
+  },
+  "Lifecycle_stranded_kernel.cfg": {
+    "bytes": 137,
+    "sha256": "f5617412cd021f6e99f7cffe3e861b0f54e317f29f9c7d42fd663b2476eca3f5"
+  },
+  "MODEL.md": {
+    "bytes": 9622,
+    "sha256": "90e41b1bfef6ca712140be88cc16c37918fd95dad3433e04f0103bd94ebdd476"
+  },
+  "explore.py": {
+    "bytes": 11630,
+    "sha256": "7d959704946ce6602b154f6921bc421cf1638e5e38b8d69e7b6039ce7de8cc19"
+  },
+  "results/python_results.json": {
+    "bytes": 61492,
+    "sha256": "dd36c3255da08f12e49ecfb0a1896c8b4072fb756ad50453d2d2c17fdccb175a"
+  },
+  "results/summary.json": {
+    "bytes": 7088,
+    "sha256": "907b65a634436fe8d18f04bf71689ff63cf3cc87401fb45c1bb2786e1ea43769"
+  },
+  "results/tlc_fixed.log": {
+    "bytes": 1703,
+    "sha256": "654d5a70183ce874415e0364f45cbae49351b49741c61bae5646be969cda6070"
+  },
+  "results/tlc_idle_overwrite.log": {
+    "bytes": 2205,
+    "sha256": "7e5a62b89cddfb293087bee41f847c9ee75b441c442902c5b6ab95ec2dae3fba"
+  },
+  "results/tlc_missing_drain.log": {
+    "bytes": 4046,
+    "sha256": "154a7917cb404c622dc9845c7cb316a284dd6d0d4f6d0031ea0d3e28fe06d5c6"
+  },
+  "results/tlc_stale_epoch.log": {
+    "bytes": 7556,
+    "sha256": "d7ad4c9cd7cbcbdf4ead587d31ca884cae09e6f3c7d657565d872517b0613b79"
+  },
+  "results/tlc_stranded_kernel.log": {
+    "bytes": 16315,
+    "sha256": "f4805ee1e0f6eb26631f7f60ea4c3713171d2006893df341f00f140f8d963eea"
+  },
+  "results/trace_idle_overwrite.json": {
+    "bytes": 1767,
+    "sha256": "2ca52ba388b7ac522b7af5a7ffcb8134dedb5b1d0deb7adfd79929675fe376b6"
+  },
+  "results/trace_missing_drain.json": {
+    "bytes": 4475,
+    "sha256": "c13202d730eaf412ac68e86b18dbd791378f930d19497c646a7783cc40796578"
+  },
+  "results/trace_stale_epoch.json": {
+    "bytes": 9946,
+    "sha256": "712e70886155730eb33b0e6ed8391dde97e17d4022c77557fc6169cbcd4bec06"
+  },
+  "results/trace_stranded_kernel.json": {
+    "bytes": 23555,
+    "sha256": "7e23abd38e7ec7d8d3701a1b45d3503024b5ac9174f27ca864a296134a7506d9"
+  },
+  "run_models.py": {
+    "bytes": 4534,
+    "sha256": "eafae95da0e6347f628bd794587dde15a48318f901269749623ae24cf327a964"
+  }
+}

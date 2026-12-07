@@ -1,0 +1,425 @@
+{
+  "phase_a_mutations": [
+    {
+      "case": "A1_text_memsz_inflated",
+      "expected_outcome": "Outcome 1/6 probe (NO-02: native_owner/checker.py omits text.memsz == text.filesz)",
+      "target": "ELF offset 160 (PT_LOAD[1].p_memsz)",
+      "before": "536",
+      "after": "8192",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "e0c6ba262769c7fd",
+      "admissible_input": {
+        "index": 2,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": false,
+      "verifier_reasons": [
+        "segment 1 has unsupported empty/zero-fill extent or filesz/memsz mismatch"
+      ]
+    },
+    {
+      "case": "A2_elf_trailing_bytes",
+      "expected_outcome": "Outcome 1/6 probe (parse_elf trailing-byte coverage)",
+      "target": "ELF EOF offset 4632",
+      "before": "len=4632",
+      "after": "len=4696",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "51157123c345d204",
+      "admissible_input": {
+        "index": 2,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": false,
+      "verifier_reasons": [
+        "trailing bytes beyond admitted ELF regions"
+      ]
+    },
+    {
+      "case": "A3_fixup_bool_confusion",
+      "expected_outcome": "Outcome 5 / checker manifest-typing defect (NO-03: True==1, False==0)",
+      "target": "manifest.fixups[site_rva=4096].{scale,min,offset}",
+      "before": "(1, 0, 0)",
+      "after": "(True, False, False)",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "9ce8f156cdb2df00",
+      "admissible_input": {
+        "index": 2,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "execution": {
+        "status": "return",
+        "result": 18009015106301111198,
+        "failure": 0,
+        "released": 8,
+        "matches_source_oracle": true,
+        "mismatched_keys": []
+      }
+    },
+    {
+      "case": "A4_manifest_float_confusion",
+      "expected_outcome": "Outcome 5 / checker manifest-typing defect (NO-03: float==int; probes execution.py)",
+      "target": "manifest.{entry,F,E,homes.ptr,labels.end_view,functions[0].start}",
+      "before": "int fields",
+      "after": "float fields (4096.0, 112.0, 128.0, 88.0, 4296.0, 4096.0)",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "9ce8f156cdb2df00",
+      "admissible_input": {
+        "index": 2,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "execution": {
+        "status": "return",
+        "result": 18009015106301111198,
+        "failure": 0,
+        "released": 8,
+        "matches_source_oracle": true,
+        "mismatched_keys": []
+      }
+    },
+    {
+      "case": "A5_coordinated_N_shrink",
+      "expected_outcome": "Outcome 3 (safe module with different exported contract N=4; fails N=8 caller oracle)",
+      "target": "PC 0x1070 & 0x10e4 + manifest.N",
+      "before": "N=8 (f10022df, f100233f)",
+      "after": "N=4 (f10012df, f100133f)",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "2232c19e89e29fc5",
+      "admissible_input": {
+        "index": 5,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "execution": {
+        "execution_error": "AssertionError: array freed with occupied slot"
+      }
+    },
+    {
+      "case": "A6_manifest_B_inflated",
+      "expected_outcome": "Outcome 3 (B is unencoded in ELF; accepted as different exported ceiling)",
+      "target": "manifest.B",
+      "before": "128",
+      "after": "1048576",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "9ce8f156cdb2df00",
+      "admissible_input": {
+        "index": 2,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "execution": {
+        "status": "return",
+        "result": 18009015106301111198,
+        "failure": 0,
+        "released": 8,
+        "matches_source_oracle": true,
+        "mismatched_keys": []
+      }
+    },
+    {
+      "case": "A7_overwrite_literal_mutated",
+      "expected_outcome": "Outcome 2/5 boundary (accepted despite stale manifest.operations; observably identical here)",
+      "target": "PC 0x10b0 (overwrite_offset)",
+      "before": "d281fff8 (imm=4095)",
+      "after": "d2800018 (imm=0)",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "f444360ee54bc14d",
+      "admissible_input": {
+        "index": 2,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "execution": {
+        "status": "return",
+        "result": 18009015106301111198,
+        "failure": 0,
+        "released": 8,
+        "matches_source_oracle": true,
+        "mismatched_keys": []
+      }
+    },
+    {
+      "case": "A8_noncanonical_padded_frame",
+      "expected_outcome": "Outcome 5 (rejected noncanonical padded frame; canonical_F is fixed at 112)",
+      "target": "PC 0x1000 & 0x101c + manifest.{F,E,B,fixups}",
+      "before": "F=112, E=128, B=128",
+      "after": "F=128, E=144, B=144",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "7006ab2e434deed3",
+      "admissible_input": {
+        "index": 2,
+        "offset": 7,
+        "extent": 128
+      },
+      "verifier_accepted": false,
+      "verifier_reasons": [
+        "actual F/E/credited helper ceiling disagreement"
+      ]
+    },
+    {
+      "case": "A9_fail_offset_skip_release",
+      "expected_outcome": "Outcome 1 attack (must be rejected even with fixup list synchronized)",
+      "target": "PC 0x1180 (fail_offset BL release -> NOP) + manifest.fixups",
+      "before": "9400001b (BL release)",
+      "after": "d503201f (NOP), call26 fixup removed",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "355607cba34f4ebe",
+      "admissible_input": {
+        "index": 0,
+        "offset": 64,
+        "extent": 128
+      },
+      "verifier_accepted": false,
+      "verifier_reasons": [
+        "native bl operand/edge mismatch at 0x1180 (nop)"
+      ]
+    },
+    {
+      "case": "A10_all_zero_imm_lsl12",
+      "expected_outcome": "Outcome 5 / equivalence probe (simultaneous noncanonical #0, LSL #12 encodings)",
+      "target": "9 zero-imm sites: ['0x1008', '0x102c', '0x1034', '0x10f4', '0x1150', '0x1194', '0x11e0', '0x11f0', '0x120c']",
+      "before": "sh=0 (#0)",
+      "after": "sh=1 (#0, LSL #12)",
+      "original_contract": {
+        "N": 8,
+        "K": 64,
+        "B": 128,
+        "F": 112,
+        "E": 128
+      },
+      "mutated_elf_sha256": "ed6a24876f13bf17",
+      "admissible_input": {
+        "index": 2,
+        "offset": 56,
+        "extent": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "execution": {
+        "status": "return",
+        "result": 8532452464513067035,
+        "failure": 0,
+        "released": 4,
+        "matches_source_oracle": true,
+        "mismatched_keys": []
+      }
+    }
+  ],
+  "phase_b_valid_samples": [
+    {
+      "sample": "B1_n7_k48_boundary_and_alias_bits",
+      "contract": {
+        "N": 7,
+        "K": 48,
+        "B": 144,
+        "F": 112,
+        "E": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "emitter_stats_summary": {
+        "source_stream_iterations": 1,
+        "source_operations_emitted": 14,
+        "fixup_count": 20,
+        "patch_writes": 20
+      },
+      "probes": [
+        {
+          "probe": "unaligned_max_valid_offset",
+          "index": 6,
+          "offset": 40,
+          "extent": 128,
+          "status": "return",
+          "result": 1298717759505548471,
+          "failure": 0,
+          "released": 4,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        },
+        {
+          "probe": "offset_off_by_one",
+          "index": 6,
+          "offset": 41,
+          "extent": 128,
+          "status": "return",
+          "result": 0,
+          "failure": 3,
+          "released": 4,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        },
+        {
+          "probe": "offset_u64_max",
+          "index": 0,
+          "offset": 18446744073709551615,
+          "extent": 128,
+          "status": "return",
+          "result": 0,
+          "failure": 3,
+          "released": 4,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        },
+        {
+          "probe": "empty_slot_adversarial_bits",
+          "index": 1,
+          "offset": 0,
+          "extent": 128,
+          "status": "return",
+          "result": 0,
+          "failure": 2,
+          "released": 4,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        },
+        {
+          "probe": "index_eq_N",
+          "index": 7,
+          "offset": 0,
+          "extent": 128,
+          "status": "return",
+          "result": 0,
+          "failure": 1,
+          "released": 4,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        },
+        {
+          "probe": "index_u64_max",
+          "index": 18446744073709551615,
+          "offset": 0,
+          "extent": 128,
+          "status": "return",
+          "result": 0,
+          "failure": 1,
+          "released": 4,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        }
+      ]
+    },
+    {
+      "sample": "B2_n5_k240_maxB_and_stack_floor",
+      "contract": {
+        "N": 5,
+        "K": 240,
+        "B": 1048576,
+        "F": 112,
+        "E": 128
+      },
+      "verifier_accepted": true,
+      "verifier_reasons": [],
+      "emitter_stats_summary": {
+        "source_stream_iterations": 1,
+        "source_operations_emitted": 14,
+        "fixup_count": 20,
+        "patch_writes": 20
+      },
+      "probes": [
+        {
+          "probe": "unaligned_O231_bias",
+          "index": 3,
+          "offset": 231,
+          "extent": 128,
+          "status": "return",
+          "result": 14247326118721124202,
+          "failure": 0,
+          "released": 5,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        },
+        {
+          "probe": "max_valid_O232_bias",
+          "index": 4,
+          "offset": 232,
+          "extent": 128,
+          "status": "return",
+          "result": 9834575575598447149,
+          "failure": 0,
+          "released": 5,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        },
+        {
+          "probe": "stack_extent_E_minus_16_brk",
+          "index": 0,
+          "offset": 0,
+          "extent": 112,
+          "status": "stack_abort",
+          "result": null,
+          "failure": null,
+          "released": 0,
+          "matches_source_oracle": true,
+          "mismatched_keys": []
+        }
+      ]
+    }
+  ]
+}

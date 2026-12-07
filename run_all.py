@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Run the disclosed experiment layers; every omitted layer is recorded as skipped."""
+import argparse
+import json
+import os
+import platform
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--deps', type=Path, help='optional target directory containing test-only Unicorn and Capstone')
+    parser.add_argument('--download-tlc', action='store_true', help='allow model runner to download the pinned official jar')
+    parser.add_argument('--without-tlc', action='store_true', help='explicitly skip Java/TLC; keep exhaustive Python exploration')
+    parser.add_argument('--without-external', action='store_true', help='explicitly skip Unicorn and Capstone')
+    args = parser.parse_args()
+    results = ROOT / 'results'
+    results.mkdir(exist_ok=True)
+    native_results = ROOT / 'native_owner' / 'results'
+    native_results.mkdir(exist_ok=True)
+    env = dict(os.environ)
+    if args.deps:
+        env['PYTHONPATH'] = str(args.deps.resolve()) + os.pathsep + env.get('PYTHONPATH', '')
+    commands = [
+        ('emitter_unittest', ['spike/emitter_tests.py', '--log', str(results/'emitter_unittest.log'), '--json', str(results/'emitter_unittest.json')]),
+        ('checker_unittest', ['spike/checker_tests.py']),
+        ('ownership', ['ownership/run_checks.py']),
+        ('native', ['run_experiments.py'] + (['--no-external'] if args.without_external else [])),
+        ('native_owner_emitter', ['native_owner/emitter_tests.py', '--log', str(native_results/'emitter_unittest.log'), '--json', str(native_results/'emitter_unittest.json')]),
+        ('native_owner_checker', ['native_owner/checker_tests.py']),
+        ('native_owner_admission', ['native_owner/admission_tests.py']),
+        ('native_owner_execution', None if args.without_external else ['native_owner/run_native.py']),
+        ('native_owner_decoder_audit', None if args.without_external else ['native_owner/decoder_audit.py']),
+        ('native_owner_gemini_cases', None if args.without_external else
+         ['review/run_gemini_cases.py', '--target-root', str(ROOT), '--mode', 'fixed',
+          '--output', str(ROOT/'review/gemini_fixed_suite.json')]),
+        ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
+    ]
+    report = {'python': platform.python_version(), 'platform': platform.platform(),
+              'external_execution_requested': not args.without_external,
+              'tlc_requested': not args.without_tlc, 'layers': []}
+    for name, tail in commands:
+        if tail is None:
+            report['layers'].append({'name':name,'status':'skipped','reason':'external execution explicitly disabled'})
+            print(f'{name}: skipped',flush=True)
+            continue
+        command = [sys.executable] + tail
+        proc = subprocess.run(command, cwd=ROOT, env=env, text=True, capture_output=True)
+        logdir = native_results if name.startswith('native_owner_') else results
+        logfile=logdir/f'{name}_runner.log'
+        logfile.write_text(proc.stdout + proc.stderr)
+        report['layers'].append({'name': name, 'command': command, 'exit': proc.returncode,
+                                 'log':str(logfile.relative_to(ROOT))})
+        print(f'{name}: exit {proc.returncode}', flush=True)
+        if proc.returncode:
+            print(proc.stdout + proc.stderr, file=sys.stderr)
+            report['status'] = 'failed'
+            (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
+            return proc.returncode
+    report['status'] = 'passed'
+    report['scope'] = 'Scalar native and closed typed-arena native ownership integration, abstract rule tests and finite protocol models; no general allocator, native OS or soundness theorem.'
+    (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

@@ -1,0 +1,12 @@
+{
+  "mode": "fixed",
+  "status": "passed",
+  "mutation_cases": 10,
+  "expected_rejections": 6,
+  "internally_accepted_artifacts": 4,
+  "valid_new_modules": 2,
+  "valid_new_module_native_probes": 9,
+  "classification_assertions": "passed",
+  "supplemental_new_contract_native_probes": 4,
+  "raw_stdout_sha256": "7751f719927c46edeaf0f038f814f59e0f992e17a88cdcb43af6bbef276c4405"
+}

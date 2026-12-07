@@ -1,0 +1,394 @@
+{
+  "revision": "VEYRA-native-owner-R1",
+  "date": "2026-12-07",
+  "status": "passed",
+  "scope": "Closed typed-arena native ownership, scalar regressions and finite lifecycle model; no general safety theorem, native OS or performance claim",
+  "full_runner": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "external_execution_requested": true,
+    "tlc_requested": true,
+    "layers": [
+      {
+        "name": "emitter_unittest",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "spike/emitter_tests.py",
+          "--log",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/results/emitter_unittest.log",
+          "--json",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/results/emitter_unittest.json"
+        ],
+        "exit": 0,
+        "log": "results/emitter_unittest_runner.log"
+      },
+      {
+        "name": "checker_unittest",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "spike/checker_tests.py"
+        ],
+        "exit": 0,
+        "log": "results/checker_unittest_runner.log"
+      },
+      {
+        "name": "ownership",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "ownership/run_checks.py"
+        ],
+        "exit": 0,
+        "log": "results/ownership_runner.log"
+      },
+      {
+        "name": "native",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "run_experiments.py"
+        ],
+        "exit": 0,
+        "log": "results/native_runner.log"
+      },
+      {
+        "name": "native_owner_emitter",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/emitter_tests.py",
+          "--log",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/native_owner/results/emitter_unittest.log",
+          "--json",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/native_owner/results/emitter_unittest.json"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_emitter_runner.log"
+      },
+      {
+        "name": "native_owner_checker",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/checker_tests.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_checker_runner.log"
+      },
+      {
+        "name": "native_owner_admission",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/admission_tests.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_admission_runner.log"
+      },
+      {
+        "name": "native_owner_execution",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/run_native.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_execution_runner.log"
+      },
+      {
+        "name": "native_owner_decoder_audit",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/decoder_audit.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_decoder_audit_runner.log"
+      },
+      {
+        "name": "native_owner_gemini_cases",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "review/run_gemini_cases.py",
+          "--target-root",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1",
+          "--mode",
+          "fixed",
+          "--output",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/review/gemini_fixed_suite.json"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_gemini_cases_runner.log"
+      },
+      {
+        "name": "model",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "model/run_models.py",
+          "--download-tlc"
+        ],
+        "exit": 0,
+        "log": "results/model_runner.log"
+      }
+    ],
+    "status": "passed",
+    "scope": "Scalar native and closed typed-arena native ownership integration, abstract rule tests and finite protocol models; no general allocator, native OS or soundness theorem."
+  },
+  "unit_suites": {
+    "native_owner_checker": {
+      "methods": 25,
+      "status": "passed",
+      "log": "native_owner/results/native_owner_checker_runner.log"
+    },
+    "native_owner_admission": {
+      "methods": 32,
+      "status": "passed",
+      "log": "native_owner/results/native_owner_admission_runner.log"
+    },
+    "scalar_emitter": {
+      "methods": 26,
+      "status": "passed",
+      "log": "results/emitter_unittest_runner.log"
+    },
+    "scalar_checker": {
+      "methods": 14,
+      "status": "passed",
+      "log": "results/checker_unittest_runner.log"
+    },
+    "native_owner_emitter": {
+      "methods": 108,
+      "status": "passed"
+    }
+  },
+  "native_owner": {
+    "profile": "veyra-owner-spike-1",
+    "status": "passed",
+    "native_execution_cases": 1563,
+    "compiled_modules": 17,
+    "all_occupancy_cases": 510,
+    "all_valid_byte_offset_cases": 315,
+    "invalid_native_mutations_rejected": 54,
+    "invalid_entry_cases_classified": 10,
+    "harness_domain_regressions": 12,
+    "safe_overwrite_mutant_accepted": true
+  },
+  "forced_rejected_image_witnesses": 7,
+  "decoder": {
+    "mutations": 4288,
+    "rejected": 4263,
+    "accepted_count": 25,
+    "external_native_checks": 50,
+    "unexpected_acceptances": 0,
+    "source_sha256": {
+      "checker.py": "81345d763c9729ebe5ff60c23184af558381e7a254c1987c2596b98b491aaa16",
+      "native_flow.py": "82475e11408e11c754a607fe92d8163d12361e87d225b9a0aa35dfd99b7fbfd9",
+      "admission.py": "7861d8095e466e8f97f2d9d3437be570c52fdf35f224cc2e6e3dea3757832c0b",
+      "execution.py": "0452f6b4295772a1f16222e79e130162e521e3a509106ccf5453453ca3b1f2dc",
+      "oracle.py": "bc233ccf686932821c6e0cd467169b2b35aeb7e412be08155d199ebe138ac6ad",
+      "../spike/checker.py": "98c56004d9e00249d553598f1bcd1810de090e092bf4567ee104c7ef91f64f71",
+      "decoder_audit.py": "73d03d47a6fe0e2566bf778c6d4060f63270113a096e9b01a5eca643178159d1"
+    }
+  },
+  "gemini": {
+    "unchanged_script_sha256": "810bc7cd8608c157cfd7099a3104e43d953c889213d8bfe09e8c80c2896d89da",
+    "baseline": {
+      "mutation_cases": 10,
+      "expected_rejections": 4,
+      "internally_accepted_artifacts": 6,
+      "valid_new_modules": 2,
+      "valid_new_module_native_probes": 9,
+      "classification_assertions": "passed"
+    },
+    "fixed": {
+      "mutation_cases": 10,
+      "expected_rejections": 6,
+      "internally_accepted_artifacts": 4,
+      "valid_new_modules": 2,
+      "valid_new_module_native_probes": 9,
+      "classification_assertions": "passed"
+    },
+    "baseline_raw_stdout_sha256": "c272a80557e11c406baa584b29e08d7fd1c2c3dff6d5dbbd7a782bc18bb9ba1b",
+    "fixed_raw_stdout_sha256": "7751f719927c46edeaf0f038f814f59e0f992e17a88cdcb43af6bbef276c4405",
+    "supplemental_new_contract_probes_each": 4
+  },
+  "lifecycle_model": {
+    "python_fixed": {
+      "variant": "fixed",
+      "max_epochs": 2,
+      "cpus": 2,
+      "tasks": 2,
+      "states": 3296,
+      "transitions": 8098,
+      "max_depth": 35,
+      "goal_states": 8,
+      "deadlock_states": 0,
+      "states_without_completion_path": 0,
+      "safety_pass": true,
+      "exploration_complete": true,
+      "elapsed_seconds": 0.128411
+    },
+    "tlc": [
+      {
+        "variant": "fixed",
+        "command": [
+          "java",
+          "-XX:+UseParallelGC",
+          "-Xmx512m",
+          "-jar",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tla2tools.jar",
+          "-workers",
+          "1",
+          "-seed",
+          "123456789",
+          "-fp",
+          "0",
+          "-metadir",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tlc_states/fixed",
+          "-config",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/Lifecycle_fixed.cfg",
+          "Lifecycle.tla"
+        ],
+        "exit_code": 0,
+        "completed_without_error": true,
+        "error": null,
+        "states_generated": 8107,
+        "distinct_states": 3296,
+        "states_left": 0
+      },
+      {
+        "variant": "missing_drain",
+        "command": [
+          "java",
+          "-XX:+UseParallelGC",
+          "-Xmx512m",
+          "-jar",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tla2tools.jar",
+          "-workers",
+          "1",
+          "-seed",
+          "123456789",
+          "-fp",
+          "0",
+          "-metadir",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tlc_states/missing_drain",
+          "-config",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/Lifecycle_missing_drain.cfg",
+          "Lifecycle.tla"
+        ],
+        "exit_code": 12,
+        "completed_without_error": false,
+        "error": "Error: Invariant Safety is violated.",
+        "states_generated": 72,
+        "distinct_states": 45,
+        "states_left": 22
+      },
+      {
+        "variant": "stranded_kernel",
+        "command": [
+          "java",
+          "-XX:+UseParallelGC",
+          "-Xmx512m",
+          "-jar",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tla2tools.jar",
+          "-workers",
+          "1",
+          "-seed",
+          "123456789",
+          "-fp",
+          "0",
+          "-metadir",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tlc_states/stranded_kernel",
+          "-config",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/Lifecycle_stranded_kernel.cfg",
+          "Lifecycle.tla"
+        ],
+        "exit_code": 11,
+        "completed_without_error": false,
+        "error": "Error: Deadlock reached.",
+        "states_generated": 1876,
+        "distinct_states": 807,
+        "states_left": 15
+      },
+      {
+        "variant": "idle_overwrite",
+        "command": [
+          "java",
+          "-XX:+UseParallelGC",
+          "-Xmx512m",
+          "-jar",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tla2tools.jar",
+          "-workers",
+          "1",
+          "-seed",
+          "123456789",
+          "-fp",
+          "0",
+          "-metadir",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tlc_states/idle_overwrite",
+          "-config",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/Lifecycle_idle_overwrite.cfg",
+          "Lifecycle.tla"
+        ],
+        "exit_code": 12,
+        "completed_without_error": false,
+        "error": "Error: Invariant Safety is violated.",
+        "states_generated": 3,
+        "distinct_states": 3,
+        "states_left": 1
+      },
+      {
+        "variant": "stale_epoch",
+        "command": [
+          "java",
+          "-XX:+UseParallelGC",
+          "-Xmx512m",
+          "-jar",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tla2tools.jar",
+          "-workers",
+          "1",
+          "-seed",
+          "123456789",
+          "-fp",
+          "0",
+          "-metadir",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tlc_states/stale_epoch",
+          "-config",
+          "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/Lifecycle_stale_epoch.cfg",
+          "Lifecycle.tla"
+        ],
+        "exit_code": 12,
+        "completed_without_error": false,
+        "error": "Error: Invariant Safety is violated.",
+        "states_generated": 745,
+        "distinct_states": 338,
+        "states_left": 44
+      }
+    ]
+  },
+  "integrity": {
+    "original_inventory_files_checked": 137,
+    "original_snapshot_changed": false,
+    "native_fixture_files_changed": [],
+    "revised_packet_source_hashes_match": true,
+    "executed_code_hashes_match": true
+  },
+  "source_hashes": {
+    "adversarial_cases.py": "810bc7cd8608c157cfd7099a3104e43d953c889213d8bfe09e8c80c2896d89da",
+    "model/explore.py": "7d959704946ce6602b154f6921bc421cf1638e5e38b8d69e7b6039ce7de8cc19",
+    "model/run_models.py": "eafae95da0e6347f628bd794587dde15a48318f901269749623ae24cf327a964",
+    "native_owner/admission.py": "7861d8095e466e8f97f2d9d3437be570c52fdf35f224cc2e6e3dea3757832c0b",
+    "native_owner/admission_tests.py": "855e23c4d265fd9d2e23e100376db17c6b678f19f3c6e14bc41481ed837134fb",
+    "native_owner/checker.py": "81345d763c9729ebe5ff60c23184af558381e7a254c1987c2596b98b491aaa16",
+    "native_owner/checker_tests.py": "58325592163c5c5ff3bcf36d859c79aa46c4334812e4fe4a2900854668d0f45a",
+    "native_owner/decoder_audit.py": "73d03d47a6fe0e2566bf778c6d4060f63270113a096e9b01a5eca643178159d1",
+    "native_owner/emitter.py": "ab43d2826279cd09cf1b2bcec23a764fadd6e78071b42a3cb9ed61556df7e3ce",
+    "native_owner/emitter_tests.py": "dbfcfe3bd312d96401863cc84590e9520812730cc515122aa4675f4c81eb8e85",
+    "native_owner/execution.py": "0452f6b4295772a1f16222e79e130162e521e3a509106ccf5453453ca3b1f2dc",
+    "native_owner/native_flow.py": "82475e11408e11c754a607fe92d8163d12361e87d225b9a0aa35dfd99b7fbfd9",
+    "native_owner/oracle.py": "bc233ccf686932821c6e0cd467169b2b35aeb7e412be08155d199ebe138ac6ad",
+    "native_owner/run_native.py": "f36a60eff7e2bbd96c72693244b9823c8b87816ea33961e13a089c72ac4da3b5",
+    "ownership/kernel.py": "537c6c098abd93df7703117cf62464e6b967b26cad88e5b925288de1a43c4dd3",
+    "ownership/run_checks.py": "491643897368a6beb0cedc2d42f38ee4c63ce05c0f6058276e1fe5bcee84a0f7",
+    "review/build_original_packet.py": "5a343addeca49261bdf81c23c0766aaf1c3b0f45309548f7f013d166d46e4f7a",
+    "review/run_gemini_cases.py": "d604595ae2b5d648f32658ed1316e4147a63e4bd9a93e6f1de58c3183ec02fff",
+    "run_all.py": "50600fded482d6b322d5eeb41f978dc4e9135b70400b31186082393dd8bf69b6",
+    "run_experiments.py": "7bd9cbace78ab36489afe9c135fbde45c6fc920702e7604d2b4e9dacef90b004",
+    "spike/checker.py": "98c56004d9e00249d553598f1bcd1810de090e092bf4567ee104c7ef91f64f71",
+    "spike/checker_tests.py": "4e05c7293839afd3200a46a2e6b666b0b07c00c11b1300d9dd29a86cf0193f8b",
+    "spike/emitter.py": "2199c759c6aea2b5d7c3aa5d9d827f9ff807c802bbdb47eb5c2a5c6f962c6f76",
+    "spike/emitter_tests.py": "7e0c600de0b1584ac76861d47e61e36c3936d2614ee1975bfd1100c83ca410ba"
+  }
+}

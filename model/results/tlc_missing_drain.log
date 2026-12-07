@@ -1,0 +1,37 @@
+TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)
+Running breadth-first search Model-Checking with fp 0 and seed 123456789 with 1 worker on 9 cores with 455MB heap and 64MB offheap memory [pid: 53] (Linux 6.18.64 amd64, Debian 21.0.13.1 x86_64, MSBDiskFPSet, DiskStateQueue).
+Parsing file /workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/Lifecycle.tla
+Parsing file /tmp/Naturals.tla
+Parsing file /tmp/FiniteSets.tla
+Parsing file /tmp/TLC.tla
+Parsing file /tmp/Sequences.tla
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TLC
+Semantic processing of module Lifecycle
+Starting... (2026-12-07 16:35:04)
+Implied-temporal checking--satisfiability problem has 1 branches.
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-07 16:35:04.
+Error: Invariant Safety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+s = [location |-> <<2, 4>>, epoch |-> 0, phase |-> "Open", root |-> "Live", retired |-> 0, ack |-> <<"None", "None">>, pending_req |-> <<0, 0>>, last_released |-> <<0, 0>>, release_history |-> <<{}, {}>>, mode |-> <<"Idle", "Task">>, active_root |-> <<"Safe", "R">>, stage |-> <<"Copy", "Cleanup">>, user_frame |-> <<TRUE, TRUE>>, kernel_frame |-> <<"Empty", "Suspended">>, owner |-> <<FALSE, TRUE>>, timer_used |-> <<FALSE, FALSE>>, busy_used |-> FALSE, bypassed |-> FALSE]
+
+State 2: <ClosePublish line 31, col 3 to line 33, col 70 of module Lifecycle>
+s = [location |-> <<2, 4>>, epoch |-> 1, phase |-> "Collect", root |-> "Revoking", retired |-> 0, ack |-> <<"None", "None">>, pending_req |-> <<0, 0>>, last_released |-> <<0, 0>>, release_history |-> <<{}, {}>>, mode |-> <<"Idle", "Task">>, active_root |-> <<"Safe", "R">>, stage |-> <<"Copy", "Cleanup">>, user_frame |-> <<TRUE, TRUE>>, kernel_frame |-> <<"Empty", "Suspended">>, owner |-> <<FALSE, TRUE>>, timer_used |-> <<FALSE, FALSE>>, busy_used |-> FALSE, bypassed |-> FALSE]
+
+State 3: <ReceiveRequest line 54, col 3 to line 59, col 67 of module Lifecycle>
+s = [location |-> <<2, 4>>, epoch |-> 1, phase |-> "Collect", root |-> "Revoking", retired |-> 0, ack |-> <<"None", "Pending">>, pending_req |-> <<0, 1>>, last_released |-> <<0, 0>>, release_history |-> <<{}, {}>>, mode |-> <<"Idle", "Task">>, active_root |-> <<"Safe", "R">>, stage |-> <<"Copy", "Cleanup">>, user_frame |-> <<TRUE, TRUE>>, kernel_frame |-> <<"Empty", "Suspended">>, owner |-> <<FALSE, TRUE>>, timer_used |-> <<FALSE, FALSE>>, busy_used |-> FALSE, bypassed |-> FALSE]
+
+State 4: <FinishExistingCopyLease line 92, col 3 to line 94, col 71 of module Lifecycle>
+s = [location |-> <<2, 4>>, epoch |-> 1, phase |-> "Collect", root |-> "Revoking", retired |-> 0, ack |-> <<"None", "Pending">>, pending_req |-> <<0, 1>>, last_released |-> <<0, 0>>, release_history |-> <<{}, {}>>, mode |-> <<"Idle", "Task">>, active_root |-> <<"Safe", "R">>, stage |-> <<"Boundary", "Cleanup">>, user_frame |-> <<TRUE, TRUE>>, kernel_frame |-> <<"Empty", "Suspended">>, owner |-> <<FALSE, TRUE>>, timer_used |-> <<FALSE, FALSE>>, busy_used |-> FALSE, bypassed |-> FALSE]
+
+State 5: <DrainCompleteOrReturnGate line 101, col 3 to line 106, col 30 of module Lifecycle>
+s = [location |-> <<2, 4>>, epoch |-> 1, phase |-> "Collect", root |-> "Revoking", retired |-> 0, ack |-> <<"None", "Pending">>, pending_req |-> <<0, 1>>, last_released |-> <<0, 0>>, release_history |-> <<{}, {}>>, mode |-> <<"Idle", "Task">>, active_root |-> <<"Safe", "R">>, stage |-> <<"User", "Cleanup">>, user_frame |-> <<FALSE, TRUE>>, kernel_frame |-> <<"Empty", "Suspended">>, owner |-> <<FALSE, TRUE>>, timer_used |-> <<FALSE, FALSE>>, busy_used |-> FALSE, bypassed |-> TRUE]
+
+72 states generated, 45 distinct states found, 22 states left on queue.
+The depth of the complete state graph search is 5.
+The average outdegree of the complete state graph is 2 (minimum is 1, the maximum 4 and the 95th percentile is 4).
+Finished in 00s at (2026-12-07 16:35:04)

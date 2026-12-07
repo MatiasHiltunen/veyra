@@ -1,0 +1,651 @@
+[
+  {
+    "action": "Init",
+    "state": {
+      "epoch": 0,
+      "phase": "Open",
+      "root": "Live",
+      "retired": 0,
+      "ack": [
+        "None",
+        "None"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Task"
+      ],
+      "active_root": [
+        "Safe",
+        "R"
+      ],
+      "location": [
+        2,
+        4
+      ],
+      "stage": [
+        "Copy",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Empty",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "ClosePublish",
+    "state": {
+      "epoch": 1,
+      "phase": "Collect",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "None",
+        "None"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Task"
+      ],
+      "active_root": [
+        "Safe",
+        "R"
+      ],
+      "location": [
+        2,
+        4
+      ],
+      "stage": [
+        "Copy",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Empty",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "PollPark(0)",
+    "state": {
+      "epoch": 1,
+      "phase": "Collect",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Parked",
+        "None"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Task"
+      ],
+      "active_root": [
+        "Safe",
+        "R"
+      ],
+      "location": [
+        2,
+        4
+      ],
+      "stage": [
+        "Copy",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Empty",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "FinishExistingCopyLease(1)",
+    "state": {
+      "epoch": 1,
+      "phase": "Collect",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Parked",
+        "None"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Task"
+      ],
+      "active_root": [
+        "Safe",
+        "R"
+      ],
+      "location": [
+        2,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Empty",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "DrainCompleteOrReturnGate(1)",
+    "state": {
+      "epoch": 1,
+      "phase": "Collect",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Parked",
+        "Parked"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Idle"
+      ],
+      "active_root": [
+        "Safe",
+        "Safe"
+      ],
+      "location": [
+        8,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Suspended",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "CompleteArchitecturalRetirement",
+    "state": {
+      "epoch": 1,
+      "phase": "Sync",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Parked",
+        "Parked"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Idle"
+      ],
+      "active_root": [
+        "Safe",
+        "Safe"
+      ],
+      "location": [
+        8,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Suspended",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "LocalContextSync(0)",
+    "state": {
+      "epoch": 1,
+      "phase": "Sync",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Synced",
+        "Parked"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Idle"
+      ],
+      "active_root": [
+        "Safe",
+        "Safe"
+      ],
+      "location": [
+        8,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Suspended",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "LocalContextSync(1)",
+    "state": {
+      "epoch": 1,
+      "phase": "Sync",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Synced",
+        "Synced"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Idle"
+      ],
+      "active_root": [
+        "Safe",
+        "Safe"
+      ],
+      "location": [
+        8,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Suspended",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "PublishRelease",
+    "state": {
+      "epoch": 1,
+      "phase": "Release",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Synced",
+        "Synced"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        0,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Idle"
+      ],
+      "active_root": [
+        "Safe",
+        "Safe"
+      ],
+      "location": [
+        8,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Suspended",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "ReleaseAck(0)",
+    "state": {
+      "epoch": 1,
+      "phase": "Release",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Released",
+        "Synced"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        2,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Idle"
+      ],
+      "active_root": [
+        "Safe",
+        "Safe"
+      ],
+      "location": [
+        8,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Suspended",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  },
+  {
+    "action": "IncorrectRejoinReleasedEpoch(0)",
+    "state": {
+      "epoch": 1,
+      "phase": "Release",
+      "root": "Revoking",
+      "retired": 0,
+      "ack": [
+        "Parked",
+        "Synced"
+      ],
+      "pending_req": [
+        0,
+        0
+      ],
+      "last_released": [
+        0,
+        0
+      ],
+      "release_history": [
+        2,
+        0
+      ],
+      "mode": [
+        "Idle",
+        "Idle"
+      ],
+      "active_root": [
+        "Safe",
+        "Safe"
+      ],
+      "location": [
+        8,
+        4
+      ],
+      "stage": [
+        "Boundary",
+        "Cleanup"
+      ],
+      "user_frame": [
+        true,
+        true
+      ],
+      "kernel_frame": [
+        "Suspended",
+        "Suspended"
+      ],
+      "owner": [
+        false,
+        true
+      ],
+      "timer_used": [
+        false,
+        false
+      ],
+      "busy_used": false,
+      "bypassed": false
+    }
+  }
+]

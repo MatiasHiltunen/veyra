@@ -1,0 +1,12 @@
+veyra-spike 1
+declare locals_bank4 bank4 cleanup_credit 32 ceiling 128
+fn locals_bank4
+carry a arg0
+carry b arg1
+local saved 24
+store saved 16 a
+add b a b
+load a saved 16
+add a a b
+return a
+end

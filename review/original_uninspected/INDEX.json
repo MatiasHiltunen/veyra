@@ -1,0 +1,175 @@
+{
+  "scope": "Original published snapshot only; not R1 code or execution results",
+  "max_part_bytes": 18000,
+  "files": [
+    {
+      "source_path": "spike/checker.py",
+      "source_bytes": 43110,
+      "source_sha256": "98c56004d9e00249d553598f1bcd1810de090e092bf4567ee104c7ef91f64f71",
+      "encoding": "utf-8",
+      "text_payload_bytes": 43110,
+      "text_payload_sha256": "98c56004d9e00249d553598f1bcd1810de090e092bf4567ee104c7ef91f64f71",
+      "parts": [
+        {
+          "file": "part_01_checker_py.md",
+          "first_line": 1,
+          "last_line": 322,
+          "payload_bytes": 16486,
+          "payload_sha256": "8ec0ebb03ed7ec244c63335901ef96ca507315232d1a850df1f1ff21557b9dcd",
+          "file_bytes": 17075,
+          "file_sha256": "699658fdd5346be9db711ecfb0d129076f91de24ea55037805cfe9e7212fb108"
+        },
+        {
+          "file": "part_02_checker_py.md",
+          "first_line": 323,
+          "last_line": 587,
+          "payload_bytes": 16487,
+          "payload_sha256": "bd3fa742feb099227190870c0d6a1896c1e792b801e6e93298927537d2fc44d5",
+          "file_bytes": 17078,
+          "file_sha256": "964f1e9d46ce1bbd41775ef980dd5ba45d1af861f9bae30e7cab0816dfb09543"
+        },
+        {
+          "file": "part_03_checker_py.md",
+          "first_line": 588,
+          "last_line": 769,
+          "payload_bytes": 10137,
+          "payload_sha256": "87f7883f25cdaebc7b2a06b8c4d8febbb65e4e15a6abf03328fe70fde1fdc6c0",
+          "file_bytes": 10728,
+          "file_sha256": "1ac577b9cc4a9f0434212d4962c9533d6e1c132a932f0e9f1e36246c8547cdca"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/execution.py",
+      "source_bytes": 10514,
+      "source_sha256": "696c96e4cf41e1fef6ab602a38304c0e4a223ddd16cb5b6ba380b44f84f6706a",
+      "encoding": "utf-8",
+      "text_payload_bytes": 10514,
+      "text_payload_sha256": "696c96e4cf41e1fef6ab602a38304c0e4a223ddd16cb5b6ba380b44f84f6706a",
+      "parts": [
+        {
+          "file": "part_04_execution_py.md",
+          "first_line": 1,
+          "last_line": 194,
+          "payload_bytes": 10514,
+          "payload_sha256": "696c96e4cf41e1fef6ab602a38304c0e4a223ddd16cb5b6ba380b44f84f6706a",
+          "file_bytes": 11112,
+          "file_sha256": "b797458568ca773b253ce35a27c7fb8b94f740fa03d5c3eb9000de4439e9d7f3"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/oracle.py",
+      "source_bytes": 6965,
+      "source_sha256": "9ff22b838dac8fd2cb1c0e67bbfff0c740daf5c9d8864b1449e493d5ea724a64",
+      "encoding": "utf-8",
+      "text_payload_bytes": 6965,
+      "text_payload_sha256": "9ff22b838dac8fd2cb1c0e67bbfff0c740daf5c9d8864b1449e493d5ea724a64",
+      "parts": [
+        {
+          "file": "part_05_oracle_py.md",
+          "first_line": 1,
+          "last_line": 176,
+          "payload_bytes": 6965,
+          "payload_sha256": "9ff22b838dac8fd2cb1c0e67bbfff0c740daf5c9d8864b1449e493d5ea724a64",
+          "file_bytes": 7558,
+          "file_sha256": "8ebf8341f323e301b090bcc33f588672df32a836f1acd88da83d3d51d9f061e9"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/run_native.py",
+      "source_bytes": 16573,
+      "source_sha256": "48bb384354ed3d42bfe2082370bbb8adc280006baf06607325bee93bae8e4a62",
+      "encoding": "utf-8",
+      "text_payload_bytes": 16573,
+      "text_payload_sha256": "48bb384354ed3d42bfe2082370bbb8adc280006baf06607325bee93bae8e4a62",
+      "parts": [
+        {
+          "file": "part_06_run_native_py.md",
+          "first_line": 1,
+          "last_line": 264,
+          "payload_bytes": 16473,
+          "payload_sha256": "c0f84a9251bb2697bd6322e9083e968134fa3e081221571a2354f6bcef2a9a91",
+          "file_bytes": 17072,
+          "file_sha256": "98d2d336cdb00878efa0498ebb381691963a01a7ef48b26eb995831e081997e9"
+        },
+        {
+          "file": "part_07_run_native_py.md",
+          "first_line": 265,
+          "last_line": 267,
+          "payload_bytes": 100,
+          "payload_sha256": "1c617bd4ac529548f2d0965fd30ac9a69d89e174e43f5d2691428fb95409f259",
+          "file_bytes": 699,
+          "file_sha256": "d47323cbe3892c6b898cdd845c2e97d84524a737046067c18177a4daa26c1ba5"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/examples/n8_k64.vow",
+      "source_bytes": 298,
+      "source_sha256": "38c9b03bf864f70b9b842efdf58e97ae1000c8c79e044d23339b84cab4f8b7df",
+      "encoding": "utf-8",
+      "text_payload_bytes": 298,
+      "text_payload_sha256": "38c9b03bf864f70b9b842efdf58e97ae1000c8c79e044d23339b84cab4f8b7df",
+      "parts": [
+        {
+          "file": "part_08_n8_k64_vow.md",
+          "first_line": 1,
+          "last_line": 19,
+          "payload_bytes": 298,
+          "payload_sha256": "38c9b03bf864f70b9b842efdf58e97ae1000c8c79e044d23339b84cab4f8b7df",
+          "file_bytes": 898,
+          "file_sha256": "2652675c1aef9c71f63bcbe2fd3e4e4cd294584a60de51b69f9b77bcc4623c8d"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/examples/generated/n8_k64.manifest.json",
+      "source_bytes": 10235,
+      "source_sha256": "7211db91b37cac86177a441a600c9e5a2db9865afcb6befe5e20f5ac4b6a6d9a",
+      "encoding": "utf-8",
+      "text_payload_bytes": 10235,
+      "text_payload_sha256": "7211db91b37cac86177a441a600c9e5a2db9865afcb6befe5e20f5ac4b6a6d9a",
+      "parts": [
+        {
+          "file": "part_09_n8_k64_manifest_json.md",
+          "first_line": 1,
+          "last_line": 508,
+          "payload_bytes": 10235,
+          "payload_sha256": "7211db91b37cac86177a441a600c9e5a2db9865afcb6befe5e20f5ac4b6a6d9a",
+          "file_bytes": 10860,
+          "file_sha256": "84ea663a2e46e9c8a53d64ee03d68e5c642a57ea9a53ba1419b74384466f0888"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/examples/generated/n8_k64.elf",
+      "source_bytes": 4632,
+      "source_sha256": "9ce8f156cdb2df00407f60b4976dbf8a7b0a1aa1c21e588a97f910ab0b8a289b",
+      "encoding": "hex32",
+      "text_payload_bytes": 9409,
+      "text_payload_sha256": "b02ae184fbe54e21aa16e8faa6764451af7b8d1fe5e8b4c3534aad2ed39569ec",
+      "parts": [
+        {
+          "file": "part_10_n8_k64_elf.md",
+          "first_line": 1,
+          "last_line": 145,
+          "payload_bytes": 9409,
+          "payload_sha256": "b02ae184fbe54e21aa16e8faa6764451af7b8d1fe5e8b4c3534aad2ed39569ec",
+          "file_bytes": 10022,
+          "file_sha256": "24189f70ee177cbd81ccc9a88509690d22769c417e71cc6067da0c0d009e3ec0"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    }
+  ],
+  "parts": 10,
+  "status": "all source files reconstructed byte-for-byte"
+}

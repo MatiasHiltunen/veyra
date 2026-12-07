@@ -1,0 +1,298 @@
+[
+  {
+    "name": "E_smaller_than_frame_checked_add",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "checked_add F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "337342be967d1bfc66352bc9c2856f815d490a1f7aee87afcccb499e971f61fa"
+  },
+  {
+    "name": "E_smaller_than_frame_direct_call",
+    "fixture": "direct_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "caller F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "bd5de807789ad5d488cb7e95f857e5a6655499346bfcb821f7b3ca4ca86c95e6"
+  },
+  {
+    "name": "E_smaller_than_frame_large_frame_bank8",
+    "fixture": "large_frame_bank8",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "large_frame_bank8 F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "9c4cddc2da64e6fde73793868f2c8fadc19ecd14fa853207a42757e09ebf8feb"
+  },
+  {
+    "name": "E_smaller_than_frame_literal",
+    "fixture": "literal",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "literal F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "e8bc48639bd6ec3f13619e3b7753e824c1c6b9e330428f1ebc1e25069575306a"
+  },
+  {
+    "name": "E_smaller_than_frame_locals_bank4",
+    "fixture": "locals_bank4",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "locals_bank4 F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "489711dfbd833d7609558be964d7953b9c7b2696057f52c463ccba2ad67169c4"
+  },
+  {
+    "name": "E_smaller_than_frame_rel32_call",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "through_table F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "fc7cdd3562a1395599520e4c26b24b7ca48510b283e05d42586fcf67b1206b84"
+  },
+  {
+    "name": "guard_underflow_condition_reversed",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical b_cond operand/guard at 0x1010: b_cond",
+    "mutant_sha256": "153847c629a09966409386674c296fa0fbdcd1ec9c160a7b6b01a70790207f92"
+  },
+  {
+    "name": "guard_extent_condition_reversed",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical b_cond operand/guard at 0x1018: b_cond",
+    "mutant_sha256": "8d25ff326d48de5fd1c8377bf8b644e946f455c51479f19b1349478c4af7fbc6"
+  },
+  {
+    "name": "guard_removed_NOP",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical b_cond operand/guard at 0x1010: nop",
+    "mutant_sha256": "c280cf9f3558a3b8dd96d734673d63c1e404c98e42d87215b0d985d52ba56a49"
+  },
+  {
+    "name": "x28_clobber_in_prologue",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical movz operand/guard at 0x1000: movz",
+    "mutant_sha256": "2bfd4ef854788c063f44c4bd7e85e3ffd7655a113db080188fb9e89c98864f5b"
+  },
+  {
+    "name": "wrong_saved_frame_pointer",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical stp operand/guard at 0x1028: stp",
+    "mutant_sha256": "9999bff9241e12cfff1bd3e53050363581cdb1de26c1f30eb52485e3082938b3"
+  },
+  {
+    "name": "F_zero",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "checked_add frame/credit/ceiling alignment or range violation",
+    "mutant_sha256": "ca9732cdc6b88eb63b326b1dab7cb6e973466bbc1e3b7744dab3d237d7238405"
+  },
+  {
+    "name": "allocation_uses_E",
+    "fixture": "locals_bank4",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "locals_bank4 F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "d9682f88186ed70b98944eb325819ef38e45aa6c2737f3b538debace6f39fed3"
+  },
+  {
+    "name": "guard_K_unaligned_metadata",
+    "fixture": "locals_bank4",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "locals_bank4 frame/credit/ceiling alignment or range violation",
+    "mutant_sha256": "79d9c33e4307b0ca08a88c2728986baf0bfdf37fa0832b8fe05f56fc30a8b615"
+  },
+  {
+    "name": "caller_ceiling_too_small",
+    "fixture": "direct_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "caller F/E separation, credit equation or admission ceiling violation",
+    "mutant_sha256": "d65eccbaf3f91e12622f5b8b711ebe1f364245a2eefff17a18ca11c21a965db8"
+  },
+  {
+    "name": "frame_size_certificate_forged",
+    "fixture": "large_frame_bank8",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "large_frame_bank8 final F/E materializations disagree with metadata",
+    "mutant_sha256": "8b135cb202cb01423ad0de68d320dfe5afd869adc7fd7fa5ad57f2122c0f2ac3"
+  },
+  {
+    "name": "missing_fixup",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "fixup list does not cover every admitted patch site",
+    "mutant_sha256": "919b1a782c75905f75d4a13309e0fe7d8280f56b565b1f5a19b623233fadf19b"
+  },
+  {
+    "name": "fixup_opcode_mask",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "fixup kind/mask changes opcode or operand bits",
+    "mutant_sha256": "919b1a782c75905f75d4a13309e0fe7d8280f56b565b1f5a19b623233fadf19b"
+  },
+  {
+    "name": "fixup_duplicate",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "unrecognized, duplicate or overlapping fixup site",
+    "mutant_sha256": "919b1a782c75905f75d4a13309e0fe7d8280f56b565b1f5a19b623233fadf19b"
+  },
+  {
+    "name": "ELF_entry_inside_prologue",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "ELF entry is not the first internal-ABI function",
+    "mutant_sha256": "b28936341727f538059b10e8a6c7b3359de20ebeb0bdde9c51997966b97e87d9"
+  },
+  {
+    "name": "ELF_RX_segment_writable",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "segment 1 must be R or RX (no writable image in this experiment)",
+    "mutant_sha256": "d0991db716a6af8ad148eb9e7d48fb73047a3acfb8a4ea9575dcf08be0b83eb7"
+  },
+  {
+    "name": "ELF_RO_segment_executable",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "segment 0 overlays executable bytes with headers",
+    "mutant_sha256": "6a90aee0107c2904eb8d85260ce12edf9c230f80fa7f700dc0b822212d917f9c"
+  },
+  {
+    "name": "ELF_unadmitted_dynamic_segment",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "program header 0 is not an admitted PT_LOAD",
+    "mutant_sha256": "3e575593d2e5270803f57decdfc9cf6add0e9d7d1b43f5346ce71f131a7631bf"
+  },
+  {
+    "name": "ELF_filesz_exceeds_memsz",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "segment 1 has unsupported empty/zero-fill extent or filesz/memsz mismatch",
+    "mutant_sha256": "a4c96aca1f41df980b32c02751a08dd221bb1f3bdf8e42d60cdb7f0a4c350ac7"
+  },
+  {
+    "name": "ELF_unaligned_load",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "segment 1 violates pinned page alignment",
+    "mutant_sha256": "81894e8201c5a6284e97cfebb5efe9a2bc7e7443cd4ba18d1bd6efe4768ba4f9"
+  },
+  {
+    "name": "ELF_trailing_unknown_bytes",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "trailing bytes beyond admitted ELF regions",
+    "mutant_sha256": "221853898d4f9c9d50f596c441ee479efa405626b623401a9ae797358b12ecf2"
+  },
+  {
+    "name": "relative_target_instruction_interior",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "rel32 cell 0xb0 does not name an admitted function entry",
+    "mutant_sha256": "cf643349eab6676923d3f2bf030560a65c5e1044dd1cff42adda2082ebb2ce37"
+  },
+  {
+    "name": "relative_target_outside_image",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "rel32 cell 0xb0 does not name an admitted function entry",
+    "mutant_sha256": "de0e770a3a4591a4bb4c9ef3e1ffeabc06b156fd71423ed724a8f70be58bdbb7"
+  },
+  {
+    "name": "relative_table_bound_forged",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "table exceeds immutable file-backed segment",
+    "mutant_sha256": "126f7825ef162ad7ad4e20b0e63b2959498c922f72684200156adc015cfffd2e"
+  },
+  {
+    "name": "relative_table_ceiling_forged",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "table callbacks ceiling is outside its integer domain",
+    "mutant_sha256": "126f7825ef162ad7ad4e20b0e63b2959498c922f72684200156adc015cfffd2e"
+  },
+  {
+    "name": "checked_add_without_flags",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical add_reg operand/guard at 0x1040: add_reg",
+    "mutant_sha256": "ce6513bc395bfcb007c636471ad817957ea2c7ec7e97397d238ed66587504a89"
+  },
+  {
+    "name": "overflow_branch_reversed",
+    "fixture": "checked_add",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical b_cond operand/guard at 0x1044: b_cond",
+    "mutant_sha256": "153af01018ec384229af35571eee17f771b674aeda36c704a6f29facf745279d"
+  },
+  {
+    "name": "local_load_from_uninitialized_cell",
+    "fixture": "locals_bank4",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "locals_bank4: uninitialized local read at FP-48",
+    "mutant_sha256": "93d525ac0ada29fcecce5d1103800e88eb84f2f86d52df62f550c24a79d3bb03"
+  },
+  {
+    "name": "BL_into_callee_interior",
+    "fixture": "direct_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "direct call does not name an admitted entry",
+    "mutant_sha256": "239b1577d33725b58c451c477721a5595c8cf3a5dc867752cd3dbc22764fc3ca"
+  },
+  {
+    "name": "relative_wrong_ADD_anchor",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical add_reg operand/guard at 0x1074: add_reg",
+    "mutant_sha256": "7e1ac024c3ece3e2da50a847e3f2492a294ceaefaf28aeb188386809f24221e3"
+  },
+  {
+    "name": "relative_unsigned_or_wide_load",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical ldrsw operand/guard at 0x1070: ldr",
+    "mutant_sha256": "fa8f3cc05e57de7d20bef5e59d7d5de20b4a88dd9edbfb07b9950e7a56bbacdd"
+  },
+  {
+    "name": "relative_call_through_floor_register",
+    "fixture": "rel32_call",
+    "classification": "invalid native recipe/container/contract",
+    "result": "rejected",
+    "reason": "noncanonical blr operand/guard at 0x1078: blr",
+    "mutant_sha256": "44b15150ff16c99e6f87bbcbe3f395a06d8ab24ac01c78ebff51894eb53cb8f1"
+  }
+]

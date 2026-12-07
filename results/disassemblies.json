@@ -1,0 +1,1940 @@
+{
+  "checked_add": [
+    {
+      "pc": 4096,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4100,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4104,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4108,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4112,
+      "word": "e3020054",
+      "capstone": "b.lo #0x106c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4116,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4120,
+      "word": "a3020054",
+      "capstone": "b.lo #0x106c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4124,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4128,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4132,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4136,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4140,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4144,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4148,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4152,
+      "word": "e90300aa",
+      "capstone": "mov x9, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4156,
+      "word": "ea0301aa",
+      "capstone": "mov x10, x1",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4160,
+      "word": "29010aab",
+      "capstone": "adds x9, x9, x10",
+      "decoder_op": "add_reg"
+    },
+    {
+      "pc": 4164,
+      "word": "82000054",
+      "capstone": "b.hs #0x1054",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4168,
+      "word": "e00309aa",
+      "capstone": "mov x0, x9",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4172,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4176,
+      "word": "04000014",
+      "capstone": "b #0x1060",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4180,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4184,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4188,
+      "word": "01000014",
+      "capstone": "b #0x1060",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4192,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4196,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4200,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4204,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    }
+  ],
+  "direct_call": [
+    {
+      "pc": 4096,
+      "word": "0f0880d2",
+      "capstone": "mov x15, #0x40",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4100,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4104,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4108,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4112,
+      "word": "63040054",
+      "capstone": "b.lo #0x109c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4116,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4120,
+      "word": "23040054",
+      "capstone": "b.lo #0x109c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4124,
+      "word": "0f0680d2",
+      "capstone": "mov x15, #0x30",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4128,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4132,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4136,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4140,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4144,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4148,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4152,
+      "word": "b3831ff8",
+      "capstone": "stur x19, [x29, #-8]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4156,
+      "word": "b4031ff8",
+      "capstone": "stur x20, [x29, #-0x10]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4160,
+      "word": "b5831ef8",
+      "capstone": "stur x21, [x29, #-0x18]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4164,
+      "word": "b6031ef8",
+      "capstone": "stur x22, [x29, #-0x20]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4168,
+      "word": "f30300aa",
+      "capstone": "mov x19, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4172,
+      "word": "f40301aa",
+      "capstone": "mov x20, x1",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4176,
+      "word": "e00313aa",
+      "capstone": "mov x0, x19",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4180,
+      "word": "e10314aa",
+      "capstone": "mov x1, x20",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4184,
+      "word": "12000094",
+      "capstone": "bl #0x10a0",
+      "decoder_op": "bl"
+    },
+    {
+      "pc": 4188,
+      "word": "3f0000f1",
+      "capstone": "cmp x1, #0",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4192,
+      "word": "01010054",
+      "capstone": "b.ne #0x1080",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4196,
+      "word": "f30300aa",
+      "capstone": "mov x19, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4200,
+      "word": "e00313aa",
+      "capstone": "mov x0, x19",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4204,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4208,
+      "word": "04000014",
+      "capstone": "b #0x1080",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4212,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4216,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4220,
+      "word": "01000014",
+      "capstone": "b #0x1080",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4224,
+      "word": "b3835ff8",
+      "capstone": "ldur x19, [x29, #-8]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4228,
+      "word": "b4035ff8",
+      "capstone": "ldur x20, [x29, #-0x10]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4232,
+      "word": "b5835ef8",
+      "capstone": "ldur x21, [x29, #-0x18]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4236,
+      "word": "b6035ef8",
+      "capstone": "ldur x22, [x29, #-0x20]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4240,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4244,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4248,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4252,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    },
+    {
+      "pc": 4256,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4260,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4264,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4268,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4272,
+      "word": "e3020054",
+      "capstone": "b.lo #0x110c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4276,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4280,
+      "word": "a3020054",
+      "capstone": "b.lo #0x110c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4284,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4288,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4292,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4296,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4300,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4304,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4308,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4312,
+      "word": "e90300aa",
+      "capstone": "mov x9, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4316,
+      "word": "ea0301aa",
+      "capstone": "mov x10, x1",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4320,
+      "word": "29010aab",
+      "capstone": "adds x9, x9, x10",
+      "decoder_op": "add_reg"
+    },
+    {
+      "pc": 4324,
+      "word": "82000054",
+      "capstone": "b.hs #0x10f4",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4328,
+      "word": "e00309aa",
+      "capstone": "mov x0, x9",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4332,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4336,
+      "word": "04000014",
+      "capstone": "b #0x1100",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4340,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4344,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4348,
+      "word": "01000014",
+      "capstone": "b #0x1100",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4352,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4356,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4360,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4364,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    }
+  ],
+  "large_frame_bank8": [
+    {
+      "pc": 4096,
+      "word": "0f1a80d2",
+      "capstone": "mov x15, #0xd0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4100,
+      "word": "2f00a0f2",
+      "capstone": "movk x15, #1, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4104,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4108,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4112,
+      "word": "e3050054",
+      "capstone": "b.lo #0x10cc",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4116,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4120,
+      "word": "a3050054",
+      "capstone": "b.lo #0x10cc",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4124,
+      "word": "0f1280d2",
+      "capstone": "mov x15, #0x90",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4128,
+      "word": "2f00a0f2",
+      "capstone": "movk x15, #1, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4132,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4136,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4140,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4144,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4148,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4152,
+      "word": "b3831ff8",
+      "capstone": "stur x19, [x29, #-8]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4156,
+      "word": "b4031ff8",
+      "capstone": "stur x20, [x29, #-0x10]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4160,
+      "word": "b5831ef8",
+      "capstone": "stur x21, [x29, #-0x18]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4164,
+      "word": "b6031ef8",
+      "capstone": "stur x22, [x29, #-0x20]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4168,
+      "word": "b7831df8",
+      "capstone": "stur x23, [x29, #-0x28]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4172,
+      "word": "b8031df8",
+      "capstone": "stur x24, [x29, #-0x30]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4176,
+      "word": "b9831cf8",
+      "capstone": "stur x25, [x29, #-0x38]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4180,
+      "word": "ba031cf8",
+      "capstone": "stur x26, [x29, #-0x40]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4184,
+      "word": "f30300aa",
+      "capstone": "mov x19, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4188,
+      "word": "f40301aa",
+      "capstone": "mov x20, x1",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4192,
+      "word": "0f1080d2",
+      "capstone": "mov x15, #0x80",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4196,
+      "word": "2f00a0f2",
+      "capstone": "movk x15, #1, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4200,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4204,
+      "word": "130200f9",
+      "capstone": "str x19, [x16]",
+      "decoder_op": "str"
+    },
+    {
+      "pc": 4208,
+      "word": "0f1080d2",
+      "capstone": "mov x15, #0x80",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4212,
+      "word": "2f00a0f2",
+      "capstone": "movk x15, #1, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4216,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4220,
+      "word": "140240f9",
+      "capstone": "ldr x20, [x16]",
+      "decoder_op": "ldr"
+    },
+    {
+      "pc": 4224,
+      "word": "730214ab",
+      "capstone": "adds x19, x19, x20",
+      "decoder_op": "add_reg"
+    },
+    {
+      "pc": 4228,
+      "word": "82000054",
+      "capstone": "b.hs #0x1094",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4232,
+      "word": "e00313aa",
+      "capstone": "mov x0, x19",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4236,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4240,
+      "word": "04000014",
+      "capstone": "b #0x10a0",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4244,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4248,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4252,
+      "word": "01000014",
+      "capstone": "b #0x10a0",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4256,
+      "word": "b3835ff8",
+      "capstone": "ldur x19, [x29, #-8]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4260,
+      "word": "b4035ff8",
+      "capstone": "ldur x20, [x29, #-0x10]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4264,
+      "word": "b5835ef8",
+      "capstone": "ldur x21, [x29, #-0x18]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4268,
+      "word": "b6035ef8",
+      "capstone": "ldur x22, [x29, #-0x20]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4272,
+      "word": "b7835df8",
+      "capstone": "ldur x23, [x29, #-0x28]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4276,
+      "word": "b8035df8",
+      "capstone": "ldur x24, [x29, #-0x30]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4280,
+      "word": "b9835cf8",
+      "capstone": "ldur x25, [x29, #-0x38]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4284,
+      "word": "ba035cf8",
+      "capstone": "ldur x26, [x29, #-0x40]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4288,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4292,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4296,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4300,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    }
+  ],
+  "literal": [
+    {
+      "pc": 4096,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4100,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4104,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4108,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4112,
+      "word": "e3020054",
+      "capstone": "b.lo #0x106c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4116,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4120,
+      "word": "a3020054",
+      "capstone": "b.lo #0x106c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4124,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4128,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4132,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4136,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4140,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4144,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4148,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4152,
+      "word": "09de9bd2",
+      "capstone": "mov x9, #0xdef0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4156,
+      "word": "8957b3f2",
+      "capstone": "movk x9, #0x9abc, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4160,
+      "word": "09cfcaf2",
+      "capstone": "movk x9, #0x5678, lsl #32",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4164,
+      "word": "8946e2f2",
+      "capstone": "movk x9, #0x1234, lsl #48",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4168,
+      "word": "e00309aa",
+      "capstone": "mov x0, x9",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4172,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4176,
+      "word": "04000014",
+      "capstone": "b #0x1060",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4180,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4184,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4188,
+      "word": "01000014",
+      "capstone": "b #0x1060",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4192,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4196,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4200,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4204,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    }
+  ],
+  "locals_bank4": [
+    {
+      "pc": 4096,
+      "word": "0f0e80d2",
+      "capstone": "mov x15, #0x70",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4100,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4104,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4108,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4112,
+      "word": "63040054",
+      "capstone": "b.lo #0x109c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4116,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4120,
+      "word": "23040054",
+      "capstone": "b.lo #0x109c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4124,
+      "word": "0f0a80d2",
+      "capstone": "mov x15, #0x50",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4128,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4132,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4136,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4140,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4144,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4148,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4152,
+      "word": "b3831ff8",
+      "capstone": "stur x19, [x29, #-8]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4156,
+      "word": "b4031ff8",
+      "capstone": "stur x20, [x29, #-0x10]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4160,
+      "word": "b5831ef8",
+      "capstone": "stur x21, [x29, #-0x18]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4164,
+      "word": "b6031ef8",
+      "capstone": "stur x22, [x29, #-0x20]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4168,
+      "word": "f30300aa",
+      "capstone": "mov x19, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4172,
+      "word": "f40301aa",
+      "capstone": "mov x20, x1",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4176,
+      "word": "b3831cf8",
+      "capstone": "stur x19, [x29, #-0x38]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4180,
+      "word": "740214ab",
+      "capstone": "adds x20, x19, x20",
+      "decoder_op": "add_reg"
+    },
+    {
+      "pc": 4184,
+      "word": "e2000054",
+      "capstone": "b.hs #0x1074",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4188,
+      "word": "b3835cf8",
+      "capstone": "ldur x19, [x29, #-0x38]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4192,
+      "word": "730214ab",
+      "capstone": "adds x19, x19, x20",
+      "decoder_op": "add_reg"
+    },
+    {
+      "pc": 4196,
+      "word": "82000054",
+      "capstone": "b.hs #0x1074",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4200,
+      "word": "e00313aa",
+      "capstone": "mov x0, x19",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4204,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4208,
+      "word": "04000014",
+      "capstone": "b #0x1080",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4212,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4216,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4220,
+      "word": "01000014",
+      "capstone": "b #0x1080",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4224,
+      "word": "b3835ff8",
+      "capstone": "ldur x19, [x29, #-8]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4228,
+      "word": "b4035ff8",
+      "capstone": "ldur x20, [x29, #-0x10]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4232,
+      "word": "b5835ef8",
+      "capstone": "ldur x21, [x29, #-0x18]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4236,
+      "word": "b6035ef8",
+      "capstone": "ldur x22, [x29, #-0x20]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4240,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4244,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4248,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4252,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    }
+  ],
+  "rel32_call": [
+    {
+      "pc": 4096,
+      "word": "0f0c80d2",
+      "capstone": "mov x15, #0x60",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4100,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4104,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4108,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4112,
+      "word": "e3050054",
+      "capstone": "b.lo #0x10cc",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4116,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4120,
+      "word": "a3050054",
+      "capstone": "b.lo #0x10cc",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4124,
+      "word": "0f0a80d2",
+      "capstone": "mov x15, #0x50",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4128,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4132,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4136,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4140,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4144,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4148,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4152,
+      "word": "b3831ff8",
+      "capstone": "stur x19, [x29, #-8]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4156,
+      "word": "b4031ff8",
+      "capstone": "stur x20, [x29, #-0x10]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4160,
+      "word": "b5831ef8",
+      "capstone": "stur x21, [x29, #-0x18]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4164,
+      "word": "b6031ef8",
+      "capstone": "stur x22, [x29, #-0x20]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4168,
+      "word": "b7831df8",
+      "capstone": "stur x23, [x29, #-0x28]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4172,
+      "word": "b8031df8",
+      "capstone": "stur x24, [x29, #-0x30]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4176,
+      "word": "b9831cf8",
+      "capstone": "stur x25, [x29, #-0x38]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4180,
+      "word": "ba031cf8",
+      "capstone": "stur x26, [x29, #-0x40]",
+      "decoder_op": "stur"
+    },
+    {
+      "pc": 4184,
+      "word": "f30300aa",
+      "capstone": "mov x19, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4188,
+      "word": "f40301aa",
+      "capstone": "mov x20, x1",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4192,
+      "word": "e00313aa",
+      "capstone": "mov x0, x19",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4196,
+      "word": "e10314aa",
+      "capstone": "mov x1, x20",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4200,
+      "word": "effffff0",
+      "capstone": "adrp x15, #0",
+      "decoder_op": "adrp"
+    },
+    {
+      "pc": 4204,
+      "word": "efc10291",
+      "capstone": "add x15, x15, #0xb0",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4208,
+      "word": "f00180b9",
+      "capstone": "ldrsw x16, [x15]",
+      "decoder_op": "ldrsw"
+    },
+    {
+      "pc": 4212,
+      "word": "f101108b",
+      "capstone": "add x17, x15, x16",
+      "decoder_op": "add_reg"
+    },
+    {
+      "pc": 4216,
+      "word": "20023fd6",
+      "capstone": "blr x17",
+      "decoder_op": "blr"
+    },
+    {
+      "pc": 4220,
+      "word": "3f0000f1",
+      "capstone": "cmp x1, #0",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4224,
+      "word": "01010054",
+      "capstone": "b.ne #0x10a0",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4228,
+      "word": "f30300aa",
+      "capstone": "mov x19, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4232,
+      "word": "e00313aa",
+      "capstone": "mov x0, x19",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4236,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4240,
+      "word": "04000014",
+      "capstone": "b #0x10a0",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4244,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4248,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4252,
+      "word": "01000014",
+      "capstone": "b #0x10a0",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4256,
+      "word": "b3835ff8",
+      "capstone": "ldur x19, [x29, #-8]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4260,
+      "word": "b4035ff8",
+      "capstone": "ldur x20, [x29, #-0x10]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4264,
+      "word": "b5835ef8",
+      "capstone": "ldur x21, [x29, #-0x18]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4268,
+      "word": "b6035ef8",
+      "capstone": "ldur x22, [x29, #-0x20]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4272,
+      "word": "b7835df8",
+      "capstone": "ldur x23, [x29, #-0x28]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4276,
+      "word": "b8035df8",
+      "capstone": "ldur x24, [x29, #-0x30]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4280,
+      "word": "b9835cf8",
+      "capstone": "ldur x25, [x29, #-0x38]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4284,
+      "word": "ba035cf8",
+      "capstone": "ldur x26, [x29, #-0x40]",
+      "decoder_op": "ldur"
+    },
+    {
+      "pc": 4288,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4292,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4296,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4300,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    },
+    {
+      "pc": 4304,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4308,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4312,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4316,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4320,
+      "word": "e3020054",
+      "capstone": "b.lo #0x113c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4324,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4328,
+      "word": "a3020054",
+      "capstone": "b.lo #0x113c",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4332,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4336,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4340,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4344,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4348,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4352,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4356,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4360,
+      "word": "e90300aa",
+      "capstone": "mov x9, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4364,
+      "word": "ea0301aa",
+      "capstone": "mov x10, x1",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4368,
+      "word": "29010aab",
+      "capstone": "adds x9, x9, x10",
+      "decoder_op": "add_reg"
+    },
+    {
+      "pc": 4372,
+      "word": "82000054",
+      "capstone": "b.hs #0x1124",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4376,
+      "word": "e00309aa",
+      "capstone": "mov x0, x9",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4380,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4384,
+      "word": "04000014",
+      "capstone": "b #0x1130",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4388,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4392,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4396,
+      "word": "01000014",
+      "capstone": "b #0x1130",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4400,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4404,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4408,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4412,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    },
+    {
+      "pc": 4416,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4420,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4424,
+      "word": "f0030091",
+      "capstone": "mov x16, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4428,
+      "word": "10021ceb",
+      "capstone": "subs x16, x16, x28",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4432,
+      "word": "83020054",
+      "capstone": "b.lo #0x11a0",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4436,
+      "word": "1f020feb",
+      "capstone": "cmp x16, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4440,
+      "word": "43020054",
+      "capstone": "b.lo #0x11a0",
+      "decoder_op": "b_cond"
+    },
+    {
+      "pc": 4444,
+      "word": "0f0280d2",
+      "capstone": "mov x15, #0x10",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4448,
+      "word": "0f00a0f2",
+      "capstone": "movk x15, #0, lsl #16",
+      "decoder_op": "movk"
+    },
+    {
+      "pc": 4452,
+      "word": "ef4100d1",
+      "capstone": "sub x15, x15, #0x10",
+      "decoder_op": "sub_imm"
+    },
+    {
+      "pc": 4456,
+      "word": "fd7bbfa9",
+      "capstone": "stp x29, x30, [sp, #-0x10]!",
+      "decoder_op": "stp"
+    },
+    {
+      "pc": 4460,
+      "word": "fd030091",
+      "capstone": "mov x29, sp",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4464,
+      "word": "b0030fcb",
+      "capstone": "sub x16, x29, x15",
+      "decoder_op": "sub_reg"
+    },
+    {
+      "pc": 4468,
+      "word": "1f020091",
+      "capstone": "mov sp, x16",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4472,
+      "word": "e90300aa",
+      "capstone": "mov x9, x0",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4476,
+      "word": "e00309aa",
+      "capstone": "mov x0, x9",
+      "decoder_op": "mov_reg"
+    },
+    {
+      "pc": 4480,
+      "word": "010080d2",
+      "capstone": "mov x1, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4484,
+      "word": "04000014",
+      "capstone": "b #0x1194",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4488,
+      "word": "000080d2",
+      "capstone": "mov x0, #0",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4492,
+      "word": "210080d2",
+      "capstone": "mov x1, #1",
+      "decoder_op": "movz"
+    },
+    {
+      "pc": 4496,
+      "word": "01000014",
+      "capstone": "b #0x1194",
+      "decoder_op": "b"
+    },
+    {
+      "pc": 4500,
+      "word": "bf030091",
+      "capstone": "mov sp, x29",
+      "decoder_op": "add_imm"
+    },
+    {
+      "pc": 4504,
+      "word": "fd7bc1a8",
+      "capstone": "ldp x29, x30, [sp], #0x10",
+      "decoder_op": "ldp"
+    },
+    {
+      "pc": 4508,
+      "word": "c0035fd6",
+      "capstone": "ret ",
+      "decoder_op": "ret"
+    },
+    {
+      "pc": 4512,
+      "word": "200a20d4",
+      "capstone": "brk #0x51",
+      "decoder_op": "brk"
+    }
+  ]
+}

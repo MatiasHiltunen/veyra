@@ -1,0 +1,4 @@
+tla2tools.jar
+tlc_states/
+__pycache__/
+*.out

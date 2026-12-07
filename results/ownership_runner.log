@@ -1,0 +1,7 @@
+{
+  "scope": "abstract H0/H1 judgement and local-window effect experiment; no native owner/view lowering",
+  "named_checks": 32,
+  "negative_judgements": 22,
+  "cleanup_occupancy_cases": 510,
+  "status": "passed"
+}

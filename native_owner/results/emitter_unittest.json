@@ -1,0 +1,452 @@
+{
+  "scope": "Closed native-owner emitter/source tests; no independent native validation",
+  "tests_run": 108,
+  "passed": 108,
+  "failures": 0,
+  "errors": 0,
+  "categories": {
+    "contract": 5,
+    "fixture": 12,
+    "missing": 14,
+    "duplicate": 14,
+    "reordered": 13,
+    "header": 22,
+    "syntax": 22,
+    "budget": 6
+  },
+  "cases": [
+    {
+      "test": "__main__.EmitterTests.test_budget_comments_before_magic_are_counted",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_budget_line_visits_increment_on_test_injected_rewind",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_budget_per_line_exact_and_one_over",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_budget_total_bytes_exact_and_one_over",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_budget_total_physical_lines_exact_and_one_over",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_budget_utf8_bytes_not_character_count",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_contract_all_admitted_N_K_shapes",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_contract_comments_and_blank_lines",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_contract_hexadecimal_U16_matches_decimal",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_contract_no_newline_at_eof",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_contract_overwrite_and_ceiling_boundaries",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_call_clobber",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_cleanup",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_end_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_overwrite_offset",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_put",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_read",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_reload_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_reload_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_return",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_spill_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_spill_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_take",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_duplicate_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n1_k16",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n1_k256",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n1_k64",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n2_k16",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n2_k256",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n2_k64",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n4_k16",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n4_k256",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n4_k64",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n8_k16",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n8_k256",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_fixture_n8_k64",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_B_misaligned",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_B_negative",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_B_not_integer",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_B_too_large",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_B_too_small",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_K_misaligned",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_K_negative",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_K_not_integer",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_K_too_large",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_K_too_small",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_K_zero",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_N_negative",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_N_not_integer",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_N_too_large",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_N_zero",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_credit_wrong",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_credit_zero",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_extra_header_bank",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_missing_header_field",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_wrong_entry_name",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_wrong_function_name",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_header_wrong_header_keyword",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_call_clobber",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_cleanup",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_end_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_overwrite_offset",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_put",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_read",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_reload_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_reload_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_return",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_spill_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_spill_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_take",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_missing_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_call_clobber_and_reload_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_cleanup_and_return",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_end_view_and_put",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_overwrite_offset_and_call_clobber",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_ptr_and_spill_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_put_and_cleanup",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_read_and_end_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_reload_ptr_and_read",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_reload_view_and_reload_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_spill_ptr_and_overwrite_offset",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_spill_view_and_spill_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_take_and_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reordered_view_and_ptr",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_dynamic_overwrite_literal",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_empty_source",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_extra_after_end",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_extra_helper_body",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_extra_overwrite_literal",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_extra_take_operand",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_missing_declaration",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_missing_end",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_missing_fn",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_missing_magic",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_missing_overwrite_literal",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_negative_overwrite_literal",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_new_owner_after_cleanup",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_overflow_overwrite_literal",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_read_after_end_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_release_before_put",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_reload_after_end_view",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_return_without_cleanup",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_two_ops_same_line",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_unknown_owner_operation",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_wrong_magic",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_syntax_wrong_version",
+      "result": "pass"
+    }
+  ],
+  "status": "passed"
+}

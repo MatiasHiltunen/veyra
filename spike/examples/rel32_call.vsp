@@ -1,0 +1,21 @@
+veyra-spike 1
+declare through_table bank8 cleanup_credit 16 ceiling 112
+declare sum bank0 cleanup_credit 0 ceiling 16
+declare return_left bank0 cleanup_credit 0 ceiling 16
+table callbacks ceiling 16 = sum return_left
+fn through_table
+carry a arg0
+carry b arg1
+callref a callbacks 0 a b
+return a
+end
+fn sum
+carry a arg0
+carry b arg1
+add a a b
+return a
+end
+fn return_left
+carry a arg0
+return a
+end

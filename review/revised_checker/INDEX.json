@@ -1,0 +1,262 @@
+{
+  "scope": "R1 contracts and checker/execution source; no results, emitter or response ledgers",
+  "max_part_bytes": 18000,
+  "files": [
+    {
+      "source_path": "native_owner/CONTRACT.md",
+      "source_bytes": 13044,
+      "source_sha256": "509bac516d23f703b8069dcb16ea1a93372e243b3033e362f0b85ba4b668f913",
+      "encoding": "utf-8",
+      "text_payload_bytes": 13044,
+      "text_payload_sha256": "509bac516d23f703b8069dcb16ea1a93372e243b3033e362f0b85ba4b668f913",
+      "parts": [
+        {
+          "file": "part_01_CONTRACT_md.md",
+          "first_line": 1,
+          "last_line": 238,
+          "payload_bytes": 13044,
+          "payload_sha256": "509bac516d23f703b8069dcb16ea1a93372e243b3033e362f0b85ba4b668f913",
+          "file_bytes": 13656,
+          "file_sha256": "e687b2d31d284e326a6c046d5a5cca954f4cd4d6e2ac1bf7039f96bf579298bb"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/CHECKER.md",
+      "source_bytes": 16928,
+      "source_sha256": "f78d66a04e3be3c7997a80567169770764f9221c0b7e2d5dc6fd7d92a4a725f3",
+      "encoding": "utf-8",
+      "text_payload_bytes": 16928,
+      "text_payload_sha256": "f78d66a04e3be3c7997a80567169770764f9221c0b7e2d5dc6fd7d92a4a725f3",
+      "parts": [
+        {
+          "file": "part_02_CHECKER_md.md",
+          "first_line": 1,
+          "last_line": 294,
+          "payload_bytes": 16463,
+          "payload_sha256": "26b5b9a55663ac880a02a64edd00aa826a0d5c9cd62ae595e25f0b863337313f",
+          "file_bytes": 17074,
+          "file_sha256": "71d18940e9b7bdae796ab7832f20bc00bb9caf2d4203a1b158af64b6d2d23da3"
+        },
+        {
+          "file": "part_03_CHECKER_md.md",
+          "first_line": 295,
+          "last_line": 300,
+          "payload_bytes": 465,
+          "payload_sha256": "c4433d3aeb1e053a3c40891de659168aaa1c2540be0aa2c42ad609b504e4b650",
+          "file_bytes": 1076,
+          "file_sha256": "79b40cd5b20be24b39f96f32a4684ad9aad260e9decf0b0e7c23802609dbf8bc"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/ADMISSION.md",
+      "source_bytes": 6760,
+      "source_sha256": "52e1323bcbc73d4773df9eccbd7396321e8c4c67fc976e9bde13763411da8907",
+      "encoding": "utf-8",
+      "text_payload_bytes": 6760,
+      "text_payload_sha256": "52e1323bcbc73d4773df9eccbd7396321e8c4c67fc976e9bde13763411da8907",
+      "parts": [
+        {
+          "file": "part_04_ADMISSION_md.md",
+          "first_line": 1,
+          "last_line": 140,
+          "payload_bytes": 6760,
+          "payload_sha256": "52e1323bcbc73d4773df9eccbd7396321e8c4c67fc976e9bde13763411da8907",
+          "file_bytes": 7371,
+          "file_sha256": "0f835d510ef87dd1567355a7728e56d35b00642dc6e6607142fd881868fe0a91"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/checker.py",
+      "source_bytes": 18514,
+      "source_sha256": "81345d763c9729ebe5ff60c23184af558381e7a254c1987c2596b98b491aaa16",
+      "encoding": "utf-8",
+      "text_payload_bytes": 18514,
+      "text_payload_sha256": "81345d763c9729ebe5ff60c23184af558381e7a254c1987c2596b98b491aaa16",
+      "parts": [
+        {
+          "file": "part_05_checker_py.md",
+          "first_line": 1,
+          "last_line": 366,
+          "payload_bytes": 16437,
+          "payload_sha256": "758396e4a0e4ed092326668eede64fbf39a394ec17857f5076e5a773ebea34f4",
+          "file_bytes": 17048,
+          "file_sha256": "58c8ce07284ba7ee3605072dab1eda75d5dfa60d2b535802284b963ecdf8d5a5"
+        },
+        {
+          "file": "part_06_checker_py.md",
+          "first_line": 367,
+          "last_line": 395,
+          "payload_bytes": 2077,
+          "payload_sha256": "a12ebf918d38b29e4056b656ef57186772128cd629204c70f6e68ee99a77369f",
+          "file_bytes": 2689,
+          "file_sha256": "a21b860467cbb649fb0b02ef78bed08218e27039852693c59790aa2e7ad81681"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/native_flow.py",
+      "source_bytes": 40638,
+      "source_sha256": "82475e11408e11c754a607fe92d8163d12361e87d225b9a0aa35dfd99b7fbfd9",
+      "encoding": "utf-8",
+      "text_payload_bytes": 40638,
+      "text_payload_sha256": "82475e11408e11c754a607fe92d8163d12361e87d225b9a0aa35dfd99b7fbfd9",
+      "parts": [
+        {
+          "file": "part_07_native_flow_py.md",
+          "first_line": 1,
+          "last_line": 350,
+          "payload_bytes": 16430,
+          "payload_sha256": "cef10531db3342469ca5d6319122172f2be5309c96e3003d31c0f5e1ad8a91d6",
+          "file_bytes": 17045,
+          "file_sha256": "2f4dd2893d0df10f3356af87529f7a56ecf59dda633148ae8d881180d2e946c0"
+        },
+        {
+          "file": "part_08_native_flow_py.md",
+          "first_line": 351,
+          "last_line": 618,
+          "payload_bytes": 16440,
+          "payload_sha256": "4f9d5d46ecedfd0e2b756c5751288bd8e4c963b40f089f3ccd68aebf7e401ff0",
+          "file_bytes": 17057,
+          "file_sha256": "215b9e9301cd3ec0f947a94da9ac8313b5369c12220b4a7288b1f19ba504dc6c"
+        },
+        {
+          "file": "part_09_native_flow_py.md",
+          "first_line": 619,
+          "last_line": 727,
+          "payload_bytes": 7768,
+          "payload_sha256": "a6f6b3ece697288bc75be084966a25b75b38865368759a17cc77b9aad11b2efe",
+          "file_bytes": 8384,
+          "file_sha256": "cae3b4313f3fd66752624b9a33d52d9d75314e61024107c45160270bc5c6c646"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/checker_tests.py",
+      "source_bytes": 21900,
+      "source_sha256": "58325592163c5c5ff3bcf36d859c79aa46c4334812e4fe4a2900854668d0f45a",
+      "encoding": "utf-8",
+      "text_payload_bytes": 21900,
+      "text_payload_sha256": "58325592163c5c5ff3bcf36d859c79aa46c4334812e4fe4a2900854668d0f45a",
+      "parts": [
+        {
+          "file": "part_10_checker_tests_py.md",
+          "first_line": 1,
+          "last_line": 294,
+          "payload_bytes": 16463,
+          "payload_sha256": "c3e0e7a2a052f32ace584e2af19f798ee3fd0696377ae0dcee584f92f528a84d",
+          "file_bytes": 17080,
+          "file_sha256": "cf471c3293e3be95f169857f7c62b833a44bd81f2785147fcca00fe054a1da24"
+        },
+        {
+          "file": "part_11_checker_tests_py.md",
+          "first_line": 295,
+          "last_line": 396,
+          "payload_bytes": 5437,
+          "payload_sha256": "ca08c3a0b7c46828f13531bae585e4b652175d2216122931b389c70bad195245",
+          "file_bytes": 6055,
+          "file_sha256": "8f73c0edbee491be8e6cdfd8c9ac843d505b1336b0849242ca157ecbdcf880da"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/admission.py",
+      "source_bytes": 3539,
+      "source_sha256": "7861d8095e466e8f97f2d9d3437be570c52fdf35f224cc2e6e3dea3757832c0b",
+      "encoding": "utf-8",
+      "text_payload_bytes": 3539,
+      "text_payload_sha256": "7861d8095e466e8f97f2d9d3437be570c52fdf35f224cc2e6e3dea3757832c0b",
+      "parts": [
+        {
+          "file": "part_12_admission_py.md",
+          "first_line": 1,
+          "last_line": 86,
+          "payload_bytes": 3539,
+          "payload_sha256": "7861d8095e466e8f97f2d9d3437be570c52fdf35f224cc2e6e3dea3757832c0b",
+          "file_bytes": 4149,
+          "file_sha256": "957224eaeea76879490599652512b90688b7fdc3fd0e284c5cd85afd4918e646"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/admission_tests.py",
+      "source_bytes": 17990,
+      "source_sha256": "855e23c4d265fd9d2e23e100376db17c6b678f19f3c6e14bc41481ed837134fb",
+      "encoding": "utf-8",
+      "text_payload_bytes": 17990,
+      "text_payload_sha256": "855e23c4d265fd9d2e23e100376db17c6b678f19f3c6e14bc41481ed837134fb",
+      "parts": [
+        {
+          "file": "part_13_admission_tests_py.md",
+          "first_line": 1,
+          "last_line": 324,
+          "payload_bytes": 16466,
+          "payload_sha256": "8c88fb771112043afb4bc5a4a6328e6277633ef2630c5d212b17bc05a67c7c99",
+          "file_bytes": 17085,
+          "file_sha256": "6eb54c39d7f45caf31981f6546d76e65bf175d08a2d1f8794e00e7f52cbeb5f3"
+        },
+        {
+          "file": "part_14_admission_tests_py.md",
+          "first_line": 325,
+          "last_line": 349,
+          "payload_bytes": 1524,
+          "payload_sha256": "3b55478791dabb1e5fd52a0b39278c0eb2173992e1b3e96faabe23b346485804",
+          "file_bytes": 2144,
+          "file_sha256": "5e822d6d1c83c9d367f9f3eb639952e2bfb3b74d9bfe01099aae6759079836e5"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/execution.py",
+      "source_bytes": 15963,
+      "source_sha256": "0452f6b4295772a1f16222e79e130162e521e3a509106ccf5453453ca3b1f2dc",
+      "encoding": "utf-8",
+      "text_payload_bytes": 15963,
+      "text_payload_sha256": "0452f6b4295772a1f16222e79e130162e521e3a509106ccf5453453ca3b1f2dc",
+      "parts": [
+        {
+          "file": "part_15_execution_py.md",
+          "first_line": 1,
+          "last_line": 307,
+          "payload_bytes": 15963,
+          "payload_sha256": "0452f6b4295772a1f16222e79e130162e521e3a509106ccf5453453ca3b1f2dc",
+          "file_bytes": 16576,
+          "file_sha256": "273e2896812a49dccd22ac50bd663f5865e7e05f1c01411b8838feb245e47ebd"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    },
+    {
+      "source_path": "native_owner/oracle.py",
+      "source_bytes": 7425,
+      "source_sha256": "bc233ccf686932821c6e0cd467169b2b35aeb7e412be08155d199ebe138ac6ad",
+      "encoding": "utf-8",
+      "text_payload_bytes": 7425,
+      "text_payload_sha256": "bc233ccf686932821c6e0cd467169b2b35aeb7e412be08155d199ebe138ac6ad",
+      "parts": [
+        {
+          "file": "part_16_oracle_py.md",
+          "first_line": 1,
+          "last_line": 185,
+          "payload_bytes": 7425,
+          "payload_sha256": "bc233ccf686932821c6e0cd467169b2b35aeb7e412be08155d199ebe138ac6ad",
+          "file_bytes": 8033,
+          "file_sha256": "de4f95fe973bb504c2bd95c6933c949a2c000613085e44ca0516e0e70a0c072b"
+        }
+      ],
+      "lossless_reconstruction_checked": true
+    }
+  ],
+  "parts": 16,
+  "status": "all source files reconstructed byte-for-byte"
+}

@@ -1,0 +1,31 @@
+test_deterministic_checked_add (__main__.EmitterTests.test_deterministic_checked_add) ... ok
+test_deterministic_direct_call (__main__.EmitterTests.test_deterministic_direct_call) ... ok
+test_deterministic_large_frame_bank8 (__main__.EmitterTests.test_deterministic_large_frame_bank8) ... ok
+test_deterministic_literal (__main__.EmitterTests.test_deterministic_literal) ... ok
+test_deterministic_locals_bank4 (__main__.EmitterTests.test_deterministic_locals_bank4) ... ok
+test_deterministic_rel32_call (__main__.EmitterTests.test_deterministic_rel32_call) ... ok
+test_late_frame_declaration_1000_committed_adds (__main__.EmitterTests.test_late_frame_declaration_1000_committed_adds) ... ok
+test_reject_after_return (__main__.EmitterTests.test_reject_after_return) ... ok
+test_reject_bad_headroom_alignment (__main__.EmitterTests.test_reject_bad_headroom_alignment) ... ok
+test_reject_bad_table_index (__main__.EmitterTests.test_reject_bad_table_index) ... ok
+test_reject_bank0_call (__main__.EmitterTests.test_reject_bank0_call) ... ok
+test_reject_call_ceiling (__main__.EmitterTests.test_reject_call_ceiling) ... ok
+test_reject_carry_pressure (__main__.EmitterTests.test_reject_carry_pressure) ... ok
+test_reject_dynamic_table_index (__main__.EmitterTests.test_reject_dynamic_table_index) ... ok
+test_reject_frame_cap (__main__.EmitterTests.test_reject_frame_cap) ... ok
+test_reject_frame_ceiling (__main__.EmitterTests.test_reject_frame_ceiling) ... ok
+test_reject_incoming_arg_after_call (__main__.EmitterTests.test_reject_incoming_arg_after_call) ... ok
+test_reject_integer_overflow (__main__.EmitterTests.test_reject_integer_overflow) ... ok
+test_reject_missing_end (__main__.EmitterTests.test_reject_missing_end) ... ok
+test_reject_missing_return (__main__.EmitterTests.test_reject_missing_return) ... ok
+test_reject_negative_integer (__main__.EmitterTests.test_reject_negative_integer) ... ok
+test_reject_out_of_bounds_local (__main__.EmitterTests.test_reject_out_of_bounds_local) ... ok
+test_reject_table_ceiling (__main__.EmitterTests.test_reject_table_ceiling) ... ok
+test_reject_uninitialized_local (__main__.EmitterTests.test_reject_uninitialized_local) ... ok
+test_reject_unknown_carry (__main__.EmitterTests.test_reject_unknown_carry) ... ok
+test_reject_zero_local (__main__.EmitterTests.test_reject_zero_local) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.016s
+
+OK

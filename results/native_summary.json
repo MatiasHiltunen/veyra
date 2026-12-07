@@ -1,0 +1,30 @@
+{
+  "profile": "veyra-scalar-spike-1",
+  "fixture_count": 6,
+  "execution_cases": 540,
+  "source_evaluator_agreement": true,
+  "internal_interpreter_agreement": true,
+  "external_execution_agreement": true,
+  "dependencies": {
+    "unicorn": "2.1.4",
+    "capstone": "5.0.6"
+  },
+  "invalid_image_mutations_rejected": 37,
+  "safe_wrong_result_witness": {
+    "name": "safe_literal_wrong_result",
+    "native_safety_accepts": true,
+    "source_correspondence_detects": true,
+    "expected": 1311768467463790320,
+    "actual": 1311768467463790321,
+    "sha256": "6392952118714c7a7bb5ed43d87d11ff15eab72fdb1130eda84502e61dc1c803",
+    "unicorn_confirmed": true
+  },
+  "native_ownership_lowering": false,
+  "native_privileged_SMP_execution": false,
+  "notes": [
+    "Internal interpreter shares decoder with checker; Unicorn is separately implemented execution evidence.",
+    "Capstone comparison checks complete decoding and opcode classes; it is not decoder equivalence proof.",
+    "ELF fixtures require caller-established internal ABI and are not Linux-startable or boot images.",
+    "No benchmark result or semantic preservation proof is inferred from this finite corpus."
+  ]
+}

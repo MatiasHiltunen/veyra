@@ -1,0 +1,55 @@
+[
+  {
+    "name": "empty_source",
+    "result": "source_and_emitter_reject"
+  },
+  {
+    "name": "source_N_outside_domain",
+    "result": "source_and_emitter_reject"
+  },
+  {
+    "name": "source_extra_take_operand",
+    "result": "source_and_emitter_reject"
+  },
+  {
+    "name": "source_overwrite_outside_U16",
+    "result": "source_and_emitter_reject"
+  },
+  {
+    "name": "source_total_bytes_over_limit",
+    "result": "source_and_emitter_reject"
+  },
+  {
+    "name": "source_total_lines_over_limit",
+    "result": "source_and_emitter_reject"
+  },
+  {
+    "name": "source_single_line_over_limit",
+    "result": "source_and_emitter_reject"
+  },
+  {
+    "name": "unaligned_load_bias",
+    "result": "outside_test_load_contract",
+    "reason": "load bias alignment"
+  },
+  {
+    "name": "overflowing_load_range",
+    "result": "outside_test_load_contract",
+    "reason": "load range overflow"
+  },
+  {
+    "name": "arena_overlaps_image",
+    "result": "outside_test_load_contract",
+    "reason": "arena overlaps image"
+  },
+  {
+    "name": "arena_overlaps_stack",
+    "result": "outside_test_load_contract",
+    "reason": "arena overlaps stack"
+  },
+  {
+    "name": "arena_overlaps_return_sentinel",
+    "result": "outside_test_load_contract",
+    "reason": "arena overlaps return sentinel"
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "scope": "Emitter source rejection, deterministic output, and instrumented late frame finalization; not native validation",
+  "checks": [
+    {
+      "case": "deterministic:checked_add",
+      "passed": true
+    },
+    {
+      "case": "deterministic:direct_call",
+      "passed": true
+    },
+    {
+      "case": "deterministic:large_frame_bank8",
+      "passed": true
+    },
+    {
+      "case": "deterministic:literal",
+      "passed": true
+    },
+    {
+      "case": "deterministic:locals_bank4",
+      "passed": true
+    },
+    {
+      "case": "deterministic:rel32_call",
+      "passed": true
+    },
+    {
+      "case": "uninitialized_local",
+      "passed": true,
+      "reason": "line 8: load from uninitialized local cell"
+    },
+    {
+      "case": "out_of_bounds_local",
+      "passed": true,
+      "reason": "line 8: local cell must be 8-byte aligned and wholly within its allocation"
+    },
+    {
+      "case": "zero_local",
+      "passed": true,
+      "reason": "line 7: local byte count must be a positive multiple of 8"
+    },
+    {
+      "case": "unknown_carry",
+      "passed": true,
+      "reason": "line 7: unknown carry 'absent'"
+    },
+    {
+      "case": "carry_pressure",
+      "passed": true,
+      "reason": "line 11: declared carry count exceeds selected fixed bank"
+    },
+    {
+      "case": "frame_ceiling",
+      "passed": true,
+      "reason": "line 9: declared ceiling does not cover F+K"
+    },
+    {
+      "case": "bad_headroom_alignment",
+      "passed": true,
+      "reason": "line 3: K and positive B must be multiples of 16"
+    },
+    {
+      "case": "frame_cap",
+      "passed": true,
+      "reason": "line 7: local allocations exceed frame cap"
+    },
+    {
+      "case": "negative_integer",
+      "passed": true,
+      "reason": "line 5: expected unsigned integer, got '-1'"
+    },
+    {
+      "case": "integer_overflow",
+      "passed": true,
+      "reason": "line 5: integer 18446744073709551616 exceeds admitted maximum 18446744073709551615"
+    },
+    {
+      "case": "after_return",
+      "passed": true,
+      "reason": "line 9: no statements may follow terminal return"
+    },
+    {
+      "case": "missing_return",
+      "passed": true,
+      "reason": "line 8: function requires a terminal return"
+    },
+    {
+      "case": "missing_end",
+      "passed": true,
+      "reason": "line 8: unterminated function"
+    },
+    {
+      "case": "bank0_call",
+      "passed": true,
+      "reason": "line 7: bank0 is helper-free and cannot call"
+    },
+    {
+      "case": "call_ceiling",
+      "passed": true,
+      "reason": "line 9: declared ceiling does not cover F + actual callee/table ceiling"
+    },
+    {
+      "case": "bad_table_index",
+      "passed": true,
+      "reason": "line 9: constant CodeRef index is outside table"
+    },
+    {
+      "case": "dynamic_table_index",
+      "passed": true,
+      "reason": "line 9: expected unsigned integer, got 'b'"
+    },
+    {
+      "case": "incoming_arg_after_call",
+      "passed": true,
+      "reason": "line 8: incoming argument cannot be read after a call"
+    },
+    {
+      "case": "table_ceiling",
+      "passed": true,
+      "reason": "line 5: table ceiling must be a positive multiple of 16"
+    },
+    {
+      "case": "late_frame_declaration_1000_committed_adds",
+      "passed": true,
+      "F": 80,
+      "E": 96,
+      "source_lines": 1009,
+      "text_bytes": 8108
+    }
+  ],
+  "passed": 26,
+  "failed": 0
+}

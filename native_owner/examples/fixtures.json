@@ -1,0 +1,149 @@
+{
+  "scope": "generated typed-entry fixtures, not independently validated by this file",
+  "fixtures": [
+    {
+      "name": "n1_k16",
+      "N": 1,
+      "K": 16,
+      "overwrite_offset": 0,
+      "source": "n1_k16.vow",
+      "elf": "generated/n1_k16.elf",
+      "manifest": "generated/n1_k16.manifest.json",
+      "elf_sha256": "e18a9ea28f2702e4cf06e55bc78f3bfbdd273621b54d469d8d2983470bb5efe1",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n1_k64",
+      "N": 1,
+      "K": 64,
+      "overwrite_offset": 1,
+      "source": "n1_k64.vow",
+      "elf": "generated/n1_k64.elf",
+      "manifest": "generated/n1_k64.manifest.json",
+      "elf_sha256": "8380f412535d9d3630f10562fe66283429ebe974b742e49890d1345f6d0ccaab",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n1_k256",
+      "N": 1,
+      "K": 256,
+      "overwrite_offset": 7,
+      "source": "n1_k256.vow",
+      "elf": "generated/n1_k256.elf",
+      "manifest": "generated/n1_k256.manifest.json",
+      "elf_sha256": "91960fed1cbe4f032734dd70f4a3933659b3139a12e9b45e5514375e71536d55",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n2_k16",
+      "N": 2,
+      "K": 16,
+      "overwrite_offset": 8,
+      "source": "n2_k16.vow",
+      "elf": "generated/n2_k16.elf",
+      "manifest": "generated/n2_k16.manifest.json",
+      "elf_sha256": "e3d3c984e1fcdd4ff3d134379ec6cd3128721f7830a1bae98a43f2ae6b8e4886",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n2_k64",
+      "N": 2,
+      "K": 64,
+      "overwrite_offset": 15,
+      "source": "n2_k64.vow",
+      "elf": "generated/n2_k64.elf",
+      "manifest": "generated/n2_k64.manifest.json",
+      "elf_sha256": "45cf637b16e48631597e643528eae6df2c732cb0dea2844b4d04a2ac30aeefec",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n2_k256",
+      "N": 2,
+      "K": 256,
+      "overwrite_offset": 16,
+      "source": "n2_k256.vow",
+      "elf": "generated/n2_k256.elf",
+      "manifest": "generated/n2_k256.manifest.json",
+      "elf_sha256": "97ec72be9d09d86437a5aa63b8e33cee4f4e0687b15223351215a20e62df6fec",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n4_k16",
+      "N": 4,
+      "K": 16,
+      "overwrite_offset": 63,
+      "source": "n4_k16.vow",
+      "elf": "generated/n4_k16.elf",
+      "manifest": "generated/n4_k16.manifest.json",
+      "elf_sha256": "c798bade36bf53557a5abd81bec2f4b76ea0e0fed11711766a6d348155f0dd29",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n4_k64",
+      "N": 4,
+      "K": 64,
+      "overwrite_offset": 64,
+      "source": "n4_k64.vow",
+      "elf": "generated/n4_k64.elf",
+      "manifest": "generated/n4_k64.manifest.json",
+      "elf_sha256": "88e445236fcd3ca24b5a0191dd409576f02064557ac4fa1e11781bf5fb0076c4",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n4_k256",
+      "N": 4,
+      "K": 256,
+      "overwrite_offset": 255,
+      "source": "n4_k256.vow",
+      "elf": "generated/n4_k256.elf",
+      "manifest": "generated/n4_k256.manifest.json",
+      "elf_sha256": "7fac0834310bda60cff5afef47198f6cc3284f610a4a272ef312433ee40978ac",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n8_k16",
+      "N": 8,
+      "K": 16,
+      "overwrite_offset": 256,
+      "source": "n8_k16.vow",
+      "elf": "generated/n8_k16.elf",
+      "manifest": "generated/n8_k16.manifest.json",
+      "elf_sha256": "aaa570beb3982426396bf7c61388f15064b209024a9684d6768f6b9a518b9e6c",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n8_k64",
+      "N": 8,
+      "K": 64,
+      "overwrite_offset": 4095,
+      "source": "n8_k64.vow",
+      "elf": "generated/n8_k64.elf",
+      "manifest": "generated/n8_k64.manifest.json",
+      "elf_sha256": "9ce8f156cdb2df00407f60b4976dbf8a7b0a1aa1c21e588a97f910ab0b8a289b",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    },
+    {
+      "name": "n8_k256",
+      "N": 8,
+      "K": 256,
+      "overwrite_offset": 65535,
+      "source": "n8_k256.vow",
+      "elf": "generated/n8_k256.elf",
+      "manifest": "generated/n8_k256.manifest.json",
+      "elf_sha256": "722a28d2a2d5d86c1e6e0a680eb4162071b12d1fa60871c99ff4d0efbc05bcaf",
+      "elf_bytes": 4632,
+      "text_bytes": 536
+    }
+  ]
+}

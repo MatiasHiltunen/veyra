@@ -1,0 +1,52 @@
+[
+  {
+    "name": "duplicate_owner",
+    "result": "outside_entry_contract",
+    "reason": "duplicate owner"
+  },
+  {
+    "name": "interior_payload",
+    "result": "outside_entry_contract",
+    "reason": "foreign or interior payload"
+  },
+  {
+    "name": "foreign_payload",
+    "result": "outside_entry_contract",
+    "reason": "foreign or interior payload"
+  },
+  {
+    "name": "invalid_tag",
+    "result": "outside_entry_contract",
+    "reason": "slot tag"
+  },
+  {
+    "name": "dead_live_payload_provider",
+    "result": "outside_entry_contract",
+    "reason": "provider live accounting"
+  },
+  {
+    "name": "unaccounted_live_provider",
+    "result": "outside_entry_contract",
+    "reason": "provider live accounting"
+  },
+  {
+    "name": "nonzero_prior_release",
+    "result": "outside_entry_contract",
+    "reason": "provider release counter"
+  },
+  {
+    "name": "array_already_retired",
+    "result": "outside_entry_contract",
+    "reason": "array provider"
+  },
+  {
+    "name": "unaligned_arena",
+    "result": "outside_entry_contract",
+    "reason": "arena extent"
+  },
+  {
+    "name": "wrapping_arena",
+    "result": "outside_entry_contract",
+    "reason": "arena extent"
+  }
+]

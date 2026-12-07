@@ -1,0 +1,216 @@
+{
+  "profile": "veyra-owner-spike-1",
+  "status": "passed",
+  "native_execution_cases": 1563,
+  "compiled_modules": 17,
+  "all_occupancy_cases": 510,
+  "all_valid_byte_offset_cases": 315,
+  "invalid_native_mutations_rejected": 54,
+  "invalid_entry_cases_classified": 10,
+  "harness_domain_regressions": 12,
+  "forced_bad_image_oracle_failures": [
+    {
+      "name": "pointer_reconstructed_from_overwritten_offset",
+      "observed": "forced rejected probe: Unicorn Invalid memory read (UC_ERR_READ_UNMAPPED); PC=0x100010c4",
+      "execution_provenance": {
+        "execution_mode": "forced_rejected_probe",
+        "candidate_accepted": false,
+        "candidate_elf_sha256": "7b96bc2c4e63165506aa06c957e2e82c925f29f965494e719dc1563770c764b4",
+        "candidate_rejection_reasons": [
+          "semantic_flow at 0x10c0: Ptr ADD lacks original bounded offset/owner provenance"
+        ],
+        "reference_accepted": true,
+        "reference_elf_sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+        "shadow_source": "verified_reference_verifier_result",
+        "interface_binding": "caller_pinned_reference",
+        "ceiling_pinned": true,
+        "expected_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        },
+        "exported_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        }
+      }
+    },
+    {
+      "name": "take_tag_clear_targets_owner",
+      "observed": "forced rejected probe: unexpected payload write",
+      "execution_provenance": {
+        "execution_mode": "forced_rejected_probe",
+        "candidate_accepted": false,
+        "candidate_elf_sha256": "7028550cd62d70e0e65a313f30c90551dff03c308e23bea56bf6547933c49740",
+        "candidate_rejection_reasons": [
+          "semantic_flow at 0x108c: memory transfer lacks frame/slot/live-Ptr provenance"
+        ],
+        "reference_accepted": true,
+        "reference_elf_sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+        "shadow_source": "verified_reference_verifier_result",
+        "interface_binding": "caller_pinned_reference",
+        "ceiling_pinned": true,
+        "expected_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        },
+        "exported_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        }
+      }
+    },
+    {
+      "name": "cleanup_skips_a_slot",
+      "observed": "forced rejected probe: array freed with occupied slot",
+      "execution_provenance": {
+        "execution_mode": "forced_rejected_probe",
+        "candidate_accepted": false,
+        "candidate_elf_sha256": "1024e069ac77e01428b189f8ba4f7dc3804a55f3a772935fe659e51e18925ecf",
+        "candidate_rejection_reasons": [
+          "semantic_flow at 0x1114: back edge lacks actual index i+1 and bounded nonwrapping increment"
+        ],
+        "reference_accepted": true,
+        "reference_elf_sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+        "shadow_source": "verified_reference_verifier_result",
+        "interface_binding": "caller_pinned_reference",
+        "ceiling_pinned": true,
+        "expected_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        },
+        "exported_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        }
+      }
+    },
+    {
+      "name": "cleanup_dereferences_empty_payload",
+      "observed": "forced rejected probe: inactive Empty payload read",
+      "execution_provenance": {
+        "execution_mode": "forced_rejected_probe",
+        "candidate_accepted": false,
+        "candidate_elf_sha256": "0d556686be8e88025ad389d51010ced55f5f196c8103069e735e6351b8b597ef",
+        "candidate_rejection_reasons": [
+          "semantic_flow at 0x10fc: payload load lacks a Full cursor or duplicates an owner"
+        ],
+        "reference_accepted": true,
+        "reference_elf_sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+        "shadow_source": "verified_reference_verifier_result",
+        "interface_binding": "caller_pinned_reference",
+        "ceiling_pinned": true,
+        "expected_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        },
+        "exported_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        }
+      }
+    },
+    {
+      "name": "release_does_not_clear_live_flag",
+      "observed": "forced rejected probe: invalid prior release count",
+      "execution_provenance": {
+        "execution_mode": "forced_rejected_probe",
+        "candidate_accepted": false,
+        "candidate_elf_sha256": "26abf9dc7adcdc50c78373c1135dc375c69327af585b5d7e83e75c6a127e3ab8",
+        "candidate_rejection_reasons": [
+          "semantic_flow at 0x11ec: helper did not derive live=0/count=old_count+1"
+        ],
+        "reference_accepted": true,
+        "reference_elf_sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+        "shadow_source": "verified_reference_verifier_result",
+        "interface_binding": "caller_pinned_reference",
+        "ceiling_pinned": true,
+        "expected_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        },
+        "exported_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        }
+      }
+    },
+    {
+      "name": "read_moved_after_end_and_put",
+      "observed": "forced rejected probe: buffer read without live view",
+      "execution_provenance": {
+        "execution_mode": "forced_rejected_probe",
+        "candidate_accepted": false,
+        "candidate_elf_sha256": "e7fc1404a42d82e7c0e416d6f750e6c888b6a716fbc06e38d80af5b0ba483a04",
+        "candidate_rejection_reasons": [
+          "semantic_flow at 0x10dc: memory transfer lacks frame/slot/live-Ptr provenance"
+        ],
+        "reference_accepted": true,
+        "reference_elf_sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+        "shadow_source": "verified_reference_verifier_result",
+        "interface_binding": "caller_pinned_reference",
+        "ceiling_pinned": true,
+        "expected_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        },
+        "exported_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        }
+      }
+    },
+    {
+      "name": "clobber_retires_and_resurrects_owner",
+      "observed": "forced rejected probe: provider access outside selected retirement transition",
+      "execution_provenance": {
+        "execution_mode": "forced_rejected_probe",
+        "candidate_accepted": false,
+        "candidate_elf_sha256": "84e9da40c1ea91538772d2437458668ff8d6233dc31c0b72a60c5f061a625507",
+        "candidate_rejection_reasons": [
+          "semantic_flow at 0x119c: helper accesses outside its own frame/provider header"
+        ],
+        "reference_accepted": true,
+        "reference_elf_sha256": "dcc141303a622df4b1a911dddd16cfa25dd76203bd5da154093f50caa153c504",
+        "shadow_source": "verified_reference_verifier_result",
+        "interface_binding": "caller_pinned_reference",
+        "ceiling_pinned": true,
+        "expected_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        },
+        "exported_interface": {
+          "N": 8,
+          "K": 64,
+          "B": 128
+        }
+      }
+    }
+  ],
+  "safe_overwrite_mutant_accepted": true,
+  "tools": {
+    "unicorn": "2.1.4",
+    "capstone": "5.0.6"
+  },
+  "scope": [
+    "Actual A64 Ptr/View spills and a native cleanup loop under a typed arena precondition.",
+    "Final-byte checker uses a closed recipe and symbolic loop transfer; no formal soundness theorem.",
+    "Python admission is a test caller and does not add native raw-arena validation.",
+    "Integrated normal cases verify and bind the independently known caller N/K/B; execute without an expectation leaves B explicitly unpinned.",
+    "Independent source/resource oracle and separately parsed Unicorn load map; normal shadow events use verifier-derived labels.",
+    "Explicit forced rejected probes use a pinned, verified reference event map and never candidate label metadata.",
+    "No allocator, concurrency, exceptions, arbitrary source control flow, OS boot or performance result."
+  ]
+}

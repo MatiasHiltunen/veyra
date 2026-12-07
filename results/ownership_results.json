@@ -1,0 +1,192 @@
+{
+  "scope": "abstract H0/H1 judgement and local-window effect experiment; no native owner/view lowering",
+  "checks": [
+    {
+      "name": "immutable_offset_survives_register_reuse_and_reload",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "two_step_view_reload_needs_matching_pair",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "same_length_different_view_is_not_a_pair",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "crossed_view_pair"
+    },
+    {
+      "name": "reload_after_end_view",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "inactive_or_wrong_cell_type"
+    },
+    {
+      "name": "view_length_cell_used_as_pointer",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "not_pointer"
+    },
+    {
+      "name": "typed_cell_bits_shifted_by_one",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "pointer_concrete"
+    },
+    {
+      "name": "nonzero_view_store_does_not_invent_zero_prefix",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "read_bounds_or_initialization"
+    },
+    {
+      "name": "free_with_spilled_or_live_view",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "live_borrow"
+    },
+    {
+      "name": "stale_owner_bits_after_move",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "no_owner"
+    },
+    {
+      "name": "home_declaration_cannot_erase_existing_owner",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "crossed_spill_homes_reject_without_clobbering_sources",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "failed_allocation_preserves_region_and_owner_state",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "multi_step_rules_validate_destinations_before_mutation",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "all_cleanup_occupancies_N1_to_N8",
+      "expected": "accept",
+      "result": "accept",
+      "cases": 510
+    },
+    {
+      "name": "free_without_full_empty_prefix_m0",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "free_without_full_empty_prefix_m1",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "free_without_full_empty_prefix_m2",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "free_without_full_empty_prefix_m3",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "free_without_full_empty_prefix_m4",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "free_without_full_empty_prefix_m5",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "free_without_full_empty_prefix_m6",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "free_without_full_empty_prefix_m7",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "all_empty_proof_missing"
+    },
+    {
+      "name": "forged_empty_prefix_disagrees_with_memory",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "prefix_concrete"
+    },
+    {
+      "name": "put_partial_owner",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "slot_requires_full_init"
+    },
+    {
+      "name": "take_address_payload_register_alias",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "slot_register_alias"
+    },
+    {
+      "name": "take_crossed_tag_index",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "crossed_slot_address"
+    },
+    {
+      "name": "take_crossed_payload_index",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "crossed_slot_address"
+    },
+    {
+      "name": "take_crossed_commit_index",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "crossed_slot_address"
+    },
+    {
+      "name": "release_helper_before_fold",
+      "expected": "reject",
+      "result": "reject",
+      "reason": "call_while_slot_open"
+    },
+    {
+      "name": "nonmutating_put_failure_folds_and_keeps_owner",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "dynamic_puts_have_common_folded_join",
+      "expected": "accept",
+      "result": "accept"
+    },
+    {
+      "name": "external_events_preserve_distinct_ordered_snapshots",
+      "expected": "accept",
+      "result": "accept"
+    }
+  ],
+  "named_checks": 32,
+  "negative_judgements": 22,
+  "cleanup_occupancy_cases": 510,
+  "status": "passed"
+}

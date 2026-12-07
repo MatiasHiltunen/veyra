@@ -1,0 +1,119 @@
+{
+  "scope": "Emitter-only deterministic/source-rejection/instrumentation checks; no native validation",
+  "tests_run": 26,
+  "passed": 26,
+  "failures": 0,
+  "errors": 0,
+  "categories": {
+    "deterministic_fixtures": 6,
+    "source_rejections": 19,
+    "late_frame_allocation": 1
+  },
+  "cases": [
+    {
+      "test": "__main__.EmitterTests.test_deterministic_checked_add",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_deterministic_direct_call",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_deterministic_large_frame_bank8",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_deterministic_literal",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_deterministic_locals_bank4",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_deterministic_rel32_call",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_late_frame_declaration_1000_committed_adds",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_after_return",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_bad_headroom_alignment",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_bad_table_index",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_bank0_call",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_call_ceiling",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_carry_pressure",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_dynamic_table_index",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_frame_cap",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_frame_ceiling",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_incoming_arg_after_call",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_integer_overflow",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_missing_end",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_missing_return",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_negative_integer",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_out_of_bounds_local",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_table_ceiling",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_uninitialized_local",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_unknown_carry",
+      "result": "pass"
+    },
+    {
+      "test": "__main__.EmitterTests.test_reject_zero_local",
+      "result": "pass"
+    }
+  ],
+  "status": "passed"
+}

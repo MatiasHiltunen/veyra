@@ -1,0 +1,9 @@
+veyra-spike 1
+# Native internal-ABI fixture: caller supplies x0, x1, aligned SP and trusted x28.
+declare checked_add bank0 cleanup_credit 0 ceiling 16
+fn checked_add
+carry a arg0
+carry b arg1
+add a a b
+return a
+end

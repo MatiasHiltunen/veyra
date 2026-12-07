@@ -1,0 +1,15 @@
+veyra-spike 1
+declare caller bank4 cleanup_credit 16 ceiling 80
+declare sum bank0 cleanup_credit 0 ceiling 16
+fn caller
+carry a arg0
+carry b arg1
+call a sum a b
+return a
+end
+fn sum
+carry a arg0
+carry b arg1
+add a a b
+return a
+end

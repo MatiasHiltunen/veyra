@@ -1,0 +1,121 @@
+# VEYRA — native ownership R1
+
+**7 December 2026.** This revision implements and executes the follow-up to
+Gemini's NO-01–NO-06 code review. The published twelve source/ELF/manifest fixtures
+remain unchanged. The checker now derives resource transitions from decoded
+instructions; numeric manifest authority is strictly typed; caller-interface
+binding and normal/rejected-probe execution are explicit APIs.
+
+Read `EXECUTION_REPORT.md` for current executed evidence and limitations,
+`REVIEW_RESPONSE.md` for the finding dispositions, and
+`native_owner/CONTRACT.md` for the exact admitted program and environment.
+`PRE_REVIEW_EXECUTION_REPORT.md`, `BASELINE_EXECUTION_REPORT.md` and `PATCH.md`
+are historical reports, not descriptions of the revised checker.
+
+## Reproduce
+
+Recorded environment: Linux x86-64, Python3.12.16, OpenJDK21.0.13.1,
+Unicorn2.1.4 and Capstone5.0.6. Production emission and checking use the standard
+library. Java/TLC, Capstone and Unicorn are test dependencies.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-test.txt
+.venv/bin/python run_all.py --download-tlc
+```
+
+The full runner has eleven layers and records exits/logs in
+`results/all_runs.json`. The official TLA+v1.7.4 JAR is hash-pinned; it and the
+Python packages are not redistributed. An existing package target may be passed
+as `--deps /path/to/test-package-target`. `--without-external` and `--without-tlc`
+explicitly skip evidence and do not reproduce the full recorded run.
+
+Individual relevant commands:
+
+```sh
+python native_owner/checker_tests.py
+python native_owner/admission_tests.py
+python native_owner/emitter_tests.py --log native_owner/results/emitter_unittest.log --json native_owner/results/emitter_unittest.json
+python native_owner/run_native.py
+python native_owner/decoder_audit.py
+python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
+```
+
+Gemini's `adversarial_cases.py` is unchanged. Its original UNEXECUTED header is
+retained to preserve authorship; locally executed before/after records are
+separate under `review/`. Reproducing the baseline requires the original code
+archive; `--target-root` points to that extracted snapshot and does not modify it.
+
+Run `sha256sum -c SHA256SUMS` before modifying or rerunning the delivered archive.
+Reruns rewrite logs/results; the inventory then describes the delivered snapshot,
+not the new run.
+
+## What changed
+
+- `native_flow.py` consumes actual decoded operands and branches, tracks value
+  provenance and rights, derives helper effects, checks all four cleanup joins,
+  and discharges one symbolic cleanup iteration. The fixed recipe profile is
+  checked after body resource analysis, so targeted mutations demonstrably fail
+  at the semantic stage. The old scripted resource-proof postscript is removed.
+- `checker.py` requires exact integer types for every numeric authority field.
+  RX file/memory equality is explicit locally; the original shared parser already
+  rejected unequal extents and trailing bytes.
+- `admission.py` binds the verified exported N/K/B to an independent
+  `ExpectedInterface`. Internal image acceptance and caller-interface acceptance
+  are separate results.
+- `execution.py` verifies before emulation, binds arena dimensions and freezes
+  verifier-rederived event locations. `execute_rejected_probe` requires a verified
+  reference and a rejected candidate; it is an explicitly marked diagnostic path.
+- The source iterator increments visits, caps total UTF-8 bytes/lines and per-line
+  length, and distinguishes live counters from declared-zero architecture fields.
+
+## Closed scope
+
+The front end still accepts fourteen operations in one fixed order, with N=1..8,
+K=16..256 in multiples of16, an overwrite literal and a public stack ceiling.
+Dynamic index/offset tests and the cleanup loop run in actual AArch64 code, but
+there is no general source CFG, register allocator or arbitrary heap ownership.
+Each main uses bank8, F=112, cleanup credit16 and E=128. Both helpers use16-byte
+frames. Every native fixture has536 text bytes,134 instructions,20 fixed-width
+fixups and a4,632-byte internal-ABI ELF. It is not Linux-startable or bootable.
+
+The caller establishes typed arena ownership, initialized buffers, live provider
+headers, valid tags, disjoint nonwrapping extents, SP/x28/return state and resident
+Normal RAM with no concurrent observer or unexpected fault. The generated guards
+check dynamic index/offset bounds; they do not reconstruct ownership from hostile
+raw arena bytes. Provider release means logical retirement while memory remains
+mapped. The priced `end_view` NOP marks a checked proof weakening, not hardware
+permission revocation.
+
+Normal execution without `expected_interface` binds arena N/K but leaves B
+explicitly unpinned; use `ExpectedInterface` when a caller relies on a particular
+ceiling. A changed valid contract is not an unsafe image under the same contract.
+The external machine engine and load parser are independent implementations, while
+the concrete lifetime shadow intentionally depends on verifier-authenticated event
+locations. Source/resource comparison adds separate finite semantic evidence.
+
+No formal soundness/preservation theorem, native OS/IRQ/DMA implementation,
+physical Cortex-A53 cache/timing test or RFC performance gate is claimed. The
+retained lifecycle model remains an abstract finite experiment, not a refinement
+proof for this native code.
+
+## Contents and review handoff
+
+| Path | Purpose |
+| --- | --- |
+| `native_owner/CONTRACT.md`, `CHECKER.md`, `ADMISSION.md`, `EMITTER.md` | Contract, derivation and API boundaries |
+| `native_owner/checker.py`, `native_flow.py` | Independent final-image and decoded resource analysis |
+| `native_owner/admission.py`, `execution.py`, `oracle.py` | Caller binding, external machine/shadow and independent source evaluator |
+| `native_owner/emitter.py`, `examples/` | Streaming direct emitter and unchanged frozen artifacts |
+| `native_owner/*_tests.py`, `run_native.py`, `decoder_audit.py`, `results/` | Executable regressions and evidence |
+| `adversarial_cases.py`, `review/run_gemini_cases.py` | Exact Gemini contribution and isolated before/after runner |
+| `review/original_uninspected/`, `review/revised_checker/` | Complete indexed text parts under18,000UTF-8bytes each |
+| `REVIEW_REQUEST_R1.md`, `review/RESULTS.md`, `REVIEW_RESPONSE.md` | Follow-up review request and executed dispositions |
+| `spike/`, `ownership/`, `model/` | Earlier scalar/abstract/lifecycle experiments and regressions |
+| `EXECUTION_REPORT.md`, `SHA256SUMS` | Current evidence and delivered inventory |
+
+Use the bounded text parts individually for Gemini's limited environment. The
+original packet contains the previously missing decoder/execution/oracle/source/
+manifest/image boundaries. The revised packet excludes emitter/results/ledgers so
+contract/checker inspection can precede reading our outcomes. This remains an
+informed follow-up; no new independent Gemini review has been performed here.

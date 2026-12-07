@@ -1,0 +1,19 @@
+veyra-owner-spike 1
+# Internal-ABI typed arena fixture; caller establishes CONTRACT.md entry facts.
+declare main slots 1 bytes 64 cleanup_credit 16 ceiling 128
+fn main
+take
+view
+ptr
+spill_view
+spill_ptr
+overwrite_offset 1
+call_clobber
+reload_view
+reload_ptr
+read
+end_view
+put
+cleanup
+return
+end

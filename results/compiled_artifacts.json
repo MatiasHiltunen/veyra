@@ -1,0 +1,675 @@
+[
+  {
+    "fixture": "checked_add",
+    "sha256": "919b1a782c75905f75d4a13309e0fe7d8280f56b565b1f5a19b623233fadf19b",
+    "bytes": 4208,
+    "functions": [
+      {
+        "name": "checked_add",
+        "F": 16,
+        "E": 16,
+        "K": 0,
+        "B": 16,
+        "bank": "bank0"
+      }
+    ],
+    "stats": {
+      "source_lines": 9,
+      "source_line_visits": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+      },
+      "source_utf8_bytes": 215,
+      "statements": 8,
+      "tokens_consumed": 24,
+      "max_transient_source_tokens": 7,
+      "source_body_traversals": 1,
+      "source_seek_calls": 0,
+      "source_body_replays": 0,
+      "retained_body_ast_nodes": 0,
+      "optimizer_passes": 0,
+      "external_subprocess_invocations": 0,
+      "emission_window_operations": 1,
+      "native_instructions_committed": 28,
+      "native_bytes_committed": 112,
+      "patch_writes": 9,
+      "max_live_carries": 2,
+      "max_local_cells": 0,
+      "finalizer_source_reads": 0,
+      "proof_debug_records": 4,
+      "source_sha256": "9854a1b3b6ffa8a8ce77e2af74eff003ea9f44143163e68e28a76c0955a041bc",
+      "text_bytes": 112,
+      "relative_table_bytes": 0,
+      "elf_bytes": 4208,
+      "fixup_count": 9,
+      "function_count": 1,
+      "all_patch_fields_resolved": true,
+      "retained_source_body_text_bytes": 0,
+      "retained_proof_debug_records": 4
+    },
+    "native_validation": {
+      "accepted": true,
+      "reasons": [],
+      "entry": 4096,
+      "functions": [
+        {
+          "name": "checked_add",
+          "start": 4096,
+          "end": 4208,
+          "bank": "bank0",
+          "F": 16,
+          "K": 0,
+          "E": 16,
+          "B": 16,
+          "locals_bytes": 0,
+          "calls": [],
+          "instructions": 28
+        }
+      ],
+      "tables": 0,
+      "instructions": 28,
+      "calls": 0,
+      "image_bytes": 4208,
+      "coverage": [
+        "closed ELF load map",
+        "final A64 operand decoding",
+        "guarded F/E separation",
+        "fixed-bank/FP/LR/x28 discipline",
+        "initialized local cells",
+        "checked unsigned add",
+        "finite direct/CodeRef call contracts",
+        "same-cell signed rel32 constructor"
+      ],
+      "limitations": [
+        "experimental Python checker; no machine-checked proof",
+        "static constant-index CodeRefs only; no dynamic indices/heap/credited entries",
+        "internal ABI fixture, not a Linux process entry",
+        "interpreter and checker share this decoder"
+      ]
+    }
+  },
+  {
+    "fixture": "direct_call",
+    "sha256": "d65eccbaf3f91e12622f5b8b711ebe1f364245a2eefff17a18ca11c21a965db8",
+    "bytes": 4368,
+    "functions": [
+      {
+        "name": "caller",
+        "F": 48,
+        "E": 64,
+        "K": 16,
+        "B": 80,
+        "bank": "bank4"
+      },
+      {
+        "name": "sum",
+        "F": 16,
+        "E": 16,
+        "K": 0,
+        "B": 16,
+        "bank": "bank0"
+      }
+    ],
+    "stats": {
+      "source_lines": 15,
+      "source_line_visits": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1
+      },
+      "source_utf8_bytes": 230,
+      "statements": 15,
+      "tokens_consumed": 47,
+      "max_transient_source_tokens": 7,
+      "source_body_traversals": 1,
+      "source_seek_calls": 0,
+      "source_body_replays": 0,
+      "retained_body_ast_nodes": 0,
+      "optimizer_passes": 0,
+      "external_subprocess_invocations": 0,
+      "emission_window_operations": 1,
+      "native_instructions_committed": 68,
+      "native_bytes_committed": 272,
+      "patch_writes": 19,
+      "max_live_carries": 2,
+      "max_local_cells": 0,
+      "finalizer_source_reads": 0,
+      "proof_debug_records": 8,
+      "source_sha256": "b413f484e3caae92790599ce0bd5f77694f6de4bc67294c83b3c5167346022bf",
+      "text_bytes": 272,
+      "relative_table_bytes": 0,
+      "elf_bytes": 4368,
+      "fixup_count": 19,
+      "function_count": 2,
+      "all_patch_fields_resolved": true,
+      "retained_source_body_text_bytes": 0,
+      "retained_proof_debug_records": 8
+    },
+    "native_validation": {
+      "accepted": true,
+      "reasons": [],
+      "entry": 4096,
+      "functions": [
+        {
+          "name": "caller",
+          "start": 4096,
+          "end": 4256,
+          "bank": "bank4",
+          "F": 48,
+          "K": 16,
+          "E": 64,
+          "B": 80,
+          "locals_bytes": 0,
+          "calls": [
+            {
+              "kind": "direct",
+              "pc": 4184,
+              "target": "sum"
+            }
+          ],
+          "instructions": 40
+        },
+        {
+          "name": "sum",
+          "start": 4256,
+          "end": 4368,
+          "bank": "bank0",
+          "F": 16,
+          "K": 0,
+          "E": 16,
+          "B": 16,
+          "locals_bytes": 0,
+          "calls": [],
+          "instructions": 28
+        }
+      ],
+      "tables": 0,
+      "instructions": 68,
+      "calls": 1,
+      "image_bytes": 4368,
+      "coverage": [
+        "closed ELF load map",
+        "final A64 operand decoding",
+        "guarded F/E separation",
+        "fixed-bank/FP/LR/x28 discipline",
+        "initialized local cells",
+        "checked unsigned add",
+        "finite direct/CodeRef call contracts",
+        "same-cell signed rel32 constructor"
+      ],
+      "limitations": [
+        "experimental Python checker; no machine-checked proof",
+        "static constant-index CodeRefs only; no dynamic indices/heap/credited entries",
+        "internal ABI fixture, not a Linux process entry",
+        "interpreter and checker share this decoder"
+      ]
+    }
+  },
+  {
+    "fixture": "large_frame_bank8",
+    "sha256": "8b135cb202cb01423ad0de68d320dfe5afd869adc7fd7fa5ad57f2122c0f2ac3",
+    "bytes": 4304,
+    "functions": [
+      {
+        "name": "large_frame_bank8",
+        "F": 65680,
+        "E": 65744,
+        "K": 64,
+        "B": 65744,
+        "bank": "bank8"
+      }
+    ],
+    "stats": {
+      "source_lines": 12,
+      "source_line_visits": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1
+      },
+      "source_utf8_bytes": 288,
+      "statements": 11,
+      "tokens_consumed": 35,
+      "max_transient_source_tokens": 7,
+      "source_body_traversals": 1,
+      "source_seek_calls": 0,
+      "source_body_replays": 0,
+      "retained_body_ast_nodes": 0,
+      "optimizer_passes": 0,
+      "external_subprocess_invocations": 0,
+      "emission_window_operations": 1,
+      "native_instructions_committed": 52,
+      "native_bytes_committed": 208,
+      "patch_writes": 9,
+      "max_live_carries": 2,
+      "max_local_cells": 8200,
+      "finalizer_source_reads": 0,
+      "proof_debug_records": 7,
+      "source_sha256": "2f6557e0cdca724824d2fc26686c45dea293096ff03e1320a547be52791ce35a",
+      "text_bytes": 208,
+      "relative_table_bytes": 0,
+      "elf_bytes": 4304,
+      "fixup_count": 9,
+      "function_count": 1,
+      "all_patch_fields_resolved": true,
+      "retained_source_body_text_bytes": 0,
+      "retained_proof_debug_records": 7
+    },
+    "native_validation": {
+      "accepted": true,
+      "reasons": [],
+      "entry": 4096,
+      "functions": [
+        {
+          "name": "large_frame_bank8",
+          "start": 4096,
+          "end": 4304,
+          "bank": "bank8",
+          "F": 65680,
+          "K": 64,
+          "E": 65744,
+          "B": 65744,
+          "locals_bytes": 65600,
+          "calls": [],
+          "instructions": 52
+        }
+      ],
+      "tables": 0,
+      "instructions": 52,
+      "calls": 0,
+      "image_bytes": 4304,
+      "coverage": [
+        "closed ELF load map",
+        "final A64 operand decoding",
+        "guarded F/E separation",
+        "fixed-bank/FP/LR/x28 discipline",
+        "initialized local cells",
+        "checked unsigned add",
+        "finite direct/CodeRef call contracts",
+        "same-cell signed rel32 constructor"
+      ],
+      "limitations": [
+        "experimental Python checker; no machine-checked proof",
+        "static constant-index CodeRefs only; no dynamic indices/heap/credited entries",
+        "internal ABI fixture, not a Linux process entry",
+        "interpreter and checker share this decoder"
+      ]
+    }
+  },
+  {
+    "fixture": "literal",
+    "sha256": "ff701505b32465982fb7c268f7184ddec43f356fe2223ef7c9e28d2f751898ad",
+    "bytes": 4208,
+    "functions": [
+      {
+        "name": "literal",
+        "F": 16,
+        "E": 16,
+        "K": 0,
+        "B": 16,
+        "bank": "bank0"
+      }
+    ],
+    "stats": {
+      "source_lines": 6,
+      "source_line_visits": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1
+      },
+      "source_utf8_bytes": 115,
+      "statements": 6,
+      "tokens_consumed": 17,
+      "max_transient_source_tokens": 7,
+      "source_body_traversals": 1,
+      "source_seek_calls": 0,
+      "source_body_replays": 0,
+      "retained_body_ast_nodes": 0,
+      "optimizer_passes": 0,
+      "external_subprocess_invocations": 0,
+      "emission_window_operations": 1,
+      "native_instructions_committed": 28,
+      "native_bytes_committed": 112,
+      "patch_writes": 8,
+      "max_live_carries": 1,
+      "max_local_cells": 0,
+      "finalizer_source_reads": 0,
+      "proof_debug_records": 2,
+      "source_sha256": "317c1183733cfd146efe7d4c33130eb933b42a3738338a1f629d8993e6efa003",
+      "text_bytes": 112,
+      "relative_table_bytes": 0,
+      "elf_bytes": 4208,
+      "fixup_count": 8,
+      "function_count": 1,
+      "all_patch_fields_resolved": true,
+      "retained_source_body_text_bytes": 0,
+      "retained_proof_debug_records": 2
+    },
+    "native_validation": {
+      "accepted": true,
+      "reasons": [],
+      "entry": 4096,
+      "functions": [
+        {
+          "name": "literal",
+          "start": 4096,
+          "end": 4208,
+          "bank": "bank0",
+          "F": 16,
+          "K": 0,
+          "E": 16,
+          "B": 16,
+          "locals_bytes": 0,
+          "calls": [],
+          "instructions": 28
+        }
+      ],
+      "tables": 0,
+      "instructions": 28,
+      "calls": 0,
+      "image_bytes": 4208,
+      "coverage": [
+        "closed ELF load map",
+        "final A64 operand decoding",
+        "guarded F/E separation",
+        "fixed-bank/FP/LR/x28 discipline",
+        "initialized local cells",
+        "checked unsigned add",
+        "finite direct/CodeRef call contracts",
+        "same-cell signed rel32 constructor"
+      ],
+      "limitations": [
+        "experimental Python checker; no machine-checked proof",
+        "static constant-index CodeRefs only; no dynamic indices/heap/credited entries",
+        "internal ABI fixture, not a Linux process entry",
+        "interpreter and checker share this decoder"
+      ]
+    }
+  },
+  {
+    "fixture": "locals_bank4",
+    "sha256": "79d9c33e4307b0ca08a88c2728986baf0bfdf37fa0832b8fe05f56fc30a8b615",
+    "bytes": 4256,
+    "functions": [
+      {
+        "name": "locals_bank4",
+        "F": 80,
+        "E": 112,
+        "K": 32,
+        "B": 128,
+        "bank": "bank4"
+      }
+    ],
+    "stats": {
+      "source_lines": 12,
+      "source_line_visits": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1
+      },
+      "source_utf8_bytes": 194,
+      "statements": 12,
+      "tokens_consumed": 39,
+      "max_transient_source_tokens": 7,
+      "source_body_traversals": 1,
+      "source_seek_calls": 0,
+      "source_body_replays": 0,
+      "retained_body_ast_nodes": 0,
+      "optimizer_passes": 0,
+      "external_subprocess_invocations": 0,
+      "emission_window_operations": 1,
+      "native_instructions_committed": 40,
+      "native_bytes_committed": 160,
+      "patch_writes": 10,
+      "max_live_carries": 2,
+      "max_local_cells": 3,
+      "finalizer_source_reads": 0,
+      "proof_debug_records": 8,
+      "source_sha256": "e1f1ad3b2c2314d28bab6df5c5b6fc0b87796657f81b680b6815ae3575431206",
+      "text_bytes": 160,
+      "relative_table_bytes": 0,
+      "elf_bytes": 4256,
+      "fixup_count": 10,
+      "function_count": 1,
+      "all_patch_fields_resolved": true,
+      "retained_source_body_text_bytes": 0,
+      "retained_proof_debug_records": 8
+    },
+    "native_validation": {
+      "accepted": true,
+      "reasons": [],
+      "entry": 4096,
+      "functions": [
+        {
+          "name": "locals_bank4",
+          "start": 4096,
+          "end": 4256,
+          "bank": "bank4",
+          "F": 80,
+          "K": 32,
+          "E": 112,
+          "B": 128,
+          "locals_bytes": 24,
+          "calls": [],
+          "instructions": 40
+        }
+      ],
+      "tables": 0,
+      "instructions": 40,
+      "calls": 0,
+      "image_bytes": 4256,
+      "coverage": [
+        "closed ELF load map",
+        "final A64 operand decoding",
+        "guarded F/E separation",
+        "fixed-bank/FP/LR/x28 discipline",
+        "initialized local cells",
+        "checked unsigned add",
+        "finite direct/CodeRef call contracts",
+        "same-cell signed rel32 constructor"
+      ],
+      "limitations": [
+        "experimental Python checker; no machine-checked proof",
+        "static constant-index CodeRefs only; no dynamic indices/heap/credited entries",
+        "internal ABI fixture, not a Linux process entry",
+        "interpreter and checker share this decoder"
+      ]
+    }
+  },
+  {
+    "fixture": "rel32_call",
+    "sha256": "126f7825ef162ad7ad4e20b0e63b2959498c922f72684200156adc015cfffd2e",
+    "bytes": 4516,
+    "functions": [
+      {
+        "name": "through_table",
+        "F": 80,
+        "E": 96,
+        "K": 16,
+        "B": 112,
+        "bank": "bank8"
+      },
+      {
+        "name": "sum",
+        "F": 16,
+        "E": 16,
+        "K": 0,
+        "B": 16,
+        "bank": "bank0"
+      },
+      {
+        "name": "return_left",
+        "F": 16,
+        "E": 16,
+        "K": 0,
+        "B": 16,
+        "bank": "bank0"
+      }
+    ],
+    "stats": {
+      "source_lines": 21,
+      "source_line_visits": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "20": 1,
+        "21": 1
+      },
+      "source_utf8_bytes": 396,
+      "statements": 21,
+      "tokens_consumed": 70,
+      "max_transient_source_tokens": 7,
+      "source_body_traversals": 1,
+      "source_seek_calls": 0,
+      "source_body_replays": 0,
+      "retained_body_ast_nodes": 0,
+      "optimizer_passes": 0,
+      "external_subprocess_invocations": 0,
+      "emission_window_operations": 1,
+      "native_instructions_committed": 105,
+      "native_bytes_committed": 420,
+      "patch_writes": 30,
+      "max_live_carries": 2,
+      "max_local_cells": 0,
+      "finalizer_source_reads": 0,
+      "proof_debug_records": 10,
+      "source_sha256": "d8de7250c63e7122bb551a7fdf6b6faa22d5d66f41c3d00405ba37af51f2ec53",
+      "text_bytes": 420,
+      "relative_table_bytes": 8,
+      "elf_bytes": 4516,
+      "fixup_count": 30,
+      "function_count": 3,
+      "all_patch_fields_resolved": true,
+      "retained_source_body_text_bytes": 0,
+      "retained_proof_debug_records": 10
+    },
+    "native_validation": {
+      "accepted": true,
+      "reasons": [],
+      "entry": 4096,
+      "functions": [
+        {
+          "name": "through_table",
+          "start": 4096,
+          "end": 4304,
+          "bank": "bank8",
+          "F": 80,
+          "K": 16,
+          "E": 96,
+          "B": 112,
+          "locals_bytes": 0,
+          "calls": [
+            {
+              "kind": "indirect",
+              "pc": 4216,
+              "table": "callbacks",
+              "index": 0
+            }
+          ],
+          "instructions": 52
+        },
+        {
+          "name": "sum",
+          "start": 4304,
+          "end": 4416,
+          "bank": "bank0",
+          "F": 16,
+          "K": 0,
+          "E": 16,
+          "B": 16,
+          "locals_bytes": 0,
+          "calls": [],
+          "instructions": 28
+        },
+        {
+          "name": "return_left",
+          "start": 4416,
+          "end": 4516,
+          "bank": "bank0",
+          "F": 16,
+          "K": 0,
+          "E": 16,
+          "B": 16,
+          "locals_bytes": 0,
+          "calls": [],
+          "instructions": 25
+        }
+      ],
+      "tables": 1,
+      "instructions": 105,
+      "calls": 1,
+      "image_bytes": 4516,
+      "coverage": [
+        "closed ELF load map",
+        "final A64 operand decoding",
+        "guarded F/E separation",
+        "fixed-bank/FP/LR/x28 discipline",
+        "initialized local cells",
+        "checked unsigned add",
+        "finite direct/CodeRef call contracts",
+        "same-cell signed rel32 constructor"
+      ],
+      "limitations": [
+        "experimental Python checker; no machine-checked proof",
+        "static constant-index CodeRefs only; no dynamic indices/heap/credited entries",
+        "internal ABI fixture, not a Linux process entry",
+        "interpreter and checker share this decoder"
+      ]
+    }
+  }
+]

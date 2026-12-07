@@ -1,0 +1,12 @@
+veyra-spike 1
+# Forces nonzero high-half F/E fields and the large-negative-offset memory recipe.
+declare large_frame_bank8 bank8 cleanup_credit 64 ceiling 65744
+fn large_frame_bank8
+carry a arg0
+carry b arg1
+local arena 65600
+store arena 65592 a
+load b arena 65592
+add a a b
+return a
+end

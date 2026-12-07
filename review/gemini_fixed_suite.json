@@ -1,0 +1,92 @@
+{
+  "mode": "fixed",
+  "status": "passed",
+  "python": "3.12.16",
+  "target_root": "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1",
+  "script_sha256": "810bc7cd8608c157cfd7099a3104e43d953c889213d8bfe09e8c80c2896d89da",
+  "runner_sha256": "d604595ae2b5d648f32658ed1316e4147a63e4bd9a93e6f1de58c3183ec02fff",
+  "inputs": {
+    "spike/checker.py": {
+      "bytes": 43110,
+      "sha256": "98c56004d9e00249d553598f1bcd1810de090e092bf4567ee104c7ef91f64f71"
+    },
+    "native_owner/examples/n8_k64.vow": {
+      "bytes": 298,
+      "sha256": "38c9b03bf864f70b9b842efdf58e97ae1000c8c79e044d23339b84cab4f8b7df"
+    },
+    "native_owner/examples/generated/n8_k64.elf": {
+      "bytes": 4632,
+      "sha256": "9ce8f156cdb2df00407f60b4976dbf8a7b0a1aa1c21e588a97f910ab0b8a289b"
+    },
+    "native_owner/examples/generated/n8_k64.manifest.json": {
+      "bytes": 10235,
+      "sha256": "7211db91b37cac86177a441a600c9e5a2db9865afcb6befe5e20f5ac4b6a6d9a"
+    },
+    "native_owner/admission.py": {
+      "bytes": 3539,
+      "sha256": "7861d8095e466e8f97f2d9d3437be570c52fdf35f224cc2e6e3dea3757832c0b"
+    },
+    "native_owner/admission_tests.py": {
+      "bytes": 17990,
+      "sha256": "855e23c4d265fd9d2e23e100376db17c6b678f19f3c6e14bc41481ed837134fb"
+    },
+    "native_owner/checker.py": {
+      "bytes": 18514,
+      "sha256": "81345d763c9729ebe5ff60c23184af558381e7a254c1987c2596b98b491aaa16"
+    },
+    "native_owner/checker_tests.py": {
+      "bytes": 21900,
+      "sha256": "58325592163c5c5ff3bcf36d859c79aa46c4334812e4fe4a2900854668d0f45a"
+    },
+    "native_owner/decoder_audit.py": {
+      "bytes": 5262,
+      "sha256": "73d03d47a6fe0e2566bf778c6d4060f63270113a096e9b01a5eca643178159d1"
+    },
+    "native_owner/emitter.py": {
+      "bytes": 23657,
+      "sha256": "ab43d2826279cd09cf1b2bcec23a764fadd6e78071b42a3cb9ed61556df7e3ce"
+    },
+    "native_owner/emitter_tests.py": {
+      "bytes": 14233,
+      "sha256": "dbfcfe3bd312d96401863cc84590e9520812730cc515122aa4675f4c81eb8e85"
+    },
+    "native_owner/execution.py": {
+      "bytes": 15963,
+      "sha256": "0452f6b4295772a1f16222e79e130162e521e3a509106ccf5453453ca3b1f2dc"
+    },
+    "native_owner/native_flow.py": {
+      "bytes": 40638,
+      "sha256": "82475e11408e11c754a607fe92d8163d12361e87d225b9a0aa35dfd99b7fbfd9"
+    },
+    "native_owner/oracle.py": {
+      "bytes": 7425,
+      "sha256": "bc233ccf686932821c6e0cd467169b2b35aeb7e412be08155d199ebe138ac6ad"
+    },
+    "native_owner/run_native.py": {
+      "bytes": 17645,
+      "sha256": "f36a60eff7e2bbd96c72693244b9823c8b87816ea33961e13a089c72ac4da3b5"
+    }
+  },
+  "raw_stdout": "gemini_fixed_suite.raw.json",
+  "raw_stdout_sha256": "7751f719927c46edeaf0f038f814f59e0f992e17a88cdcb43af6bbef276c4405",
+  "stderr": "gemini_fixed_suite.stderr.txt",
+  "script_exit": 0,
+  "supplement": "gemini_fixed_suite.supplement.json",
+  "supplement_sha256": "31040f5fcb239b3a727cba81f0f32b4c317c97e244ff139e18ceb5abbf44654f",
+  "supplement_exit": 0,
+  "supplemental_new_contract_native_probes": 4,
+  "results": {
+    "mutation_cases": 10,
+    "expected_rejections": 6,
+    "internally_accepted_artifacts": 4,
+    "valid_new_modules": 2,
+    "valid_new_module_native_probes": 9,
+    "classification_assertions": "passed"
+  },
+  "notes": [
+    "Original UNEXECUTED header is retained verbatim; this separate report records local execution.",
+    "A5's supplied old N8 arena is not admissible for its coordinated N4 artifact.",
+    "B1 offset 40 is 8-byte aligned despite the original probe name; B2 offset 231 tests an unaligned read.",
+    "No general soundness, source preservation, hardware or performance claim follows."
+  ]
+}

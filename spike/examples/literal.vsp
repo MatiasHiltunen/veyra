@@ -1,0 +1,6 @@
+veyra-spike 1
+declare literal bank0 cleanup_credit 0 ceiling 16
+fn literal
+carry a 0x123456789abcdef0
+return a
+end

@@ -1,0 +1,156 @@
+# Scalar streaming spike format, version 1
+
+This contract is shared by separately implemented emitter and checker. The checker
+must not import or read the emitter encoder. This is a tiny experimental language,
+not the VEYRA compiler. Its ELF is an internal-ABI fixture, **not a Linux program**.
+
+## Source (one statement per line, `#` starts a comment)
+
+```
+veyra-spike 1
+declare NAME bank0|bank4|bank8 cleanup_credit K ceiling B
+... all declarations before bodies ...
+table NAME ceiling B = TARGET TARGET ...
+fn NAME
+carry NAME arg0|arg1|UNSIGNED_INTEGER
+local NAME BYTE_COUNT
+store LOCAL BYTE_OFFSET CARRY
+load CARRY LOCAL BYTE_OFFSET
+add DEST_CARRY LEFT_CARRY RIGHT_CARRY
+call DEST_CARRY FUNCTION LEFT_CARRY RIGHT_CARRY
+callref DEST_CARRY TABLE CONSTANT_INDEX LEFT_CARRY RIGHT_CARRY
+return CARRY
+end
+```
+
+Identifiers are ASCII `[A-Za-z_][A-Za-z0-9_]*`. Unsigned integers are decimal or
+`0x` hexadecimal. Exactly one terminal `return` ends each body; no later statement
+except `end`. Declarations and tables precede bodies. Each declaration has exactly
+one body. At least one function exists. ELF entry is the first declared function.
+All functions take two arbitrary u64 values in x0/x1. Normal return is x0=result,
+x1=0; checked unsigned addition overflow returns x0=0,x1=1. Entry stack failure
+is terminal BRK #0x51 (not an ordinary failure return). All functions are guarded,
+no effects except local stack access, no captures, no FP, no external calls.
+Incoming SP is 16-byte aligned; trusted x28 is the floor; x29/x30 are initialized;
+the caller admits its stack mapping. Return preserves SP,x28,x29,x30 and the
+selected fixed preserved bank. x15–x17 are scratch. All carries are initialized
+when declared and assigned in encounter order to bank0=x9–x14,
+bank4=x19–x22, bank8=x19–x26. Bank0 prohibits calls. Carry names cannot shadow.
+Calls preserve carries through the selected bank; call result replaces DEST.
+`arg0`/`arg1` carry declarations must precede any call or operation that overwrites
+x0/x1. Literal carry initialization uses exactly MOVZ plus three MOVKs (four
+16-bit chunks). Source adds use ADDS followed immediately by B.CS overflow.
+
+Local byte counts and offsets are multiples of 8. Locals reserve uninitialized
+storage; store initializes one 8-byte cell and load requires that cell initialized.
+No local aliasing, escaping pointers, references or variable indices are admitted.
+The first local starts just below the fixed saved bank; its cell zero is at
+`x29 - (bank_bytes + 8)`, its cell one 8 bytes lower, etc. Total frame
+`F = align16(16 + bank_bytes + sum(local sizes))`, `16 <= F <= 1048576`.
+K is multiple16, 0..1048576; `E=F+K<=2097152`. Declared ceiling B is multiple16,
+E<=B<=16777216, and for every call F+callee/table ceiling<=B. Tables' advertised
+ceilings cover every target's declared ceiling. Recursion consequently cannot
+satisfy these positive-frame obligations. No credited entries or cleanup helpers.
+
+## Exact native templates
+
+All instructions are little endian A64. Coordinates below are text offsets/RVAs,
+never assembly line numbers. Opcode bytes are independently implemented.
+
+Every prologue has this order (all arithmetic 64-bit):
+
+```
+MOVZ x15, E[15:0]
+MOVK x15, E[31:16], LSL #16
+ADD x16, SP, #0
+SUBS x16, x16, x28
+B.LO stack_abort
+SUBS xzr, x16, x15
+B.LO stack_abort
+MOVZ x15, F[15:0]
+MOVK x15, F[31:16], LSL #16
+SUB x15, x15, #16
+STP x29, x30, [SP, #-16]!
+ADD x29, SP, #0
+SUB x16, x29, x15
+ADD SP, x16, #0
+STUR x19, [x29, #-8]      ; bank4/bank8 only
+STUR x20, [x29, #-16]     ; etc, ascending registers
+...
+```
+
+For `store/load` use STUR/LDUR Rt,[x29,#negative_offset] when offset fits signed
+imm9. Otherwise use MOVZ x15,offset[15:0]; MOVK x15,offset[31:16],LSL#16;
+SUB x16,x29,x15; STR/LDR Rt,[x16,#0]. The positive offset is fixed at source
+encounter, never patched. Store/load registers are assigned carry registers.
+MOV register is ORR Xd,XZR,Xm. Add is ADDS carry,carry,carry; B.CS overflow.
+
+Direct call: MOV x0,left; MOV x1,right; BL target; SUBS xzr,x1,#0;
+B.NE epilogue; MOV destination,x0.
+
+Constant-index table call: same two argument moves; ADRP x15,cell;
+ADD x15,x15,#cell_low12; LDRSW x16,[x15,#0]; ADD x17,x15,x16;
+BLR x17; SUBS xzr,x1,#0; B.NE epilogue; MOV destination,x0.
+The bounds proof is the declared constant index and independently validated table
+extent. Dynamic CodeRef indexing is outside this spike. x15 (cell anchor), x16
+(signed delta), x17 (target) are distinct. No independent entry inside the recipe.
+
+Return: MOV x0,carry; MOVZ x1,#0; B epilogue. Then (always emitted) overflow:
+MOVZ x0,#0; MOVZ x1,#1; B epilogue. Then epilogue: LDUR each fixed bank register
+from its saved slot, ADD SP,x29,#0; LDP x29,x30,[SP],#16; RET x30.
+Then stack_abort: BRK #0x51. No instructions follow within this function.
+
+## ELF64 layout
+
+ELF64 little endian, ET_DYN=3, EM_AARCH64=183, ELF version 1; ELF header 64 bytes,
+program headers at byte64, each56 bytes, exactly two PT_LOAD segments. No section
+table, interpreter, dynamic segment, dynamic relocations, or writable segment.
+Header+program headers occupy read-only non-executable bytes in segment0:
+
+* segment0: type LOAD, flags PF_R=4, offset/vaddr/paddr 0, align4096;
+  filesz=memsz=`ro_size`, ending after the relative table cells, with `ro_size>=176`.
+* segment1: type LOAD, flags PF_R|PF_X=5, offset/vaddr/paddr4096, align4096;
+  filesz=memsz=`text_size` (no trailing bytes beyond the text).
+
+All relative tables are concatenated at RVA176 (4-byte aligned), in declaration
+order; each cell is signed little-endian rel32 = target_entry_RVA - cell_RVA.
+Table storage must end at or before RVA4096. Bytes after ro_size through4095 are
+zero padding outside the segment file extent. Text starts at RVA4096. Functions
+are consecutive in declaration/body order (body order must match declarations).
+Entry is first function RVA. Text <=64MiB, each function<=512KiB.
+e_flags=0, e_shoff=0, e_shentsize=e_shnum=e_shstrndx=0; no ignored load features.
+Page-aligned common load bias preserves relative calls and table addressing.
+
+## Python API and untrusted manifest
+
+`compile_source(text: str) -> Artifact` with `.elf: bytes`, `.manifest: dict`,
+`.stats: dict`. Manifest JSON has `format="veyra-scalar-spike-1"`, `entry`,
+`text_rva=4096`, `text_size`, `ro_size`, `functions`, `tables`, `fixups`, `stats`.
+Functions are a list, each:
+`{name,start,end,body_start,overflow,epilogue,stack_abort,bank,K,B,F,E,locals,carries,calls,operations}`.
+All native locations in these records are RVAs. `locals` lists
+`{name,size,first_offset}` positive offsets below x29; `carries` maps names to
+register numbers. Calls list `{kind,pc,target}` or `{kind,pc,table,index}`.
+Operations list `{op,pc,end,...}` as untrusted recipe boundary/debug proposals;
+checker must decode bytes, establish state, and validate claimed operands.
+Tables list `{name,start,count,B,targets,cells}`; cells are RVAs.
+Every metadata fact is attacker-editable; this is neither authenticity nor a
+complete semantic-preservation certificate.
+
+Typed fixups list `{kind,section,offset,site_rva,target,target_rva,mask,signed,
+scale,min,max,pair,value}`. `offset` is text-relative or ro-relative (ro origin0).
+Kinds: `frame_F_lo16`, `frame_F_hi16`, `headroom_E_lo16`, `headroom_E_hi16`,
+`branch_cond19`, `branch26`, `call26`, `adrp21`, `add_lo12`, `rel32`.
+F/E holes use mask0x001fffe0; branch19 mask0x00ffffe0; branch26 mask0x03ffffff;
+ADRP mask0x60ffffe0; ADD low12 mask0x003ffc00; rel32 mask0xffffffff.
+Branch values are byte displacements, scale4, signed; ADRP value is page delta,
+scale4096, signed. F/E chunks are unsigned, scale1; paired identity groups
+both fields. add_lo12 is unsigned0..4095. rel32 is signed byte displacement.
+Masks may never overlap and opcode/register bits cannot change after commitment.
+
+Stats instrument source lines yielded once, statement count, per-line visit
+counts, tokens consumed, bytes committed, patch writes, largest transient source
+operation, maximum live carries/local slots, retained body AST nodes=0,
+optimizer passes=0, external subprocess invocations=0. These are implementation
+instrumentation, not an independently proven single-traversal theorem. Finalizer
+and checker may scan native bytes/metadata; neither reparses source bodies.
