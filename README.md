@@ -3,19 +3,25 @@
 VEYRA explores one forward source traversal, direct AArch64 emission and
 independent checking of the final image. The implemented language is deliberately
 small: scalar experiments, a closed native ownership family with typed views,
-spills and cleanup, and a checked scalar caller importing that ownership code.
+spills and cleanup, a checked caller importing that ownership code, and a
+single-CPU cold-boot scalar image for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R4 milestone](reports/R4_EXECUTION_REPORT.md) implements a native
-caller/callee composition with predeclared contracts, complete final-image
-checking, stack-credit preflight, ownership transfer and checked scalar addition.
-All fourteen local integration layers passed, including 1,316 composed native
-executions. GitHub Actions reruns the full gate on the published commit.
+The current [R5 milestone](reports/R5_EXECUTION_REPORT.md) adds an independently
+checked freestanding entry, register-only stack/x28 establishment, a guarded
+scalar call, all sixteen terminal exception vectors and actual QEMU execution.
+Its 30 boot cases cover addition, overflow, insufficient stack before a frame
+store, and an exception before stack establishment. MMU and caches stay off;
+this gate does not run the owner family or establish hardware page protection.
+GitHub Actions reruns all fifteen layers on the published commit.
+The [R4 report](reports/R4_EXECUTION_REPORT.md) records the preceding checked
+caller/callee composition and its 1,316 composed native executions.
 The [R3 report](reports/R3_EXECUTION_REPORT.md) records the preceding 86,208-case
 body correspondence gate; [R2](reports/R2_EXECUTION_REPORT.md) records cleanup
 preservation and continuous verification. Read
-[call_module/CONTRACT.md](call_module/CONTRACT.md) for the new call boundary,
+[boot/CONTRACT.md](boot/CONTRACT.md) for the cold-boot boundary,
+[call_module/CONTRACT.md](call_module/CONTRACT.md) for callable composition,
 [native_owner/CONTRACT.md](native_owner/CONTRACT.md)
 for the exact admitted program and environment, and
 [native_owner/BODY_PRESERVATION.md](native_owner/BODY_PRESERVATION.md) and
@@ -33,35 +39,47 @@ earlier reports retain their original scope and observations.
 ## Reproduce
 
 Recorded environment: Linux x86-64, Python3.12.16, OpenJDK21.0.13.1,
-Unicorn2.1.4 and Capstone5.0.6. Production emission and checking use the standard
-library. Java/TLC, Capstone and Unicorn are test dependencies.
+Unicorn2.1.4, Capstone5.0.6 and QEMU9.2.0 built from its pinned upstream commit.
+Production emission and checking use the standard library. Java/TLC, Capstone,
+Unicorn and QEMU are test dependencies. On Ubuntu24.04, provision the QEMU host
+build prerequisites and an external build directory as follows:
 
 ```sh
+sudo apt-get update
+sudo apt-get install -y build-essential pkg-config libglib2.0-dev zlib1g-dev openjdk-21-jre-headless
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-test.txt
-.venv/bin/python run_all.py --download-tlc
+.venv/bin/python tools/setup_qemu.py --directory ../veyra-qemu --jobs 2
 ```
 
-The full runner has fourteen layers and records exits/logs in
-`results/all_runs.json`. The official TLA+v1.7.4 JAR is hash-pinned; it and the
-Python packages are not redistributed. An existing package target may be passed
-as `--deps /path/to/test-package-target`. `--without-external` and `--without-tlc`
-explicitly skip evidence and do not reproduce the full recorded run.
+The setup tool pins the QEMU tag, commit, tree, subprojects, build recipe and
+Python build-tool versions. It records the actual executable hash/version and
+validates a completed cache before reuse. Build storage must be outside this
+repository. No compiler, QEMU binary or other test dependency is redistributed.
+The official TLA+v1.7.4 JAR is hash-pinned and downloaded by the full gate.
 
 For a complete run that leaves historical tracked results untouched:
 
 ```sh
-.venv/bin/python tools/ci_verify.py --artifacts .ci-artifacts/local-run
+.venv/bin/python tools/ci_verify.py --artifacts .ci-artifacts/local-run \
+  --qemu ../veyra-qemu/build/qemu-system-aarch64 \
+  --qemu-build-record ../veyra-qemu/qemu-build.json
 ```
 
 Choose a new or empty artifact directory for each run. This wrapper copies the
 current working tree to a temporary directory, removes historical generated
 outputs there, runs every layer, and records the input hashes, actual dependency
-versions, logs and artifact checksums. It requires external execution and TLC,
-rejects skipped or missing layers, and checks that tests did not alter inputs.
+versions, logs and artifact checksums. It requires external execution, TLC and
+actual QEMU cases, rejects skipped, missing or empty execution evidence, and
+checks that tests did not alter inputs or the QEMU executable. A supplied build
+record must bind the current setup recipe, pinned source and actual executable;
+the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The ordinary `run_all.py` command above writes results in
-place and therefore changes the historical result files in a checkout.
+the hash-pinned JAR. The fifteen-layer runner can also be called directly as
+`run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
+results in place and changes historical result files in a checkout.
+`--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
+corresponding evidence and do not reproduce the full gate.
 
 GitHub Actions runs the isolated full gate on pushes to `main`, pull requests
 and manual dispatch. The workflow uploads fresh evidence even on failure; it
@@ -82,6 +100,7 @@ python native_owner/emitter_tests.py --log native_owner/results/emitter_unittest
 python native_owner/run_native.py
 python native_owner/decoder_audit.py
 python call_module/tests.py
+python boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
 ```
 
@@ -98,6 +117,13 @@ against modified source or regenerated reports.
 
 ## Implemented boundaries
 
+- The cold-boot image is an 8,448-byte ET_EXEC file with exact physical loading
+  ranges, initialized report data and a complete vector page. The independent
+  checker decodes every instruction and binds entry controls, guards, frame,
+  call, arithmetic, reports and terminal vectors. The execution API verifies
+  the image and an immutable `ExpectedBoot` before starting QEMU. Actual CPU
+  traces establish the executed path and register observations; a completion
+  message alone cannot pass.
 - The callable composition retains the owner text at its original RVA and adds
   a 36-instruction scalar caller. The independent checker revalidates the exact
   final prefix, checks the actual BL and caller recipe, and binds N/K/owner_B/B
@@ -133,6 +159,27 @@ against modified source or regenerated reports.
   length, and distinguishes live counters from declared-zero architecture fields.
 
 ## Closed scope
+
+The boot front end admits three body operations in one fixed order: declare a
+bounded scratch extent, perform checked u64 addition, and return. It uses bank0
+with F=16+scratch, K=0 and E=F, a fixed register-only entry and stackless terminal
+paths. It emits text/ELF bytes directly and resolves 33 typed fixups. Cold reset,
+the exact QEMU configuration, reserved physical storage and test-only
+semihosting are explicit premises. No warm handoff, MMU enablement, EL0,
+resumable IRQ, SMP, DMA or allocator is admitted. In particular, the existing
+owner code's unaligned accesses require a checked Normal-memory environment
+before it can be imported into a later boot milestone.
+
+Build the boot example using only the standard library:
+
+```sh
+python -m boot.demo --out .ci-artifacts/boot-demo
+```
+
+This writes the verified boot ELF, manifest and admission result. Use
+`boot/tests.py --qemu /path/to/qemu-system-aarch64` for the actual cold-boot gate.
+The test runner retains the fixed launch command, generated DTB, process output,
+raw CPU trace and verified observations for every case.
 
 The owner front end still accepts fourteen operations in one fixed order, with N=1..8,
 K=16..256 in multiples of16, an overwrite literal and a public stack ceiling.
@@ -177,7 +224,7 @@ The external machine engine and load parser are independent implementations, whi
 the concrete lifetime shadow intentionally depends on verifier-authenticated event
 locations. Source/resource comparison adds separate finite semantic evidence.
 
-No formal soundness/preservation theorem, native OS/IRQ/DMA implementation,
+No formal soundness/preservation theorem, native OS/resumable-IRQ/DMA implementation,
 physical Cortex-A53 cache/timing test or RFC performance gate is claimed. The
 retained lifecycle model remains an abstract finite experiment, not a refinement
 proof for this native code.
@@ -200,6 +247,10 @@ proof for this native code.
 | `IMPLEMENTATION_PLAN.md` | Ordered implementation gates and completion criteria |
 | `call_module/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Closed native import, scalar caller, whole-image checking and interface binding |
 | `call_module/execution.py`, `oracle.py`, `tests.py`, `demo.py` | Actual call/return observations, source comparison, mutation corpus and example build |
+| `boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Closed cold-boot source, direct ELF emission, independent complete-image checking and interface binding |
+| `boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Fixed launch, actual CPU-trace checks, independent scalar evaluation and boot/mutation corpus |
+| `tools/setup_qemu.py` | Pinned QEMU source build, validated cache and build provenance |
+| `reports/R5_EXECUTION_REPORT.md` | Executed single-CPU cold-boot milestone |
 | `reports/R4_EXECUTION_REPORT.md` | Executed caller/callee composition milestone |
 | `reports/R3_EXECUTION_REPORT.md` | Executed body/view/Ptr correspondence and cleanup-join milestone |
 | `reports/R2_EXECUTION_REPORT.md` | Executed cleanup-preservation and CI milestone |

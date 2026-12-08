@@ -5,3 +5,4 @@ __pycache__/
 /native_owner/results/cleanup_preservation.json
 /native_owner/results/body_preservation.json
 /call_module/results/
+/boot/results/

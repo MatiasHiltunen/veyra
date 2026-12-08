@@ -65,6 +65,28 @@ same mandatory full gate through GitHub Actions. The
 [R4 execution report](reports/R4_EXECUTION_REPORT.md) records completed local
 integration evidence and the remaining boundary.
 
+## R5 — independently checked single-CPU cold boot
+
+R5 implements one cold EL1h pre-MMU scalar boot profile under pinned
+QEMU9.2.0. The direct emitter creates the complete ELF, register-only entry,
+stack/x28 setup, guarded bank0 routine and all sixteen resident terminal vector
+slots. An independently implemented checker validates the actual image and
+caller-owned `ExpectedBoot` contract before execution. The QEMU observer checks
+the actual instruction path, control state, first frame store, arithmetic,
+return restoration and initialized semihost arguments.
+
+The focused suite passes 19 tests, 130 source/frame shapes and 97 rejected
+actual-byte/container/context mutations. Thirty actual boot cases cover normal
+addition, overflow, insufficient stack and a synchronous exception before stack
+establishment. The [R5 report](reports/R5_EXECUTION_REPORT.md) records complete
+integration evidence and its limits. The full CI gate now requires all fifteen
+layers, actual QEMU cases and a pinned QEMU source build with retained provenance.
+
+MMU and caches remain disabled, and semihosting is a named test primitive.
+Existing owner code is excluded because its unaligned accesses need a separately
+checked Normal-memory environment. ELF permission flags are not hardware
+permission enforcement in this profile.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -75,16 +97,19 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 1 — complete | Independent cleanup preservation audit and full CI | R2 base/step/exit obligations, semantic mutants and green CI | Maintain as a regression gate |
 | 2 — complete | Extend correspondence to view/Ptr spill/reload, helper clobbers and all cleanup joins | R3's 86,208 body cases, 53 principal semantic mutants, equivalence and lifetime controls, and full CI | Maintain the fixed authority and annotation boundaries as regression premises |
 | 3 — complete | One checked scalar caller around the native-owner import | R4 final-prefix verification, predeclared stack/interface binding, 1,316 native differential cases and full integration | Keep the call recipe and owner representation closed; retain full-image checking |
-| 4 — next | Produce the first independently checked single-CPU freestanding artifact | Explicit boot contract, helper closure, stack/floor establishment and pinned QEMU launch evidence | Keep hosted/internal-ABI execution if the boot boundary is incomplete |
-| 5 | Refine the finite lifecycle model to actual entry/resume and revocation code | Instruction-level adapter validation plus one-/four-CPU tests and model interleavings | Keep the first demonstrator single-CPU; do not infer SMP safety from an abstract model |
-| 6 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
+| 4 — complete | First independently checked single-CPU freestanding scalar artifact | R5 exact-image checking, actual stack/floor/control/return traces, 30 pinned-QEMU boots and full CI | Maintain the cold pre-MMU profile as a regression gate |
+| 5 — next | Checked single-CPU MMU enablement and Normal-memory entry | Pin MAIR/TCR/TTBR/SCTLR, static page-table and alias permissions, bootstrap-spanning mappings, maintenance recipe and actual before/after execution | Keep R5 scalar-only; do not import the owner family before its memory premises are established |
+| 6 | Refine the finite lifecycle model to actual entry/resume and revocation code | Instruction-level adapter validation plus one-/four-CPU tests and model interleavings | Keep the first demonstrator single-CPU; do not infer SMP safety from an abstract model |
+| 7 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 4 must begin by pinning the actual launch state, loader layout, boot-stage
-helper availability and the register-only establishment of stack/floor before
-ordinary checked entry. The current composed ELF remains an internal-ABI test
-artifact, not a Linux process or boot image. Native boot evidence must include
-a real launch and an independently checked entry contract; the abstract lifecycle
-model cannot supply those observations.
+Step 5 starts from the actual R5 cold launch. Before broadening ordinary code,
+the checker must establish the concrete page-table and control-register state,
+the resident instruction/stack ranges spanning enablement, and the Normal-memory
+permissions required by subsequent accesses. Importing the R4 owner/caller is
+a separate acceptance check within that gate, with its typed arena and provider
+premises established explicitly. The existing composed ELF remains an
+internal-ABI test artifact. The abstract lifecycle model cannot establish any
+of these native initialization observations.
 
 General closures, arbitrary owner containers, concurrent DMA, hostile device
 confinement, reusable certificates and optimizing IR remain outside that step.

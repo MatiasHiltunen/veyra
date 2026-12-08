@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import platform
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ EXPECTED_LAYERS = (
     'native_owner_emitter', 'native_owner_checker',
     'native_owner_body_preservation', 'native_owner_cleanup_preservation', 'native_owner_admission',
     'native_owner_execution', 'native_owner_decoder_audit',
-    'native_owner_gemini_cases', 'call_module', 'model',
+    'native_owner_gemini_cases', 'call_module', 'boot', 'model',
 )
 
 
@@ -27,7 +28,14 @@ def main():
     parser.add_argument('--download-tlc', action='store_true', help='allow model runner to download the pinned official jar')
     parser.add_argument('--without-tlc', action='store_true', help='explicitly skip Java/TLC; keep exhaustive Python exploration')
     parser.add_argument('--without-external', action='store_true', help='explicitly skip Unicorn and Capstone')
+    parser.add_argument('--qemu', type=Path, help='pinned QEMU9.2.0 system-aarch64 binary')
+    parser.add_argument('--without-qemu', action='store_true', help='explicitly skip actual cold-boot execution')
     args = parser.parse_args()
+    qemu = args.qemu or shutil.which('qemu-system-aarch64')
+    if not args.without_qemu and not qemu:
+        parser.error('full gate requires QEMU9.2.0; pass --qemu or explicitly --without-qemu')
+    if qemu:
+        qemu = Path(qemu).resolve()
     results = ROOT / 'results'
     results.mkdir(exist_ok=True)
     native_results = ROOT / 'native_owner' / 'results'
@@ -51,12 +59,14 @@ def main():
          ['review/run_gemini_cases.py', '--target-root', str(ROOT), '--mode', 'fixed',
           '--output', str(ROOT/'review/gemini_fixed_suite.json')]),
         ('call_module', ['call_module/tests.py'] + (['--without-external'] if args.without_external else [])),
+        ('boot', ['boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
     ]
     if tuple(name for name, _ in commands) != EXPECTED_LAYERS:
         raise RuntimeError('runner commands and declared full-gate layers disagree')
     report = {'python': platform.python_version(), 'platform': platform.platform(),
               'external_execution_requested': not args.without_external,
+              'qemu_requested': not args.without_qemu,
               'tlc_requested': not args.without_tlc, 'layers': []}
     for name, tail in commands:
         if tail is None:
@@ -77,7 +87,7 @@ def main():
             (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
             return proc.returncode
     report['status'] = 'passed'
-    report['scope'] = 'Scalar native, closed typed-arena ownership and one checked scalar caller composition, decoded body and cleanup preservation audits, abstract rule tests and finite protocol models; no general allocator, linker, native OS or soundness theorem.'
+    report['scope'] = 'Scalar native, closed typed-arena ownership and callable composition, decoded preservation audits, one-CPU cold pre-MMU scalar boot, abstract rules and finite lifecycle models; no general allocator/linker, native SMP, hardware protection or soundness theorem.'
     (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
     return 0
 

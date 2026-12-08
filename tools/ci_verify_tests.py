@@ -37,6 +37,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write("results/old.log", "old successful evidence\n")
         self.write("native_owner/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("call_module/results/summary.json", '{"status":"passed","old":true}\n')
+        self.write("boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("model/results/summary.json", '{"old":true}\n')
         for kind in ("baseline", "fixed"):
             for suffix in ci_verify.REVIEW_SUFFIXES:
@@ -46,6 +47,10 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write(".ci-artifacts/previous/old.json", "not an input")
         self.runtime = {"python": "3.12.0", "java": "21",
                         "packages": {"unicorn": "2.1.4", "capstone": "5.0.6"}}
+        self.qemu = self.root / 'qemu-test-dependency'
+        self.qemu.write_bytes(b'isolated qemu dependency fixture')
+        self.qemu_record = {'path':str(self.qemu), 'version':'QEMU emulator version 9.2.0',
+                            **ci_verify.digest(self.qemu)}
 
     def write(self, name, data):
         path = self.source / name
@@ -58,6 +63,7 @@ class EvidenceIsolationTests(unittest.TestCase):
     @staticmethod
     def success_summary():
         return {"status": "passed", "external_execution_requested": True, "tlc_requested": True,
+                "qemu_requested":True,
                 "layers": [{"name": name, "exit": 0, "log": f"results/{name}_runner.log"}
                            for name in ("first", "second")]}
 
@@ -65,6 +71,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertIn("--download-tlc", command)
         self.assertFalse((snapshot / "results").exists())
         self.assertFalse((snapshot / "call_module/results").exists())
+        self.assertFalse((snapshot / "boot/results").exists())
         self.assertFalse((snapshot / "model/results").exists())
         self.assertFalse((snapshot / "review/gemini_fixed_suite.json").exists())
         self.assertFalse((snapshot / "review/gemini_baseline_suite.json").exists())
@@ -81,6 +88,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         ci_verify.write_json(snapshot / "results/all_runs.json", self.success_summary())
         ci_verify.write_json(snapshot / "native_owner/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "call_module/results/summary.json", {"fresh": True})
+        ci_verify.write_json(snapshot / "boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "model/results/summary.json", {"fresh": True})
         for name in ci_verify.REVIEW_OUTPUTS:
             (snapshot / name).write_text("fresh reviewer output\n", encoding="utf-8")
@@ -91,6 +99,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.artifact_number += 1
         artifacts = artifacts or self.root / f"artifacts-{self.artifact_number}"
         with patch.object(ci_verify, "runtime_provenance", return_value=self.runtime), \
+                patch.object(ci_verify, 'qemu_provenance', return_value=self.qemu_record), \
                 patch.object(ci_verify, "execute_gate", side_effect=executor or self.fresh_success), \
                 redirect_stdout(io.StringIO()):
             code = ci_verify.verify(self.source, artifacts, **options)
@@ -131,6 +140,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((artifacts / "results/all_runs.json").exists())
         self.assertFalse((artifacts / "model/results/summary.json").exists())
         self.assertFalse((artifacts / "call_module/results/summary.json").exists())
+        self.assertFalse((artifacts / "boot/results/summary.json").exists())
         self.assertFalse((artifacts / "review/gemini_fixed_suite.json").exists())
         self.assertEqual((artifacts / "results/first_runner.log").read_text(), "fresh failure\n")
 
@@ -145,6 +155,7 @@ class EvidenceIsolationTests(unittest.TestCase):
                      "bool_exit": lambda r: r["layers"][0].update(exit=False),
                      "float_exit": lambda r: r["layers"][0].update(exit=0.0),
                      "without_external": lambda r: r.update(external_execution_requested=False),
+                     "without_qemu": lambda r: r.update(qemu_requested=False),
                      "without_tlc": lambda r: r.update(tlc_requested=False)}
         for name, mutate in mutations.items():
             with self.subTest(name=name):
@@ -214,6 +225,92 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertIsNone(report["runner_exit"])
         self.assertTrue(any("hash mismatch" in error for error in report["errors"]))
         self.assertFalse((artifacts / "results/all_runs.json").exists())
+
+    def test_qemu_dependency_cannot_change_during_gate(self):
+        def mutate(snapshot, command, logfile):
+            self.fresh_success(snapshot, command, logfile)
+            self.qemu.write_bytes(b'changed dependency')
+            return 0
+        code, _, report = self.run_ci(mutate)
+        self.assertEqual(code,1)
+        self.assertIn('QEMU executable changed during the gate',report['errors'])
+
+    def build_record(self):
+        commit = 'a' * 40
+        self.write('tools/setup_qemu.py', f"COMMIT = '{commit}'\n")
+        record = {'format':'veyra-qemu-build-1', 'source_commit':commit,
+                  'source':{'commit':commit},
+                  'setup_sha256':ci_verify.digest(self.source / 'tools/setup_qemu.py')['sha256'],
+                  'binary':{key:self.qemu_record[key] for key in ('sha256','bytes','version')}}
+        path = self.root / 'provided-qemu-build.json'
+        ci_verify.write_json(path,record)
+        return path,record
+
+    def test_build_record_is_bound_and_retained(self):
+        path,record = self.build_record()
+        code,artifacts,report = self.run_ci(qemu_build_record=path)
+        self.assertEqual(code,0)
+        self.assertTrue(report['full_gate'])
+        self.assertEqual((artifacts / 'qemu-build.json').read_bytes(),path.read_bytes())
+        provenance = json.loads((artifacts / 'provenance.json').read_text())
+        self.assertEqual(provenance['qemu']['build_record']['sha256'],ci_verify.digest(path)['sha256'])
+        self.assertEqual(provenance['qemu']['build_record']['source_commit'],record['source_commit'])
+
+    def test_build_record_must_bind_recipe_source_and_actual_binary(self):
+        mutations = {
+            'wrong_binary': lambda r: r['binary'].update(sha256='0'*64),
+            'wrong_recipe': lambda r: r.update(setup_sha256='0'*64),
+            'wrong_source': lambda r: r['source'].update(commit='b'*40),
+            'float_size': lambda r: r['binary'].update(bytes=float(r['binary']['bytes'])),
+            'wrong_version': lambda r: r['binary'].update(version='QEMU emulator version 9.1.0'),
+        }
+        for name,mutate in mutations.items():
+            with self.subTest(name=name):
+                path,record = self.build_record()
+                mutate(record)
+                ci_verify.write_json(path,record)
+                def unexpected(*args):
+                    self.fail('must not run the gate with a mismatched supplied build record')
+                code,artifacts,report = self.run_ci(unexpected,qemu_build_record=path)
+                self.assertEqual(code,1)
+                self.assertIsNone(report['runner_exit'])
+                self.assertFalse((artifacts / 'qemu-build.json').exists())
+
+    def test_boot_skip_cannot_be_a_full_gate(self):
+        self.write('run_all.py',"EXPECTED_LAYERS = ('first', 'second', 'boot')\n")
+        def incomplete(snapshot, command, logfile):
+            self.fresh_success(snapshot, command, logfile)
+            report = self.success_summary()
+            report['layers'].append({'name':'boot','exit':0,'log':'results/boot_runner.log'})
+            (snapshot / 'results/boot_runner.log').write_text('unit-only run\n')
+            ci_verify.write_json(snapshot / 'results/all_runs.json',report)
+            ci_verify.write_json(snapshot / 'boot/results/summary.json',
+                                 {'status':'passed','full_gate':False,'qemu_requested':False})
+            return 0
+        code, _, report = self.run_ci(incomplete)
+        self.assertEqual(code,1)
+        self.assertIn('boot layer lacks a fresh full QEMU execution gate',report['errors'])
+
+    def test_boot_requested_without_actual_cases_is_not_full_evidence(self):
+        self.write('run_all.py',"EXPECTED_LAYERS = ('first', 'second', 'boot')\n")
+        passed = {'execution':{'passed':True}}
+        variants = ((0,[]),(True,[passed]),(1.0,[passed]),(1,[]),
+                    (1,[{'execution':{'passed':False}}]),(1,[{}]))
+        for count,cases in variants:
+            with self.subTest(count=count,cases=cases):
+                def empty(snapshot, command, logfile):
+                    self.fresh_success(snapshot, command, logfile)
+                    report = self.success_summary()
+                    report['layers'].append({'name':'boot','exit':0,'log':'results/boot_runner.log'})
+                    (snapshot / 'results/boot_runner.log').write_text('requested QEMU\n')
+                    ci_verify.write_json(snapshot / 'results/all_runs.json',report)
+                    ci_verify.write_json(snapshot / 'boot/results/summary.json',{
+                        'status':'passed','full_gate':True,'qemu_requested':True,
+                        'qemu_execution_cases':count,'qemu_cases':cases})
+                    return 0
+                code,_,report = self.run_ci(empty)
+                self.assertEqual(code,1)
+                self.assertIn('boot layer lacks a positive matching set of passed QEMU cases',report['errors'])
 
     def test_nonempty_artifact_target_is_preserved(self):
         artifacts = self.root / "existing-artifacts"

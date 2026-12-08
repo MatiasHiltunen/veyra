@@ -15,13 +15,14 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "model/results")
+RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "model/results")
 REVIEW_SUFFIXES = (".json", ".raw.json", ".supplement.json", ".stderr.txt")
 REVIEW_OUTPUTS = tuple("review/gemini_fixed_suite" + suffix for suffix in REVIEW_SUFFIXES)
 EXCLUDED_PATHS = set(RESULT_DIRS) | {
@@ -117,6 +118,52 @@ def runtime_provenance(deps):
             "packages": json.loads(probe.stdout), "deps_directory": str(deps) if deps else None}
 
 
+def qemu_provenance(binary):
+    chosen = binary or shutil.which('qemu-system-aarch64')
+    if not chosen:
+        raise ValueError('full gate requires QEMU9.2.0; pass --qemu')
+    path = Path(chosen).resolve(strict=True)
+    if not path.is_file() or not os.access(path, os.X_OK):
+        raise ValueError('QEMU dependency is not an executable file')
+    proc = subprocess.run([str(path), '--version'], text=True, capture_output=True,
+                          check=True, timeout=10)
+    version = proc.stdout.splitlines()[0] if proc.stdout else ''
+    if not re.match(r'^QEMU emulator version 9\.2\.0(?:\s|$)', version):
+        raise ValueError('QEMU dependency version differs from pinned9.2.0')
+    return {'path':str(path), 'version':version, **digest(path)}
+
+
+def retain_qemu_build_record(path, runtime, setup_script, artifacts):
+    """Bind supplied build observations to this recipe and executed dependency.
+
+    CI's setup step validates the source checkout and actual configuration.
+    This record is retained evidence, not a signed build attestation.
+    """
+    data = path.read_bytes()
+    if len(data) > 1024 * 1024:
+        raise ValueError('QEMU build record exceeds the evidence size limit')
+    record = json.loads(data)
+    if type(record) is not dict or record.get('format') != 'veyra-qemu-build-1':
+        raise ValueError('invalid QEMU build record format')
+    commit = constant(setup_script, 'COMMIT')
+    source, binary = record.get('source'), record.get('binary')
+    if (record.get('source_commit') != commit or type(source) is not dict
+            or source.get('commit') != commit):
+        raise ValueError('QEMU build record does not name the pinned source commit')
+    if record.get('setup_sha256') != digest(setup_script)['sha256']:
+        raise ValueError('QEMU build record belongs to a different setup recipe')
+    if (type(binary) is not dict or type(binary.get('bytes')) is not int
+            or binary.get('sha256') != runtime['sha256']
+            or binary['bytes'] != runtime['bytes']
+            or type(binary.get('version')) is not str
+            or binary['version'].splitlines()[:1] != [runtime['version']]):
+        raise ValueError('QEMU build record does not bind the executable used by the gate')
+    (artifacts / 'qemu-build.json').write_bytes(data)
+    return {'source_commit': commit, 'bytes': len(data),
+            'sha256': hashlib.sha256(data).hexdigest(),
+            'scope': 'Observed build record; not a signed build attestation.'}
+
+
 def execute_gate(snapshot, command, logfile):
     env = dict(os.environ, PYTHONOPTIMIZE="0", PYTHONDONTWRITEBYTECODE="1")
     with logfile.open("w", encoding="utf-8") as log:
@@ -135,7 +182,7 @@ def validate_summary(snapshot, expected):
         report = json.loads((snapshot / "results/all_runs.json").read_text(encoding="utf-8"))
         if report.get("status") != "passed":
             errors.append("runner summary does not report passed")
-        for flag in ("external_execution_requested", "tlc_requested"):
+        for flag in ("external_execution_requested", "tlc_requested", "qemu_requested"):
             if report.get(flag) is not True:
                 errors.append(f"full gate requires {flag}=true")
         layers = report.get("layers", [])
@@ -153,6 +200,17 @@ def validate_summary(snapshot, expected):
                     or relative != expected_log
                     or not (snapshot / relative).is_file()):
                 errors.append(f"layer {name} has no fresh runner log")
+        if 'boot' in expected:
+            boot = json.loads((snapshot / 'boot/results/summary.json').read_text(encoding='utf-8'))
+            if (boot.get('status') != 'passed' or boot.get('full_gate') is not True
+                    or boot.get('qemu_requested') is not True):
+                errors.append('boot layer lacks a fresh full QEMU execution gate')
+            count, cases = boot.get('qemu_execution_cases'), boot.get('qemu_cases')
+            if (type(count) is not int or count <= 0 or type(cases) is not list
+                    or len(cases) != count or not all(type(case) is dict
+                        and type(case.get('execution')) is dict
+                        and case['execution'].get('passed') is True for case in cases)):
+                errors.append('boot layer lacks a positive matching set of passed QEMU cases')
     except (OSError, ValueError, TypeError, AttributeError) as error:
         errors.append(f"missing or invalid fresh runner summary: {error}")
     return errors
@@ -183,7 +241,7 @@ def write_artifact_inventory(artifacts):
     (artifacts / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
 
 
-def verify(source, artifacts, deps=None, tlc_jar=None):
+def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_record=None):
     source, artifacts = source.resolve(), artifacts.resolve()
     deps = deps.resolve() if deps else None
     if source == artifacts or source.is_relative_to(artifacts):
@@ -217,6 +275,11 @@ def verify(source, artifacts, deps=None, tlc_jar=None):
             verification["expected_layers"] = list(expected)
             try:
                 provenance["runtime"] = runtime_provenance(deps)
+                provenance['qemu'] = qemu_provenance(qemu)
+                if qemu_build_record is not None:
+                    provenance['qemu']['build_record'] = retain_qemu_build_record(
+                        qemu_build_record.resolve(), provenance['qemu'],
+                        snapshot / 'tools/setup_qemu.py', artifacts)
                 pinned = dict(line.split("==") for raw in
                               (snapshot / "requirements-test.txt").read_text(encoding="utf-8").splitlines()
                               if (line := raw.split("#", 1)[0].strip()))
@@ -233,7 +296,8 @@ def verify(source, artifacts, deps=None, tlc_jar=None):
                         raise ValueError("cached TLC dependency hash mismatch")
                     shutil.copy2(cached, jar)
                     provenance["tlc"]["cache_source"] = str(cached)
-                command = [sys.executable, "run_all.py", "--download-tlc"]
+                command = [sys.executable, "run_all.py", "--download-tlc",
+                           '--qemu', provenance['qemu']['path']]
                 if deps:
                     command.extend(["--deps", str(deps)])
                 provenance["command"] = command
@@ -246,6 +310,8 @@ def verify(source, artifacts, deps=None, tlc_jar=None):
                     provenance["tlc"]["observed_sha256"] = digest(jar)["sha256"]
                 if provenance["tlc"]["observed_sha256"] != expected_sha:
                     verification["errors"].append("TLC JAR is absent or does not match the pinned hash")
+                if digest(Path(provenance['qemu']['path']))['sha256'] != provenance['qemu']['sha256']:
+                    verification['errors'].append('QEMU executable changed during the gate')
             finally:
                 after = input_inventory(snapshot)
                 verification["changed_inputs"] = sorted(
@@ -275,8 +341,11 @@ def main():
     parser.add_argument("--deps", type=Path, help="existing target directory with pinned test packages")
     parser.add_argument("--tlc-jar", type=Path,
                         help="cached pinned JAR; defaults to model/tla2tools.jar if present, otherwise downloads")
+    parser.add_argument('--qemu', type=Path, help='pinned QEMU9.2.0 system-aarch64 binary')
+    parser.add_argument('--qemu-build-record', type=Path,
+                        help='optional setup_qemu.py build record to bind and retain with evidence')
     args = parser.parse_args()
-    return verify(ROOT, args.artifacts, args.deps, args.tlc_jar)
+    return verify(ROOT, args.artifacts, args.deps, args.tlc_jar, args.qemu, args.qemu_build_record)
 
 
 if __name__ == "__main__":

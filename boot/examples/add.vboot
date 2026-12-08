@@ -1,0 +1,11 @@
+veyra-boot-spike 1
+platform a53-qemu-9.2-pre-mmu
+inputs 40 2
+stack_extent 15872
+probe none
+declare main bank0 ceiling 2048
+fn main
+local scratch 64
+checked_add
+return
+end
