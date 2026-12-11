@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "irq_boot/results", "dispatch_boot/results", "cost_baseline/results", "model/results")
+RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "irq_boot/results", "dispatch_boot/results", "cost_baseline/results", "execution_cost/results", "model/results")
 REVIEW_SUFFIXES = (".json", ".raw.json", ".supplement.json", ".stderr.txt")
 REVIEW_OUTPUTS = tuple("review/gemini_fixed_suite" + suffix for suffix in REVIEW_SUFFIXES)
 EXCLUDED_PATHS = set(RESULT_DIRS) | {
@@ -133,6 +133,29 @@ def qemu_provenance(binary):
     return {'path':str(path), 'version':version, **digest(path)}
 
 
+def reference_clang_provenance(snapshot, binary):
+    """Use the copied pinning code to validate the external test toolchain."""
+    if binary is None:
+        raise ValueError('full execution-cost gate requires --reference-clang')
+    path = Path(binary).resolve(strict=True)
+    if not path.is_file() or not os.access(path, os.X_OK):
+        raise ValueError('reference Clang dependency is not an executable file')
+    command = [sys.executable, '-c',
+               'import json,sys; from pathlib import Path; '
+               'from tools.setup_reference_clang import verify_toolchain; '
+               'print(json.dumps(verify_toolchain(Path(sys.argv[1])), sort_keys=True))',
+               str(path)]
+    checked = subprocess.run(command, cwd=snapshot, text=True, capture_output=True,
+                             env=dict(os.environ, PYTHONOPTIMIZE='0', PYTHONDONTWRITEBYTECODE='1'),
+                             timeout=120)
+    if checked.returncode:
+        raise ValueError('reference Clang pin validation failed: ' + checked.stderr[-2000:].strip())
+    verified = json.loads(checked.stdout)
+    if type(verified) is not dict:
+        raise ValueError('reference Clang pin validator returned invalid provenance')
+    return {'path': str(path), **digest(path), 'toolchain': verified}
+
+
 def retain_qemu_build_record(path, runtime, setup_script, artifacts):
     """Bind supplied build observations to this recipe and executed dependency.
 
@@ -176,7 +199,7 @@ def execute_gate(snapshot, command, logfile):
             return proc.wait()
 
 
-def validate_summary(snapshot, expected):
+def validate_summary(snapshot, expected, reference_clang=None, deps=None):
     errors = []
     try:
         report = json.loads((snapshot / "results/all_runs.json").read_text(encoding="utf-8"))
@@ -223,7 +246,37 @@ def validate_summary(snapshot, expected):
                                      timeout=120)
             if checked.returncode != 0:
                 errors.append('cost baseline smoke lacks fresh validated evidence: ' + checked.stderr[-2000:].strip())
-    except (OSError, ValueError, TypeError, AttributeError) as error:
+        if 'execution_cost' in expected:
+            if report.get('reference_compiler_requested') is not True:
+                errors.append('full execution-cost gate requires reference_compiler_requested=true')
+            if reference_clang is None:
+                errors.append('execution-cost validation requires the pinned reference compiler')
+            result = json.loads((snapshot / 'execution_cost/results/result.json').read_text(encoding='utf-8'))
+            if (type(result) is not dict or result.get('format') != 'veyra-execution-cost-1'
+                    or result.get('status') != 'pass'
+                    or type(result.get('observation_count')) is not int
+                    or result.get('observation_count') != 7938
+                    or type(result.get('replay_count')) is not int
+                    or result.get('replay_count') != 7938):
+                errors.append('execution-cost layer lacks the complete observed and replayed matrix')
+            elif reference_clang is not None:
+                # This is an additional evidence-validation pass, not another
+                # benchmark observation. Run copied code against this run's
+                # retained records and the same exact compiler dependency.
+                command = [sys.executable, '-m', 'execution_cost.runner', '--validate',
+                           str(snapshot / 'execution_cost/results'), '--clang', str(reference_clang)]
+                env = dict(os.environ, PYTHONOPTIMIZE='0', PYTHONDONTWRITEBYTECODE='1',
+                           VEYRA_REFERENCE_CLANG=str(reference_clang))
+                if deps:
+                    env['PYTHONPATH'] = str(deps) + os.pathsep + env.get('PYTHONPATH', '')
+                checked = subprocess.run(command, cwd=snapshot, text=True, capture_output=True,
+                                         env=env, timeout=600)
+                (snapshot / 'results/execution_cost_validation.log').write_text(
+                    checked.stdout + checked.stderr, encoding='utf-8')
+                if checked.returncode != 0:
+                    detail = (checked.stderr or checked.stdout)[-2000:].strip()
+                    errors.append('execution-cost layer lacks fresh validated evidence: ' + detail)
+    except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError) as error:
         errors.append(f"missing or invalid fresh runner summary: {error}")
     return errors
 
@@ -253,7 +306,8 @@ def write_artifact_inventory(artifacts):
     (artifacts / "SHA256SUMS").write_text("".join(lines), encoding="utf-8")
 
 
-def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_record=None):
+def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_record=None,
+           reference_clang=None):
     source, artifacts = source.resolve(), artifacts.resolve()
     deps = deps.resolve() if deps else None
     if source == artifacts or source.is_relative_to(artifacts):
@@ -286,6 +340,10 @@ def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_rec
                 raise ValueError("EXPECTED_LAYERS must declare unique layer names")
             verification["expected_layers"] = list(expected)
             try:
+                if 'execution_cost' in expected:
+                    if reference_clang is not None and Path(reference_clang).resolve().is_relative_to(source):
+                        raise ValueError('reference Clang test dependency must be outside the source tree')
+                    provenance['reference_clang'] = reference_clang_provenance(snapshot, reference_clang)
                 provenance["runtime"] = runtime_provenance(deps)
                 provenance['qemu'] = qemu_provenance(qemu)
                 if qemu_build_record is not None:
@@ -310,6 +368,8 @@ def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_rec
                     provenance["tlc"]["cache_source"] = str(cached)
                 command = [sys.executable, "run_all.py", "--download-tlc",
                            '--qemu', provenance['qemu']['path']]
+                if 'execution_cost' in expected:
+                    command.extend(['--reference-clang', provenance['reference_clang']['path']])
                 if deps:
                     command.extend(["--deps", str(deps)])
                 provenance["command"] = command
@@ -317,13 +377,19 @@ def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_rec
                 verification["runner_exit"] = execute_gate(snapshot, command, artifacts / "runner.log")
                 if verification["runner_exit"] != 0:
                     verification["errors"].append(f"full runner exited {verification['runner_exit']}")
-                verification["errors"].extend(validate_summary(snapshot, expected))
+                verification["errors"].extend(validate_summary(
+                    snapshot, expected,
+                    provenance.get('reference_clang', {}).get('path'), deps))
                 if jar.is_file():
                     provenance["tlc"]["observed_sha256"] = digest(jar)["sha256"]
                 if provenance["tlc"]["observed_sha256"] != expected_sha:
                     verification["errors"].append("TLC JAR is absent or does not match the pinned hash")
                 if digest(Path(provenance['qemu']['path']))['sha256'] != provenance['qemu']['sha256']:
                     verification['errors'].append('QEMU executable changed during the gate')
+                if 'execution_cost' in expected:
+                    observed = reference_clang_provenance(snapshot, provenance['reference_clang']['path'])
+                    if observed != provenance['reference_clang']:
+                        verification['errors'].append('reference Clang toolchain changed during the gate')
             finally:
                 after = input_inventory(snapshot)
                 verification["changed_inputs"] = sorted(
@@ -356,8 +422,11 @@ def main():
     parser.add_argument('--qemu', type=Path, help='pinned QEMU9.2.0 system-aarch64 binary')
     parser.add_argument('--qemu-build-record', type=Path,
                         help='optional setup_qemu.py build record to bind and retain with evidence')
+    parser.add_argument('--reference-clang', type=Path,
+                        help='pinned Clang18.1.8 executable outside the source tree (test-only reference)')
     args = parser.parse_args()
-    return verify(ROOT, args.artifacts, args.deps, args.tlc_jar, args.qemu, args.qemu_build_record)
+    return verify(ROOT, args.artifacts, args.deps, args.tlc_jar, args.qemu, args.qemu_build_record,
+                  args.reference_clang)
 
 
 if __name__ == "__main__":

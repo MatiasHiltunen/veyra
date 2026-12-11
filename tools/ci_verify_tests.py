@@ -45,6 +45,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write("irq_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("dispatch_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("cost_baseline/results/summary.json", '{"status":"passed","old":true}\n')
+        self.write("execution_cost/results/result.json", '{"status":"pass","old":true}\n')
         self.write("model/results/summary.json", '{"old":true}\n')
         for kind in ("baseline", "fixed"):
             for suffix in ci_verify.REVIEW_SUFFIXES:
@@ -85,6 +86,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((snapshot / "irq_boot/results").exists())
         self.assertFalse((snapshot / "dispatch_boot/results").exists())
         self.assertFalse((snapshot / "cost_baseline/results").exists())
+        self.assertFalse((snapshot / "execution_cost/results").exists())
         self.assertFalse((snapshot / "model/results").exists())
         self.assertFalse((snapshot / "review/gemini_fixed_suite.json").exists())
         self.assertFalse((snapshot / "review/gemini_baseline_suite.json").exists())
@@ -108,6 +110,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         ci_verify.write_json(snapshot / "irq_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "dispatch_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "cost_baseline/results/summary.json", {"fresh": True})
+        ci_verify.write_json(snapshot / "execution_cost/results/result.json", {"fresh": True})
         ci_verify.write_json(snapshot / "model/results/summary.json", {"fresh": True})
         for name in ci_verify.REVIEW_OUTPUTS:
             (snapshot / name).write_text("fresh reviewer output\n", encoding="utf-8")
@@ -137,6 +140,9 @@ class EvidenceIsolationTests(unittest.TestCase):
         inputs = json.loads((artifacts / "inputs.json").read_text())
         self.assertEqual(inputs["current.py"], ci_verify.digest(self.source / "current.py"))
         self.assertNotIn("results/all_runs.json", inputs)
+        self.assertNotIn("execution_cost/results/result.json", inputs)
+        self.assertEqual(json.loads((artifacts / "execution_cost/results/result.json").read_text()),
+                         {"fresh": True})
         for relative, data in originals.items():
             self.assertEqual((self.source / relative).read_bytes(), data, str(relative))
         inventory = (artifacts / "SHA256SUMS").read_text().splitlines()
@@ -166,6 +172,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((artifacts / "irq_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "dispatch_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "cost_baseline/results/summary.json").exists())
+        self.assertFalse((artifacts / "execution_cost/results/result.json").exists())
         self.assertFalse((artifacts / "review/gemini_fixed_suite.json").exists())
         self.assertEqual((artifacts / "results/first_runner.log").read_text(), "fresh failure\n")
 
@@ -379,6 +386,155 @@ class EvidenceIsolationTests(unittest.TestCase):
                 self.assertEqual(invocation.call_args.kwargs['cwd'], snapshot)
                 if returncode:
                     self.assertIn('cost baseline smoke lacks fresh validated evidence', errors[0])
+
+    def execution_summary(self, snapshot):
+        report = self.success_summary()
+        report['reference_compiler_requested'] = True
+        for name in ('execution_cost_tests', 'execution_cost'):
+            report['layers'].append({'name': name, 'exit': 0, 'log': f'results/{name}_runner.log'})
+            (snapshot / f'results/{name}_runner.log').write_text('fresh execution-cost launch\n')
+        ci_verify.write_json(snapshot / 'results/all_runs.json', report)
+        ci_verify.write_json(snapshot / 'execution_cost/results/result.json', {
+            'format': 'veyra-execution-cost-1', 'status': 'pass',
+            'observation_count': 7938, 'replay_count': 7938})
+        return tuple(layer['name'] for layer in report['layers'])
+
+    def execution_snapshot(self):
+        snapshot = self.root / 'execution-snapshot'
+        ci_verify.snapshot_source(self.source, snapshot, self.root / 'execution-artifacts')
+        self.fresh_success(snapshot, ['--download-tlc'], self.root / 'execution-runner.log')
+        expected = self.execution_summary(snapshot)
+        return snapshot, expected
+
+    def test_execution_cost_uses_copied_replay_code_and_pinned_compiler(self):
+        snapshot, expected = self.execution_snapshot()
+        clang = self.root / 'external-clang'
+        deps = self.root / 'test-deps'
+        for returncode in (0, 1):
+            with self.subTest(returncode=returncode):
+                result = SimpleNamespace(returncode=returncode, stderr='altered observation', stdout='replay log\n')
+                with patch.object(ci_verify.subprocess, 'run', return_value=result) as invocation:
+                    errors = ci_verify.validate_summary(snapshot, expected, clang, deps)
+                self.assertEqual(bool(errors), bool(returncode))
+                self.assertEqual(invocation.call_args.args[0], [
+                    ci_verify.sys.executable, '-m', 'execution_cost.runner', '--validate',
+                    str(snapshot / 'execution_cost/results'), '--clang', str(clang)])
+                self.assertEqual(invocation.call_args.kwargs['cwd'], snapshot)
+                self.assertEqual(invocation.call_args.kwargs['timeout'], 600)
+                env = invocation.call_args.kwargs['env']
+                self.assertEqual(env['VEYRA_REFERENCE_CLANG'], str(clang))
+                self.assertEqual(env['PYTHONPATH'].split(ci_verify.os.pathsep)[0], str(deps))
+                self.assertEqual((snapshot / 'results/execution_cost_validation.log').read_text(),
+                                 'replay log\naltered observation')
+                if returncode:
+                    self.assertIn('execution-cost layer lacks fresh validated evidence', errors[0])
+
+    def test_execution_cost_requires_exact_matrix_counts_and_types(self):
+        snapshot, expected = self.execution_snapshot()
+        valid = json.loads((snapshot / 'execution_cost/results/result.json').read_text())
+        mutations = {
+            'wrong_format': {'format': 'other'}, 'failed_status': {'status': 'failed'},
+            'few_observations': {'observation_count': 7937},
+            'float_observations': {'observation_count': 7938.0},
+            'bool_observations': {'observation_count': True},
+            'few_replays': {'replay_count': 7937},
+            'float_replays': {'replay_count': 7938.0}, 'bool_replays': {'replay_count': True},
+        }
+        for name, changes in mutations.items():
+            with self.subTest(name=name):
+                ci_verify.write_json(snapshot / 'execution_cost/results/result.json', {**valid, **changes})
+                with patch.object(ci_verify.subprocess, 'run') as invocation:
+                    errors = ci_verify.validate_summary(snapshot, expected, self.root / 'external-clang')
+                self.assertIn('execution-cost layer lacks the complete observed and replayed matrix', errors)
+                invocation.assert_not_called()
+
+    def test_execution_cost_cannot_validate_without_compiler(self):
+        snapshot, expected = self.execution_snapshot()
+        with patch.object(ci_verify.subprocess, 'run') as invocation:
+            errors = ci_verify.validate_summary(snapshot, expected)
+        self.assertIn('execution-cost validation requires the pinned reference compiler', errors)
+        invocation.assert_not_called()
+
+    def test_execution_cost_requires_compiler_request_flag(self):
+        snapshot, expected = self.execution_snapshot()
+        report = json.loads((snapshot / 'results/all_runs.json').read_text())
+        report.pop('reference_compiler_requested')
+        ci_verify.write_json(snapshot / 'results/all_runs.json', report)
+        with patch.object(ci_verify.subprocess, 'run', return_value=SimpleNamespace(
+                returncode=0, stdout='', stderr='')):
+            errors = ci_verify.validate_summary(snapshot, expected, self.root / 'external-clang')
+        self.assertIn('full execution-cost gate requires reference_compiler_requested=true', errors)
+
+    def test_execution_cost_missing_compiler_fails_before_gate(self):
+        self.write('run_all.py', "EXPECTED_LAYERS = ('first', 'second', 'execution_cost_tests', 'execution_cost')\n")
+        def unexpected(*args):
+            self.fail('must not launch execution-cost gate without the pinned compiler')
+        code, _, report = self.run_ci(unexpected)
+        self.assertEqual(code, 1)
+        self.assertIsNone(report['runner_exit'])
+        self.assertTrue(any('requires --reference-clang' in error for error in report['errors']))
+
+    def test_execution_cost_compiler_is_forwarded_and_revalidated(self):
+        self.write('run_all.py', "EXPECTED_LAYERS = ('first', 'second', 'execution_cost_tests', 'execution_cost')\n")
+        clang = self.root / 'external-clang'
+        clang.write_bytes(b'pinned compiler fixture')
+        compiler = {'path': str(clang), **ci_verify.digest(clang), 'toolchain': {'version': '18.1.8'}}
+        def success(snapshot, command, logfile):
+            self.assertEqual(command[-2:], ['--reference-clang', str(clang)])
+            result = self.fresh_success(snapshot, command, logfile)
+            self.execution_summary(snapshot)
+            return result
+        with patch.object(ci_verify, 'reference_clang_provenance', return_value=compiler) as pinning, \
+                patch.object(ci_verify, 'validate_summary', return_value=[]) as validation:
+            code, artifacts, report = self.run_ci(success, reference_clang=clang)
+        self.assertEqual(code, 0)
+        self.assertTrue(report['full_gate'])
+        self.assertEqual(pinning.call_count, 2)
+        self.assertEqual(validation.call_args.args[2], str(clang))
+        provenance = json.loads((artifacts / 'provenance.json').read_text())
+        self.assertEqual(provenance['reference_clang'], compiler)
+        self.assertEqual(json.loads((artifacts / 'execution_cost/results/result.json').read_text())['replay_count'], 7938)
+
+    def test_execution_cost_changed_toolchain_fails_after_gate(self):
+        self.write('run_all.py', "EXPECTED_LAYERS = ('first', 'second', 'execution_cost_tests', 'execution_cost')\n")
+        clang = self.root / 'external-clang'
+        first = {'path': str(clang), 'sha256': 'a' * 64, 'toolchain': {'library_sha256': 'b' * 64}}
+        last = {**first, 'toolchain': {'library_sha256': 'c' * 64}}
+        def success(snapshot, command, logfile):
+            result = self.fresh_success(snapshot, command, logfile)
+            self.execution_summary(snapshot)
+            return result
+        with patch.object(ci_verify, 'reference_clang_provenance', side_effect=[first, last]), \
+                patch.object(ci_verify, 'validate_summary', return_value=[]):
+            code, _, report = self.run_ci(success, reference_clang=clang)
+        self.assertEqual(code, 1)
+        self.assertIn('reference Clang toolchain changed during the gate', report['errors'])
+
+    def test_reference_compiler_pin_code_runs_from_snapshot(self):
+        clang = self.root / 'external-clang'
+        clang.write_bytes(b'pinned compiler fixture')
+        clang.chmod(0o755)
+        self.write('tools/setup_reference_clang.py',
+                   'def verify_toolchain(path):\n'
+                   '    return {"snapshot_only": True, "clang_path": str(path)}\n')
+        snapshot = self.root / 'pin-snapshot'
+        ci_verify.snapshot_source(self.source, snapshot, self.root / 'pin-artifacts')
+        result = ci_verify.reference_clang_provenance(snapshot, clang)
+        self.assertEqual(result['path'], str(clang))
+        self.assertEqual(result['sha256'], ci_verify.digest(clang)['sha256'])
+        self.assertEqual(result['toolchain'], {'snapshot_only': True, 'clang_path': str(clang)})
+
+    def test_reference_compiler_rejects_snapshot_pin_failure(self):
+        clang = self.root / 'external-clang'
+        clang.write_bytes(b'wrong compiler fixture')
+        clang.chmod(0o755)
+        self.write('tools/setup_reference_clang.py',
+                   'def verify_toolchain(path):\n'
+                   '    raise ValueError("pin mismatch fixture")\n')
+        snapshot = self.root / 'pin-snapshot'
+        ci_verify.snapshot_source(self.source, snapshot, self.root / 'pin-artifacts')
+        with self.assertRaisesRegex(ValueError, 'pin validation failed'):
+            ci_verify.reference_clang_provenance(snapshot, clang)
 
     def test_nonempty_artifact_target_is_preserved(self):
         artifacts = self.root / "existing-artifacts"

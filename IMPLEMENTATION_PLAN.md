@@ -278,6 +278,31 @@ requires empty pre/post inventories; earlier pairs and the reasons for their
 replacement remain separately recorded. This measures the implemented Python
 build/check pipeline, not generated native runtime or matched Rust/Clang cost.
 
+## R13 — matched scalar native execution and instruction observations
+
+R13 freezes twelve straight-line checked-add workloads from the implemented
+grammar and compares their actual A64 output with exact Clang 18.1.8 `-O2`
+objects. All variants require the same 256-byte public entry headroom; frame
+allocation and guard/adapter instructions are included in observations. A
+separate byte policy admits only the reference's frameless, call-free,
+memory-free integer leaf and fixed guard adapter. The mathematical oracle
+does not use emitted operations or verifier facts.
+
+The full matrix covers 3,969 pairs across boundary/mixed inputs, every possible
+overflow ordinal, three stack extents and three load biases. Fresh admission,
+actual instruction/memory traces, preserved-register checks, exact traps and
+full deterministic replay are required. The validator rebuilds all artifacts
+from frozen sources with the pinned compiler and rejects incomplete, reordered
+or rehashed false evidence. The two new CI layers retain all previous gates.
+
+The [R13 report](reports/R13_EXECUTION_REPORT.md) and
+[complete retained evidence](reports/R13_EXECUTION_RESULTS.json) show the fixed
+entry/frame cost: bank0's successful path observes 13 more instructions than
+the reference for all four chain lengths; bank4/8 add further preserved-register
+work. This establishes a reproducible count baseline, not target timing,
+physical-memory traffic, a Rust comparison or a source-preservation theorem.
+No production compiler/checker recipe or prior cost corpus changes in R13.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -296,13 +321,18 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 6d — complete | Two-task dispatch on one CPU | R10 decoded intermediate authority transfers, four saved records, finite model, two actual IRQ cycles and checked restores | Maintain the fixed schedule, shared address space and emulator premises as a regression gate |
 | 7a — complete | Establish reproducible build/check/size/memory observations for the implemented closed slices | R11 frozen 19-case/152-sample baseline, raw distributions, fresh full-image admission and an integrity-tested harness | Keep native runtime and broad C09 claims unmeasured |
 | 7b — complete | Compact redundant scalar fixup metadata under a versioned schema | R12 exact legacy/default bytes and derived verdicts, 340 paired semantic mutations, 19-case/304-observation final cost pair and full 24-layer gate | Retain v1 compatibility and full checking; keep observed time/RSS regressions visible |
-| 7c — next | Evaluate native runtime and matched-workload cost hypotheses | Frozen comparator algorithms/contracts, target execution, build/size/RSS tuples and authoring evidence | Improve local recipes or narrow workloads while preserving the compilation constraint |
+| 7c.1 — complete | Matched closed scalar native instruction/count baseline | R13 7,938 actual executions, equal public outcomes/entry policy, exact reference byte audit, complete trace replay and mandatory 26-layer gate | Retain every outcome/configuration; do not treat emulation counts as timing |
+| 7c.2 — next | Evaluate fixed leaf-entry/frame costs and broaden matched workload coverage | Preserve the R13 baseline; any new local recipe gets independent native checks, semantic mutations, and paired counts plus build/size/RSS tuples | Keep the safety contract and single traversal; revise scope before making broader efficiency claims |
+| 7d — later | Physical runtime and authoring cost | Pinned hardware/firmware, matched algorithms/contracts, actual timing distributions and source/edit studies | Keep unavailable measurements explicitly unmeasured |
 
 Steps 7a and 7b are complete for the implemented closed slices; they do not
 complete the RFC's compiler/runtime cost hypothesis. R12 addresses the concrete
-fixup-metadata pressure revealed by R11. Step 7c must first freeze matched
-reference kernels, their exact arithmetic/failure/stack contracts and the
-execution platform before collecting native-runtime observations. Keep complete-image
+fixup-metadata pressure revealed by R11. Step 7c.1 now fixes a small matched
+reference and its arithmetic/failure/stack contracts. The current grammar still
+has no general source loops, branches or byte-array workloads; R13's
+straight-line additions cannot represent the proposed UTF-8/TLV/OS benchmarks.
+Step 7c.2 should first examine the measured fixed leaf-entry/frame cost and
+declare any new recipe before changing production emission. Keep complete-image
 validation mandatory and preserve every configuration's complete result tuple.
 Do not silently remove obligations, relabel diagnostic metadata as a minimal
 certificate or change workloads after observing a result. QEMU functional
@@ -312,7 +342,7 @@ After that baseline, extending native dispatch to live owner-bearing frames,
 alternative scheduling, migration, four-CPU rendezvous or dynamic root
 retirement requires separately closed contracts and evidence. General
 closures, arbitrary owner containers, concurrent DMA, hostile-device
-confinement, reusable certificates and optimizing IR remain outside R12.
+confinement, reusable certificates and optimizing IR remain outside R13.
 New dependencies or broader native recipes need an explicit contract and a
 failing test that the change addresses.
 

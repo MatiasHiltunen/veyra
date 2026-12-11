@@ -1,0 +1,290 @@
+{
+  "format": "veyra-execution-cost-protocol-1",
+  "scope": "stage-7c.1-closed-checked-add-execution-and-instruction-observations",
+  "parent_commit": "acb27235b1112dd3c319ba684edd8faf93712b9f",
+  "case_order": "increasing additions, then bank0/bank4/bank8",
+  "case_specs": [
+    {
+      "case_id": "chain_n0_bank0",
+      "additions": 0,
+      "bank": "bank0",
+      "F": 16,
+      "K": 240,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n0_bank4",
+      "additions": 0,
+      "bank": "bank4",
+      "F": 48,
+      "K": 208,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n0_bank8",
+      "additions": 0,
+      "bank": "bank8",
+      "F": 80,
+      "K": 176,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "additions": 1,
+      "bank": "bank0",
+      "F": 16,
+      "K": 240,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n1_bank4",
+      "additions": 1,
+      "bank": "bank4",
+      "F": 48,
+      "K": 208,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n1_bank8",
+      "additions": 1,
+      "bank": "bank8",
+      "F": 80,
+      "K": 176,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "additions": 8,
+      "bank": "bank0",
+      "F": 16,
+      "K": 240,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n8_bank4",
+      "additions": 8,
+      "bank": "bank4",
+      "F": 48,
+      "K": 208,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n8_bank8",
+      "additions": 8,
+      "bank": "bank8",
+      "F": 80,
+      "K": 176,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "additions": 64,
+      "bank": "bank0",
+      "F": 16,
+      "K": 240,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n64_bank4",
+      "additions": 64,
+      "bank": "bank4",
+      "F": 48,
+      "K": 208,
+      "E": 256,
+      "B": 256
+    },
+    {
+      "case_id": "chain_n64_bank8",
+      "additions": 64,
+      "bank": "bank8",
+      "F": 80,
+      "K": 176,
+      "E": 256,
+      "B": 256
+    }
+  ],
+  "additions": [
+    0,
+    1,
+    8,
+    64
+  ],
+  "stack_extents": [
+    240,
+    256,
+    4096
+  ],
+  "load_biases": [
+    268435456,
+    554766336,
+    2130710528
+  ],
+  "execution_order": [
+    "case",
+    "vector",
+    "stack_extent",
+    "load_bias",
+    "veyra_then_reference"
+  ],
+  "expected_executions_per_implementation": 3969,
+  "vectors": {
+    "algorithm": "splitmix64-v1",
+    "seed": 6216473070472933683,
+    "initial_state": "seed xor additions",
+    "mixed_pairs": 8,
+    "mixed_pair_widths": "even index: low32 bits; odd index: full64 bits",
+    "deduplication": "first occurrence of identical (a,b), preserving insertion order",
+    "canonical_identity": "ASCII sorted-key compact JSON followed by one newline"
+  },
+  "source_and_vector_identities": {
+    "veyra": {
+      "chain_n0_bank0": "a7e90831c41b034d50370f42840d1c729abab87d5eb2f2ce212daa2cae344ea2",
+      "chain_n0_bank4": "b7f0e956076d8c2a923d4a1e2163f700b5d5b85309bb3c445ba5cc3510669e7c",
+      "chain_n0_bank8": "da757c583bf4fbc6c282ec87cb3a116c9985c2c2a6d303c34973257927254ff1",
+      "chain_n1_bank0": "7ac3a2c911ec7cdd3894a1103c13bf84239fe848a5c0b18822bed06b07ee2ad5",
+      "chain_n1_bank4": "85c9bc1ff6bd3ad7869ed345f02cdc9e923b39980e98388cde3961940ca5276b",
+      "chain_n1_bank8": "f3d26d7a2296a3280288ec9e49d6e6299dc02985750a52cdca7c4f7a1f3a0728",
+      "chain_n8_bank0": "3a6860ed4aa53bdd62ba5d1f2109418c2704116add148ce3dae465d63b98c83a",
+      "chain_n8_bank4": "da190cd87756337127438c05663d512c6a933378093eb01d96a8b914c24e5421",
+      "chain_n8_bank8": "0cf61dc71ca98b975e16de1d40c660b629c1771ba20e8761fb4bf75c62c4d5eb",
+      "chain_n64_bank0": "6ac5b93741febe5b8f4936a44d3a586fbc2f052bec3ef9fdf372a6dafd41a8d5",
+      "chain_n64_bank4": "08c2b56ef90e25f23dbc6381b497cce977105944124a9647b7ed8f36c6240d79",
+      "chain_n64_bank8": "ebd7de306277c145d946b2253d039b60c7b966000540a97ca62af16578287e7f"
+    },
+    "reference_c": {
+      "0": "a8cab48f2d363c1cc889afb6b9d6b7d0ced1f0202eea4ddf6efa10772eeee91d",
+      "1": "307a7815e3df1d8cc90becf8af920d2cc72be6854bfe7942b47bf56709c710b7",
+      "8": "7ee2387ce3dfb15d76240c18e3436bd4ba09ce3d28d3c730f9ea2ead25c9e9d7",
+      "64": "a77aec93cfdf294a29d8d63eaae0f5f4db0931c09cfc57f7bafdda15bf1731d9"
+    },
+    "vectors": {
+      "0": {
+        "count": 18,
+        "sha256": "0706f4f2939d0ff9004ba4a439d5efbc83007078dfc018b0209b1ddc5bf3d656"
+      },
+      "1": {
+        "count": 19,
+        "sha256": "aa62bf1f21d80712ad13f35598fa4db2cf151b5a4aa9243f7cf3f940991777bc"
+      },
+      "8": {
+        "count": 27,
+        "sha256": "1d8839e9b14f35fe17c7cfa5fab672648e1d62fd5c3ed8101c3719a062cb35f7"
+      },
+      "64": {
+        "count": 83,
+        "sha256": "2d04416272d4a8a0a7e31d0911d850ddb1f53771f1d283be3c212fab5588cb5d"
+      }
+    }
+  },
+  "veyra": {
+    "source_version": "veyra-spike 1",
+    "manifest_version": 2,
+    "routine": "main",
+    "carries": [
+      "acc",
+      "step"
+    ],
+    "new_language_operations": false,
+    "complete_image_admission": true,
+    "caller_pinned_expected": "complete case spec"
+  },
+  "reference": {
+    "compiler": "Clang",
+    "version": "18.1.8",
+    "compile_arguments": [
+      "--target=aarch64-none-elf",
+      "-mcpu=cortex-a53",
+      "-O2",
+      "-std=c17",
+      "-ffixed-x28",
+      "-mgeneral-regs-only",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-stack-protector",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-c",
+      "kernel.c",
+      "-o",
+      "reference.o"
+    ],
+    "environment": {
+      "PATH": "/usr/bin:/bin",
+      "LANG": "C",
+      "LC_ALL": "C",
+      "SOURCE_DATE_EPOCH": "0"
+    },
+    "optional_environment": "LD_LIBRARY_PATH only a regular sibling toolchain/lib directory if present; exact path is recorded",
+    "symbol": "kernel",
+    "result_fields": [
+      "value",
+      "status"
+    ],
+    "caller_pinned_expected": [
+      "N",
+      "E",
+      "source_sha256"
+    ],
+    "body_policy": "frameless, no data-memory access, no calls, no FP/SIMD, continuously reserved x28",
+    "adapter": {
+      "bytes": 32,
+      "entry_rva": 4096,
+      "body_rva": 4128,
+      "stack_abort_rva": 4124,
+      "headroom": 256,
+      "terminal_brk_immediate": 81,
+      "transfer": "tail branch to kernel; incoming x30 remains the return target"
+    },
+    "binary_and_archive_hashes": "must be frozen in the run manifest before execution; never infer identity from version text alone"
+  },
+  "outcomes": {
+    "success": {
+      "status": "ok",
+      "result": "a + N*b as an integer <= 2^64-1",
+      "failure": null
+    },
+    "overflow": {
+      "status": "overflow",
+      "result": 0,
+      "failure": "overflow"
+    },
+    "insufficient_stack": {
+      "status": "stack_abort",
+      "result": null,
+      "failure": "stack_abort"
+    },
+    "failure_order": "entry extent <256 takes precedence over all arithmetic, including N=0"
+  },
+  "instruction_observation": {
+    "engine": "Unicorn 2.1.4",
+    "hook": "UC_HOOK_CODE before each attempted instruction",
+    "instruction_width": 4,
+    "sentinel_included": false,
+    "terminal_brk_included": true,
+    "primary_total": "complete entry-to-return or entry-to-terminal-trap observation, including all guards/adapters/frames",
+    "partition_counts": "secondary diagnostics only; may not replace the complete count"
+  },
+  "measurement_claims": {
+    "native_execution_observed": true,
+    "architectural_instruction_observations": true,
+    "target_cycles_measured": false,
+    "target_latency_measured": false,
+    "emulator_host_time_as_target_time": false,
+    "comparison_thresholds": null,
+    "general_C09_completed": false
+  },
+  "unchanged_prior_evidence": [
+    "R11 cost corpus and protocol",
+    "R12 full-image admission and compact/legacy compatibility"
+  ]
+}

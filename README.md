@@ -9,7 +9,21 @@ restoration, controlled timer interrupts and two-task dispatch for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R12 milestone](reports/R12_EXECUTION_REPORT.md) adds compact scalar
+The current [R13 milestone](reports/R13_EXECUTION_REPORT.md) adds the first
+matched scalar native execution/count comparison with pinned Clang 18.1.8.
+Twelve checked-add shapes share the same result, overflow and 256-byte entry
+headroom contract. The gate executes 7,938 AArch64 cases in Unicorn, compares
+them with an independent mathematical oracle, and replays every retained trace.
+The reference object and final bytes have a separate closed audit. All inputs,
+artifacts and observations are retained in the
+[evidence archive](reports/R13_EXECUTION_EVIDENCE.tar.gz), with a readable
+[result inventory](reports/R13_EXECUTION_RESULTS.json) and
+[frozen protocol](execution_cost/PROTOCOL.md). For 64 successful additions,
+bank0 observes 150 instructions versus Clang's 137; for one addition it is
+24 versus 11. These are instruction observations, not physical cycles or
+latency. The full gate now requires twenty-six correctness/evidence layers.
+
+The [R12 milestone](reports/R12_EXECUTION_REPORT.md) adds compact scalar
 fixup metadata. Manifest 2 uses a closed kind table, interned target/pair names
 and six-field records. The independent checker validates every record against
 decoded native sites without expanding verbose proposals or importing the
@@ -20,8 +34,7 @@ cost runs on the unchanged corpus. The [complete measured pair](reports/R12_COST
 retains all 304 observations. In the largest scalar case, metadata excluding
 designated diagnostics falls from 1,752,189 to 236,717 bytes; native code is
 identical. Timing tradeoffs and the preserved measurement corrections are
-reported separately. GitHub Actions requires all twenty-four
-correctness/evidence layers.
+reported separately. Its compatibility and cost gates remain mandatory.
 
 The [R11 milestone](reports/R11_EXECUTION_REPORT.md) adds a reproducible
 cost baseline for 19 frozen compiler/checker cases. Each sample starts a fresh
@@ -110,9 +123,9 @@ earlier reports retain their original scope and observations.
 ## Reproduce
 
 Recorded environment: Linux x86-64, Python3.12.16, OpenJDK21.0.13.1,
-Unicorn2.1.4, Capstone5.0.6 and QEMU9.2.0 built from its pinned upstream commit.
+Unicorn2.1.4, Capstone5.0.6, Clang18.1.8 and QEMU9.2.0 built from its pinned upstream commit.
 Production emission and checking use the standard library. Java/TLC, Capstone,
-Unicorn and QEMU are test dependencies. On Ubuntu24.04, provision the QEMU host
+Unicorn, QEMU and the reference Clang are test dependencies. On Ubuntu24.04, provision the QEMU host
 build prerequisites and an external build directory as follows:
 
 ```sh
@@ -121,12 +134,17 @@ sudo apt-get install -y build-essential pkg-config libglib2.0-dev zlib1g-dev ope
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements-test.txt
 .venv/bin/python tools/setup_qemu.py --directory ../veyra-qemu --jobs 2
+.venv/bin/python tools/setup_reference_clang.py --prefix ../veyra-reference-clang18
 ```
 
 The setup tool pins the QEMU tag, commit, tree, subprojects, build recipe and
 Python build-tool versions. It records the actual executable hash/version and
 validates a completed cache before reuse. Build storage must be outside this
 repository. No compiler, QEMU binary or other test dependency is redistributed.
+The reference setup independently pins the official LLVM archive, executable
+and real Debian ABI-5 terminfo library. It installs them outside the checkout,
+checks a closed runtime directory inventory, and disables Clang default config
+files. No system libraries or package-manager configuration are changed.
 The official TLA+v1.7.4 JAR is hash-pinned and downloaded by the full gate.
 
 For a complete run that leaves historical tracked results untouched:
@@ -134,7 +152,8 @@ For a complete run that leaves historical tracked results untouched:
 ```sh
 .venv/bin/python tools/ci_verify.py --artifacts .ci-artifacts/local-run \
   --qemu ../veyra-qemu/build/qemu-system-aarch64 \
-  --qemu-build-record ../veyra-qemu/qemu-build.json
+  --qemu-build-record ../veyra-qemu/qemu-build.json \
+  --reference-clang ../veyra-reference-clang18/bin/clang-18
 ```
 
 Choose a new or empty artifact directory for each run. This wrapper copies the
@@ -142,12 +161,12 @@ current working tree to a temporary directory, removes historical generated
 outputs there, runs every layer, and records the input hashes, actual dependency
 versions, logs and artifact checksums. It requires external execution, TLC and
 actual QEMU cases, rejects skipped, missing or empty execution evidence, and
-checks that tests did not alter inputs or the QEMU executable. A supplied build
+checks that tests did not alter inputs, QEMU or the pinned reference toolchain. A supplied build
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The twenty-four-layer runner can also be called directly as
-`run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
+the hash-pinned JAR. The twenty-six-layer runner can also be called directly as
+`run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64 --reference-clang /path/to/clang-18`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
 corresponding evidence and do not reproduce the full gate.

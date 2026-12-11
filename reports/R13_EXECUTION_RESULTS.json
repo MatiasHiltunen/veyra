@@ -1,0 +1,2913 @@
+{
+  "archive": {
+    "bytes": 950230,
+    "path": "R13_EXECUTION_EVIDENCE.tar.gz",
+    "sha256": "fbd58635c4e723c973b1cc17f43770d6a3e1bc1eb2ff8c2af84d9c3db831b373"
+  },
+  "format": "veyra-r13-retained-evidence-1",
+  "freeze": {
+    "claims": {
+      "architectural_instruction_hook_observations": true,
+      "comparison_thresholds": null,
+      "general_C09_completed": false,
+      "host_emulation_time_is_target_time": false,
+      "native_a64_executions": true,
+      "source_correspondence_proved": false,
+      "target_cycles_measured": false,
+      "target_latency_measured": false
+    },
+    "engines": {
+      "capstone": "5.0.6",
+      "unicorn": "2.1.4"
+    },
+    "format": "veyra-execution-cost-freeze-1",
+    "inputs": {
+      "execution_cost/__init__.py": {
+        "bytes": 218,
+        "sha256": "dd9ee633632af43e122e0aeec70855b9c4cef6a4340abcf30714dd29cb21aa1e"
+      },
+      "execution_cost/corpus.py": {
+        "bytes": 7774,
+        "sha256": "64ad5efde850ff9e836dca290a94dad4360bc2b6dd4fd5f6c8de6f2fae54227b"
+      },
+      "execution_cost/execution.py": {
+        "bytes": 21707,
+        "sha256": "8558771a0b23b085034df520f696fef62dd22d00870cc8ac8068af97da239a1d"
+      },
+      "execution_cost/protocol.json": {
+        "bytes": 8212,
+        "sha256": "c37934cecf6f88aa7c52ed12970a4bdf3a154c53205d409a0281107d728f373e"
+      },
+      "execution_cost/reference.py": {
+        "bytes": 30327,
+        "sha256": "35a6b1ef9b3d66afac62d7a31976474a9a56dde9343e69fb91e161f3d3bb7fbf"
+      },
+      "execution_cost/runner.py": {
+        "bytes": 23756,
+        "sha256": "a46974cb432b143c87f4a49d4b227abe4f3c31d9b0a1b4e572208bd2addf0643"
+      },
+      "spike/checker.py": {
+        "bytes": 48904,
+        "sha256": "a75753899f5b6950ec4f2040ae355edfe89ff974803cef70a6f7d34e5d3ff393"
+      },
+      "spike/emitter.py": {
+        "bytes": 32282,
+        "sha256": "3b36fd1e423ef58ceec9cc54852aff4dd0fc77bb8d90bbb001810ab747469a24"
+      },
+      "tools/reference_clang18.json": {
+        "bytes": 1704,
+        "sha256": "c9c167d42c1a8f08175b9add37515a8673d0c70dfa11ec9740704f27f85c5703"
+      },
+      "tools/setup_reference_clang.py": {
+        "bytes": 8104,
+        "sha256": "c0ad33af1b3bd509e869c8f784f9298e1eae7f78543b24a41d6a3f09a7136e4b"
+      }
+    },
+    "pair_count": 3969,
+    "plan_sha256": "4b1272e6d0d8d73f0b3cba7516617eff70d148b66ac3b2e61fa4e620325396c7",
+    "protocol_sha256": "c37934cecf6f88aa7c52ed12970a4bdf3a154c53205d409a0281107d728f373e",
+    "source_and_vector_identities": {
+      "reference_c": {
+        "0": "a8cab48f2d363c1cc889afb6b9d6b7d0ced1f0202eea4ddf6efa10772eeee91d",
+        "1": "307a7815e3df1d8cc90becf8af920d2cc72be6854bfe7942b47bf56709c710b7",
+        "64": "a77aec93cfdf294a29d8d63eaae0f5f4db0931c09cfc57f7bafdda15bf1731d9",
+        "8": "7ee2387ce3dfb15d76240c18e3436bd4ba09ce3d28d3c730f9ea2ead25c9e9d7"
+      },
+      "vectors": {
+        "0": {
+          "count": 18,
+          "sha256": "0706f4f2939d0ff9004ba4a439d5efbc83007078dfc018b0209b1ddc5bf3d656"
+        },
+        "1": {
+          "count": 19,
+          "sha256": "aa62bf1f21d80712ad13f35598fa4db2cf151b5a4aa9243f7cf3f940991777bc"
+        },
+        "64": {
+          "count": 83,
+          "sha256": "2d04416272d4a8a0a7e31d0911d850ddb1f53771f1d283be3c212fab5588cb5d"
+        },
+        "8": {
+          "count": 27,
+          "sha256": "1d8839e9b14f35fe17c7cfa5fab672648e1d62fd5c3ed8101c3719a062cb35f7"
+        }
+      },
+      "veyra": {
+        "chain_n0_bank0": "a7e90831c41b034d50370f42840d1c729abab87d5eb2f2ce212daa2cae344ea2",
+        "chain_n0_bank4": "b7f0e956076d8c2a923d4a1e2163f700b5d5b85309bb3c445ba5cc3510669e7c",
+        "chain_n0_bank8": "da757c583bf4fbc6c282ec87cb3a116c9985c2c2a6d303c34973257927254ff1",
+        "chain_n1_bank0": "7ac3a2c911ec7cdd3894a1103c13bf84239fe848a5c0b18822bed06b07ee2ad5",
+        "chain_n1_bank4": "85c9bc1ff6bd3ad7869ed345f02cdc9e923b39980e98388cde3961940ca5276b",
+        "chain_n1_bank8": "f3d26d7a2296a3280288ec9e49d6e6299dc02985750a52cdca7c4f7a1f3a0728",
+        "chain_n64_bank0": "6ac5b93741febe5b8f4936a44d3a586fbc2f052bec3ef9fdf372a6dafd41a8d5",
+        "chain_n64_bank4": "08c2b56ef90e25f23dbc6381b497cce977105944124a9647b7ed8f36c6240d79",
+        "chain_n64_bank8": "ebd7de306277c145d946b2253d039b60c7b966000540a97ca62af16578287e7f",
+        "chain_n8_bank0": "3a6860ed4aa53bdd62ba5d1f2109418c2704116add148ce3dae465d63b98c83a",
+        "chain_n8_bank4": "da190cd87756337127438c05663d512c6a933378093eb01d96a8b914c24e5421",
+        "chain_n8_bank8": "0cf61dc71ca98b975e16de1d40c660b629c1771ba20e8761fb4bf75c62c4d5eb"
+      }
+    },
+    "toolchain": {
+      "archive_sha256": "54ec30358afcc9fb8aa74307db3046f5187f9fb89fb37064cdde906e062ebf36",
+      "clang_path": "/workspace/scratch/dda1332b12b8/r13_tools/clang18/bin/clang-18",
+      "files": {
+        "bin/clang-18": {
+          "bytes": 192791536,
+          "sha256": "7cb5d097969e46eb669a3f834825e426e3661974dfa0749a3928923476891837"
+        },
+        "lib/libtinfo.so.5.9": {
+          "bytes": 195888,
+          "sha256": "8f4b85599bc2bf2f98b5007f85e5502c26b823df687f95964e454c41f8676416"
+        },
+        "libtinfo5-copyright.txt": {
+          "bytes": 4670,
+          "sha256": "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"
+        }
+      },
+      "format": "veyra-reference-clang-installation-1",
+      "library_package_sha256": "dd347f794e651039e7b4c391f86c674fed7f415b3dca6b0937beb0d470f09c1a",
+      "pins_sha256": "c9c167d42c1a8f08175b9add37515a8673d0c70dfa11ec9740704f27f85c5703",
+      "prefix": "/workspace/scratch/dda1332b12b8/r13_tools/clang18",
+      "symlinks": {
+        "bin/clang": "clang-18",
+        "lib/libtinfo.so.5": "libtinfo.so.5.9"
+      },
+      "version": "clang version 18.1.8\nTarget: x86_64-unknown-linux-gnu\nThread model: posix"
+    }
+  },
+  "parent_commit": "acb27235b1112dd3c319ba684edd8faf93712b9f",
+  "result": {
+    "aggregate": {
+      "chain_n0_bank0": {
+        "ok": {
+          "pairs": 108,
+          "reference": {
+            "instruction_count": {
+              "max": 9,
+              "min": 9,
+              "total": 972
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 22,
+              "min": 22,
+              "total": 2376
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 216
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 216
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 54,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 378
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 432
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n0_bank4": {
+        "ok": {
+          "pairs": 108,
+          "reference": {
+            "instruction_count": {
+              "max": 9,
+              "min": 9,
+              "total": 972
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 30,
+              "min": 30,
+              "total": 3240
+            },
+            "max_stack_depth": {
+              "max": 48,
+              "min": 48,
+              "total": 5184
+            },
+            "memory_read_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 5184
+            },
+            "memory_read_count": {
+              "max": 6,
+              "min": 6,
+              "total": 648
+            },
+            "memory_write_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 5184
+            },
+            "memory_write_count": {
+              "max": 6,
+              "min": 6,
+              "total": 648
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 54,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 378
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 432
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n0_bank8": {
+        "ok": {
+          "pairs": 108,
+          "reference": {
+            "instruction_count": {
+              "max": 9,
+              "min": 9,
+              "total": 972
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 38,
+              "min": 38,
+              "total": 4104
+            },
+            "max_stack_depth": {
+              "max": 80,
+              "min": 80,
+              "total": 8640
+            },
+            "memory_read_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 8640
+            },
+            "memory_read_count": {
+              "max": 10,
+              "min": 10,
+              "total": 1080
+            },
+            "memory_write_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 8640
+            },
+            "memory_write_count": {
+              "max": 10,
+              "min": 10,
+              "total": 1080
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 54,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 378
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 432
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n1_bank0": {
+        "ok": {
+          "pairs": 90,
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 990
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 24,
+              "min": 24,
+              "total": 2160
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 24,
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 264
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 24,
+              "min": 24,
+              "total": 576
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 48
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 48
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 57,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 399
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 456
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n1_bank4": {
+        "ok": {
+          "pairs": 90,
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 990
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 32,
+              "min": 32,
+              "total": 2880
+            },
+            "max_stack_depth": {
+              "max": 48,
+              "min": 48,
+              "total": 4320
+            },
+            "memory_read_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 4320
+            },
+            "memory_read_count": {
+              "max": 6,
+              "min": 6,
+              "total": 540
+            },
+            "memory_write_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 4320
+            },
+            "memory_write_count": {
+              "max": 6,
+              "min": 6,
+              "total": 540
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 24,
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 264
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 32,
+              "min": 32,
+              "total": 768
+            },
+            "max_stack_depth": {
+              "max": 48,
+              "min": 48,
+              "total": 1152
+            },
+            "memory_read_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 1152
+            },
+            "memory_read_count": {
+              "max": 6,
+              "min": 6,
+              "total": 144
+            },
+            "memory_write_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 1152
+            },
+            "memory_write_count": {
+              "max": 6,
+              "min": 6,
+              "total": 144
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 57,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 399
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 456
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n1_bank8": {
+        "ok": {
+          "pairs": 90,
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 990
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 40,
+              "min": 40,
+              "total": 3600
+            },
+            "max_stack_depth": {
+              "max": 80,
+              "min": 80,
+              "total": 7200
+            },
+            "memory_read_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 7200
+            },
+            "memory_read_count": {
+              "max": 10,
+              "min": 10,
+              "total": 900
+            },
+            "memory_write_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 7200
+            },
+            "memory_write_count": {
+              "max": 10,
+              "min": 10,
+              "total": 900
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 24,
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 264
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 40,
+              "min": 40,
+              "total": 960
+            },
+            "max_stack_depth": {
+              "max": 80,
+              "min": 80,
+              "total": 1920
+            },
+            "memory_read_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 1920
+            },
+            "memory_read_count": {
+              "max": 10,
+              "min": 10,
+              "total": 240
+            },
+            "memory_write_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 1920
+            },
+            "memory_write_count": {
+              "max": 10,
+              "min": 10,
+              "total": 240
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 57,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 399
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 456
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n64_bank0": {
+        "ok": {
+          "pairs": 72,
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 137,
+              "total": 9864
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 150,
+              "min": 150,
+              "total": 10800
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 426,
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 12,
+              "total": 29346
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 150,
+              "min": 24,
+              "total": 34464
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 852
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 852
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 249,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 1743
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 1992
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n64_bank4": {
+        "ok": {
+          "pairs": 72,
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 137,
+              "total": 9864
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 158,
+              "min": 158,
+              "total": 11376
+            },
+            "max_stack_depth": {
+              "max": 48,
+              "min": 48,
+              "total": 3456
+            },
+            "memory_read_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 3456
+            },
+            "memory_read_count": {
+              "max": 6,
+              "min": 6,
+              "total": 432
+            },
+            "memory_write_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 3456
+            },
+            "memory_write_count": {
+              "max": 6,
+              "min": 6,
+              "total": 432
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 426,
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 12,
+              "total": 29346
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 158,
+              "min": 32,
+              "total": 37872
+            },
+            "max_stack_depth": {
+              "max": 48,
+              "min": 48,
+              "total": 20448
+            },
+            "memory_read_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 20448
+            },
+            "memory_read_count": {
+              "max": 6,
+              "min": 6,
+              "total": 2556
+            },
+            "memory_write_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 20448
+            },
+            "memory_write_count": {
+              "max": 6,
+              "min": 6,
+              "total": 2556
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 249,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 1743
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 1992
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n64_bank8": {
+        "ok": {
+          "pairs": 72,
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 137,
+              "total": 9864
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 166,
+              "min": 166,
+              "total": 11952
+            },
+            "max_stack_depth": {
+              "max": 80,
+              "min": 80,
+              "total": 5760
+            },
+            "memory_read_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 5760
+            },
+            "memory_read_count": {
+              "max": 10,
+              "min": 10,
+              "total": 720
+            },
+            "memory_write_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 5760
+            },
+            "memory_write_count": {
+              "max": 10,
+              "min": 10,
+              "total": 720
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 426,
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 12,
+              "total": 29346
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 166,
+              "min": 40,
+              "total": 41280
+            },
+            "max_stack_depth": {
+              "max": 80,
+              "min": 80,
+              "total": 34080
+            },
+            "memory_read_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 34080
+            },
+            "memory_read_count": {
+              "max": 10,
+              "min": 10,
+              "total": 4260
+            },
+            "memory_write_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 34080
+            },
+            "memory_write_count": {
+              "max": 10,
+              "min": 10,
+              "total": 4260
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 249,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 1743
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 1992
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n8_bank0": {
+        "ok": {
+          "pairs": 72,
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 25,
+              "total": 1800
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 38,
+              "min": 38,
+              "total": 2736
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 90,
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 12,
+              "total": 1446
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 38,
+              "min": 24,
+              "total": 2532
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 81,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 567
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 648
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n8_bank4": {
+        "ok": {
+          "pairs": 72,
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 25,
+              "total": 1800
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 46,
+              "min": 46,
+              "total": 3312
+            },
+            "max_stack_depth": {
+              "max": 48,
+              "min": 48,
+              "total": 3456
+            },
+            "memory_read_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 3456
+            },
+            "memory_read_count": {
+              "max": 6,
+              "min": 6,
+              "total": 432
+            },
+            "memory_write_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 3456
+            },
+            "memory_write_count": {
+              "max": 6,
+              "min": 6,
+              "total": 432
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 90,
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 12,
+              "total": 1446
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 46,
+              "min": 32,
+              "total": 3252
+            },
+            "max_stack_depth": {
+              "max": 48,
+              "min": 48,
+              "total": 4320
+            },
+            "memory_read_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 4320
+            },
+            "memory_read_count": {
+              "max": 6,
+              "min": 6,
+              "total": 540
+            },
+            "memory_write_bytes": {
+              "max": 48,
+              "min": 48,
+              "total": 4320
+            },
+            "memory_write_count": {
+              "max": 6,
+              "min": 6,
+              "total": 540
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 81,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 567
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 648
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      "chain_n8_bank8": {
+        "ok": {
+          "pairs": 72,
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 25,
+              "total": 1800
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 54,
+              "min": 54,
+              "total": 3888
+            },
+            "max_stack_depth": {
+              "max": 80,
+              "min": 80,
+              "total": 5760
+            },
+            "memory_read_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 5760
+            },
+            "memory_read_count": {
+              "max": 10,
+              "min": 10,
+              "total": 720
+            },
+            "memory_write_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 5760
+            },
+            "memory_write_count": {
+              "max": 10,
+              "min": 10,
+              "total": 720
+            }
+          }
+        },
+        "overflow": {
+          "pairs": 90,
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 12,
+              "total": 1446
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 54,
+              "min": 40,
+              "total": 3972
+            },
+            "max_stack_depth": {
+              "max": 80,
+              "min": 80,
+              "total": 7200
+            },
+            "memory_read_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 7200
+            },
+            "memory_read_count": {
+              "max": 10,
+              "min": 10,
+              "total": 900
+            },
+            "memory_write_bytes": {
+              "max": 80,
+              "min": 80,
+              "total": 7200
+            },
+            "memory_write_count": {
+              "max": 10,
+              "min": 10,
+              "total": 900
+            }
+          }
+        },
+        "stack_abort": {
+          "pairs": 81,
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 567
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "veyra": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 648
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "architectural_instruction_hook_observations": true,
+      "comparison_thresholds": null,
+      "general_C09_completed": false,
+      "host_emulation_time_is_target_time": false,
+      "native_a64_executions": true,
+      "source_correspondence_proved": false,
+      "target_cycles_measured": false,
+      "target_latency_measured": false
+    },
+    "format": "veyra-execution-cost-1",
+    "freeze_sha256": "ba9f1a261383b08cc6cbdda190ed3ee91cc9f7ece0d65e866d754d75c71b0f73",
+    "inventory": {
+      "freeze.json": {
+        "bytes": 4483,
+        "sha256": "ba9f1a261383b08cc6cbdda190ed3ee91cc9f7ece0d65e866d754d75c71b0f73"
+      },
+      "observations.jsonl": {
+        "bytes": 30323151,
+        "sha256": "1eef4d42e372dfcdd5ddb740871e0fdde86c47fcc524c853e500908940839f47"
+      },
+      "reference/n0/kernel.c": {
+        "bytes": 367,
+        "sha256": "a8cab48f2d363c1cc889afb6b9d6b7d0ced1f0202eea4ddf6efa10772eeee91d"
+      },
+      "reference/n0/reference.elf": {
+        "bytes": 4136,
+        "sha256": "2a367a393bcfc2a444a029145cdfdf143e921b77988cfd3f0c3de76e4fec432e"
+      },
+      "reference/n0/reference.manifest.json": {
+        "bytes": 1421,
+        "sha256": "aeec3f69964d657379e794a2bb27cd553ee1a5b04452c93bb46862eac403ce83"
+      },
+      "reference/n0/reference.o": {
+        "bytes": 752,
+        "sha256": "1e8d7ac233028bb5ad6c9c8fbfa7a86797a2d8dba0752f0dd5e76833cea10064"
+      },
+      "reference/n0/reference.stats.json": {
+        "bytes": 467,
+        "sha256": "25788a7150c614d7ed61fc477b92a77bfa13ab9de62a02b5d5f482511ce29b2f"
+      },
+      "reference/n1/kernel.c": {
+        "bytes": 488,
+        "sha256": "307a7815e3df1d8cc90becf8af920d2cc72be6854bfe7942b47bf56709c710b7"
+      },
+      "reference/n1/reference.elf": {
+        "bytes": 4144,
+        "sha256": "f1e83aa0944eb46b3e4ac75f7d8f0846b433f5b6bc3f01f209104dd73e95105c"
+      },
+      "reference/n1/reference.manifest.json": {
+        "bytes": 1421,
+        "sha256": "b1cb60cc96a56e6c28001e8a07f3d55492ea788c484e78dc45b74eaadd340993"
+      },
+      "reference/n1/reference.o": {
+        "bytes": 760,
+        "sha256": "2ec51291562ebc1113ca97e783754bab1eff45228aa5ad4de2a11537d8a889f2"
+      },
+      "reference/n1/reference.stats.json": {
+        "bytes": 469,
+        "sha256": "f463a7ccd5bf3c56514f799438ea283345ee6855ea6e1e5c86f7346794a80258"
+      },
+      "reference/n64/kernel.c": {
+        "bytes": 7229,
+        "sha256": "a77aec93cfdf294a29d8d63eaae0f5f4db0931c09cfc57f7bafdda15bf1731d9"
+      },
+      "reference/n64/reference.elf": {
+        "bytes": 4660,
+        "sha256": "821b23406ab62aa130620c20867b5be997bbbfeb85e7dc97bd4a9c2b1b50b869"
+      },
+      "reference/n64/reference.manifest.json": {
+        "bytes": 1424,
+        "sha256": "02cc698e69a16804912a3730b55aa2205c620e335de7e53d97fd2bbd6e8beb52"
+      },
+      "reference/n64/reference.o": {
+        "bytes": 1280,
+        "sha256": "10d801988c3acd8bfe1e5b97defbb075b2f97d57ce2af203d6f6764ebb8aa804"
+      },
+      "reference/n64/reference.stats.json": {
+        "bytes": 476,
+        "sha256": "92eb88ed7a8b7508115ff57d1ae7baefe152519f3373902087585f0f99e53f4b"
+      },
+      "reference/n8/kernel.c": {
+        "bytes": 1237,
+        "sha256": "7ee2387ce3dfb15d76240c18e3436bd4ba09ce3d28d3c730f9ea2ead25c9e9d7"
+      },
+      "reference/n8/reference.elf": {
+        "bytes": 4212,
+        "sha256": "5de4f15036f90ffa8ce53368a6375b387acf260e69458c9f313f1732d8f47b98"
+      },
+      "reference/n8/reference.manifest.json": {
+        "bytes": 1422,
+        "sha256": "56167e5e1ebfdbd31443785e249d15c96d5f888b26467021aa52dd9e557b42a6"
+      },
+      "reference/n8/reference.o": {
+        "bytes": 832,
+        "sha256": "a777e3ecc2f20af6f61c087b26c9b96e6e35a7ad572c3e75d2807023ce0d1646"
+      },
+      "reference/n8/reference.stats.json": {
+        "bytes": 471,
+        "sha256": "e4699e8379ea3b34e94b7f17747a1795060f475216e5c58d53c9b48d9a997fd0"
+      },
+      "veyra/chain_n0_bank0/image.elf": {
+        "bytes": 4200,
+        "sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f"
+      },
+      "veyra/chain_n0_bank0/manifest.json": {
+        "bytes": 2331,
+        "sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+      },
+      "veyra/chain_n0_bank0/source.veyra": {
+        "bytes": 118,
+        "sha256": "a7e90831c41b034d50370f42840d1c729abab87d5eb2f2ce212daa2cae344ea2"
+      },
+      "veyra/chain_n0_bank0/stats.json": {
+        "bytes": 817,
+        "sha256": "055a4cc52be019e96135c9bf732434f500c7a230d9b080ec4cd11bb58efafe3b"
+      },
+      "veyra/chain_n0_bank4/image.elf": {
+        "bytes": 4232,
+        "sha256": "b7f2b9e2c8ad5473e1caebae65917736bb66475616a840a26b20a33f97670e79"
+      },
+      "veyra/chain_n0_bank4/manifest.json": {
+        "bytes": 2336,
+        "sha256": "d37bd2bed82cfa8792c8675669b617b0852ff1fb3c357f7cc2a7b09ba8cc4250"
+      },
+      "veyra/chain_n0_bank4/source.veyra": {
+        "bytes": 118,
+        "sha256": "b7f0e956076d8c2a923d4a1e2163f700b5d5b85309bb3c445ba5cc3510669e7c"
+      },
+      "veyra/chain_n0_bank4/stats.json": {
+        "bytes": 817,
+        "sha256": "b813f4a3c1833f13a52464514ab4c1819d5a450115177dbf2aba0e98cfff3fe6"
+      },
+      "veyra/chain_n0_bank8/image.elf": {
+        "bytes": 4264,
+        "sha256": "32bb37db95035c15c54af38230aa231bdcdf63ff6abf4caf3477830d0ebe0853"
+      },
+      "veyra/chain_n0_bank8/manifest.json": {
+        "bytes": 2336,
+        "sha256": "2fcd876d27ed48f19fd949bc546b8f409d6c57cb8a0360fd63ff4a11a6937f55"
+      },
+      "veyra/chain_n0_bank8/source.veyra": {
+        "bytes": 118,
+        "sha256": "da757c583bf4fbc6c282ec87cb3a116c9985c2c2a6d303c34973257927254ff1"
+      },
+      "veyra/chain_n0_bank8/stats.json": {
+        "bytes": 817,
+        "sha256": "7a551188dbe665c5d19c1e38175ca50c4a6df559d6b04aeb80dadd2c0d60fec1"
+      },
+      "veyra/chain_n1_bank0/image.elf": {
+        "bytes": 4208,
+        "sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c"
+      },
+      "veyra/chain_n1_bank0/manifest.json": {
+        "bytes": 2449,
+        "sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+      },
+      "veyra/chain_n1_bank0/source.veyra": {
+        "bytes": 135,
+        "sha256": "7ac3a2c911ec7cdd3894a1103c13bf84239fe848a5c0b18822bed06b07ee2ad5"
+      },
+      "veyra/chain_n1_bank0/stats.json": {
+        "bytes": 823,
+        "sha256": "3e8c81c28ffb3a64139fdb4ef064ff7acc080df66bb3e2268a15f43d4972dca3"
+      },
+      "veyra/chain_n1_bank4/image.elf": {
+        "bytes": 4240,
+        "sha256": "6c9e00a764ea06c758cccdcdb227a258703caf9f85486847163ad1a7bdc01b14"
+      },
+      "veyra/chain_n1_bank4/manifest.json": {
+        "bytes": 2456,
+        "sha256": "ab0439dad4f72cb741a0bf0bbecc8373dc6fc29511a7813c97943717d447d16f"
+      },
+      "veyra/chain_n1_bank4/source.veyra": {
+        "bytes": 135,
+        "sha256": "85c9bc1ff6bd3ad7869ed345f02cdc9e923b39980e98388cde3961940ca5276b"
+      },
+      "veyra/chain_n1_bank4/stats.json": {
+        "bytes": 823,
+        "sha256": "f736e5f38762aa27e43fe8b0a9ef7710e92c12e8484b8582c7129c1fea5e0dce"
+      },
+      "veyra/chain_n1_bank8/image.elf": {
+        "bytes": 4272,
+        "sha256": "3dd63e07a1e43edd9fa3fd72198223e5bf603df84009db6967581f2efcabd19b"
+      },
+      "veyra/chain_n1_bank8/manifest.json": {
+        "bytes": 2456,
+        "sha256": "644aab1dfe192152a09337e1d93cf60bfff1484effbc467cdf0bb3a70d3e22fa"
+      },
+      "veyra/chain_n1_bank8/source.veyra": {
+        "bytes": 135,
+        "sha256": "f3d26d7a2296a3280288ec9e49d6e6299dc02985750a52cdca7c4f7a1f3a0728"
+      },
+      "veyra/chain_n1_bank8/stats.json": {
+        "bytes": 823,
+        "sha256": "3f27f290560f684934ccf73f585684c8af722d519a7c5f2f04fa7b355a94ad25"
+      },
+      "veyra/chain_n64_bank0/image.elf": {
+        "bytes": 4712,
+        "sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522"
+      },
+      "veyra/chain_n64_bank0/manifest.json": {
+        "bytes": 9062,
+        "sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+      },
+      "veyra/chain_n64_bank0/source.veyra": {
+        "bytes": 1206,
+        "sha256": "6ac5b93741febe5b8f4936a44d3a586fbc2f052bec3ef9fdf372a6dafd41a8d5"
+      },
+      "veyra/chain_n64_bank0/stats.json": {
+        "bytes": 1272,
+        "sha256": "e22ffeb4e86a7ababd512db2831b509d4942350cc44d2af13c0e9723b45cf95e"
+      },
+      "veyra/chain_n64_bank4/image.elf": {
+        "bytes": 4744,
+        "sha256": "e772889d4c1072b77747a9850c23a4e1131d6b7ef30ec20ddc66313c37575a3e"
+      },
+      "veyra/chain_n64_bank4/manifest.json": {
+        "bytes": 9193,
+        "sha256": "5d1cdcabf41fbfac8ee992a765a05d6d8d207d46a26caa402a9c56b11d9cd8d0"
+      },
+      "veyra/chain_n64_bank4/source.veyra": {
+        "bytes": 1206,
+        "sha256": "08c2b56ef90e25f23dbc6381b497cce977105944124a9647b7ed8f36c6240d79"
+      },
+      "veyra/chain_n64_bank4/stats.json": {
+        "bytes": 1272,
+        "sha256": "6bf3e7b1373041a8c8cae30c42acd8a6b4bfc8e1d5ee5a35e4cadd9fbdfd1e48"
+      },
+      "veyra/chain_n64_bank8/image.elf": {
+        "bytes": 4776,
+        "sha256": "4e1ad6251a2a9d45a8741c371a18a8b73ad231d44ab820b45fd856fe2e5b2033"
+      },
+      "veyra/chain_n64_bank8/manifest.json": {
+        "bytes": 9193,
+        "sha256": "f06ababd7a62461f1fc4524eb98344de6ba8656c71f6bab17d938753ba0beb2e"
+      },
+      "veyra/chain_n64_bank8/source.veyra": {
+        "bytes": 1206,
+        "sha256": "ebd7de306277c145d946b2253d039b60c7b966000540a97ca62af16578287e7f"
+      },
+      "veyra/chain_n64_bank8/stats.json": {
+        "bytes": 1272,
+        "sha256": "1d9bf308dde79783c6c82432968c83ca291a3b4200c84214c258665d153616ba"
+      },
+      "veyra/chain_n8_bank0/image.elf": {
+        "bytes": 4264,
+        "sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0"
+      },
+      "veyra/chain_n8_bank0/manifest.json": {
+        "bytes": 3182,
+        "sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+      },
+      "veyra/chain_n8_bank0/source.veyra": {
+        "bytes": 254,
+        "sha256": "3a6860ed4aa53bdd62ba5d1f2109418c2704116add148ce3dae465d63b98c83a"
+      },
+      "veyra/chain_n8_bank0/stats.json": {
+        "bytes": 877,
+        "sha256": "0d442e543ed2f21319a47b5c676e02e33ddad784a56f97a09407b9a356574e02"
+      },
+      "veyra/chain_n8_bank4/image.elf": {
+        "bytes": 4296,
+        "sha256": "34071cc61b248e9d040790007ed331d0dd3e993fc4342cde4631a6ef307b7cac"
+      },
+      "veyra/chain_n8_bank4/manifest.json": {
+        "bytes": 3201,
+        "sha256": "1825afeaa5ec5e6469b50fcae69fed2d9be294034e603b38d413b5223f40d827"
+      },
+      "veyra/chain_n8_bank4/source.veyra": {
+        "bytes": 254,
+        "sha256": "da190cd87756337127438c05663d512c6a933378093eb01d96a8b914c24e5421"
+      },
+      "veyra/chain_n8_bank4/stats.json": {
+        "bytes": 877,
+        "sha256": "bc88450ae983ecf374d33d32a09d7c4a30de6b9e7ef139319f373c19d4882fa6"
+      },
+      "veyra/chain_n8_bank8/image.elf": {
+        "bytes": 4328,
+        "sha256": "9e24ea700d4f9040a609af6caaf130e86d785df87d2648e4fb7123466e617da9"
+      },
+      "veyra/chain_n8_bank8/manifest.json": {
+        "bytes": 3201,
+        "sha256": "067be769e14a519e14421b37f500676a567ab0f7d83d4af412781a3a991b9bb8"
+      },
+      "veyra/chain_n8_bank8/source.veyra": {
+        "bytes": 254,
+        "sha256": "0cf61dc71ca98b975e16de1d40c660b629c1771ba20e8761fb4bf75c62c4d5eb"
+      },
+      "veyra/chain_n8_bank8/stats.json": {
+        "bytes": 877,
+        "sha256": "3ae163b3d7da9bbbf441ae85bf2178296eb410556d5010a0dfd9a2f51620b482"
+      }
+    },
+    "observation_count": 7938,
+    "pair_count": 3969,
+    "plan_sha256": "4b1272e6d0d8d73f0b3cba7516617eff70d148b66ac3b2e61fa4e620325396c7",
+    "protocol_sha256": "c37934cecf6f88aa7c52ed12970a4bdf3a154c53205d409a0281107d728f373e",
+    "replay_count": 7938,
+    "sizes": {
+      "chain_n0_bank0": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 8,
+          "elf_bytes": 4136,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 752,
+          "source_bytes": 367,
+          "text_bytes": 40
+        },
+        "veyra": {
+          "elf_bytes": 4200,
+          "frame_bytes": 16,
+          "headroom_bytes": 256,
+          "source_bytes": 118,
+          "text_bytes": 104
+        }
+      },
+      "chain_n0_bank4": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 8,
+          "elf_bytes": 4136,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 752,
+          "source_bytes": 367,
+          "text_bytes": 40
+        },
+        "veyra": {
+          "elf_bytes": 4232,
+          "frame_bytes": 48,
+          "headroom_bytes": 256,
+          "source_bytes": 118,
+          "text_bytes": 136
+        }
+      },
+      "chain_n0_bank8": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 8,
+          "elf_bytes": 4136,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 752,
+          "source_bytes": 367,
+          "text_bytes": 40
+        },
+        "veyra": {
+          "elf_bytes": 4264,
+          "frame_bytes": 80,
+          "headroom_bytes": 256,
+          "source_bytes": 118,
+          "text_bytes": 168
+        }
+      },
+      "chain_n1_bank0": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 16,
+          "elf_bytes": 4144,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 760,
+          "source_bytes": 488,
+          "text_bytes": 48
+        },
+        "veyra": {
+          "elf_bytes": 4208,
+          "frame_bytes": 16,
+          "headroom_bytes": 256,
+          "source_bytes": 135,
+          "text_bytes": 112
+        }
+      },
+      "chain_n1_bank4": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 16,
+          "elf_bytes": 4144,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 760,
+          "source_bytes": 488,
+          "text_bytes": 48
+        },
+        "veyra": {
+          "elf_bytes": 4240,
+          "frame_bytes": 48,
+          "headroom_bytes": 256,
+          "source_bytes": 135,
+          "text_bytes": 144
+        }
+      },
+      "chain_n1_bank8": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 16,
+          "elf_bytes": 4144,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 760,
+          "source_bytes": 488,
+          "text_bytes": 48
+        },
+        "veyra": {
+          "elf_bytes": 4272,
+          "frame_bytes": 80,
+          "headroom_bytes": 256,
+          "source_bytes": 135,
+          "text_bytes": 176
+        }
+      },
+      "chain_n64_bank0": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 532,
+          "elf_bytes": 4660,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 1280,
+          "source_bytes": 7229,
+          "text_bytes": 564
+        },
+        "veyra": {
+          "elf_bytes": 4712,
+          "frame_bytes": 16,
+          "headroom_bytes": 256,
+          "source_bytes": 1206,
+          "text_bytes": 616
+        }
+      },
+      "chain_n64_bank4": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 532,
+          "elf_bytes": 4660,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 1280,
+          "source_bytes": 7229,
+          "text_bytes": 564
+        },
+        "veyra": {
+          "elf_bytes": 4744,
+          "frame_bytes": 48,
+          "headroom_bytes": 256,
+          "source_bytes": 1206,
+          "text_bytes": 648
+        }
+      },
+      "chain_n64_bank8": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 532,
+          "elf_bytes": 4660,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 1280,
+          "source_bytes": 7229,
+          "text_bytes": 564
+        },
+        "veyra": {
+          "elf_bytes": 4776,
+          "frame_bytes": 80,
+          "headroom_bytes": 256,
+          "source_bytes": 1206,
+          "text_bytes": 680
+        }
+      },
+      "chain_n8_bank0": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 84,
+          "elf_bytes": 4212,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 832,
+          "source_bytes": 1237,
+          "text_bytes": 116
+        },
+        "veyra": {
+          "elf_bytes": 4264,
+          "frame_bytes": 16,
+          "headroom_bytes": 256,
+          "source_bytes": 254,
+          "text_bytes": 168
+        }
+      },
+      "chain_n8_bank4": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 84,
+          "elf_bytes": 4212,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 832,
+          "source_bytes": 1237,
+          "text_bytes": 116
+        },
+        "veyra": {
+          "elf_bytes": 4296,
+          "frame_bytes": 48,
+          "headroom_bytes": 256,
+          "source_bytes": 254,
+          "text_bytes": 200
+        }
+      },
+      "chain_n8_bank8": {
+        "reference": {
+          "adapter_bytes": 32,
+          "body_bytes": 84,
+          "elf_bytes": 4212,
+          "frame_bytes": 0,
+          "headroom_bytes": 256,
+          "object_bytes": 832,
+          "source_bytes": 1237,
+          "text_bytes": 116
+        },
+        "veyra": {
+          "elf_bytes": 4328,
+          "frame_bytes": 80,
+          "headroom_bytes": 256,
+          "source_bytes": 254,
+          "text_bytes": 232
+        }
+      }
+    },
+    "status": "pass",
+    "validation_work": {
+      "reference_rebuilds_per_pass": 4,
+      "replay_executions_per_pass": 7938,
+      "veyra_rebuilds_per_pass": 12
+    }
+  },
+  "result_sha256": "a24cd7ff9ecb25571112b3cee36c1d16e62082a8cbee8d7d0919f834a736460c"
+}

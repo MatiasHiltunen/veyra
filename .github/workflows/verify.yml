@@ -45,6 +45,15 @@ jobs:
           key: qemu-9.2.0-ae35f033-ubuntu24-${{ runner.arch }}-${{ hashFiles('tools/setup_qemu.py') }}
       - name: Build or validate QEMU 9.2.0
         run: python tools/setup_qemu.py --directory "$RUNNER_TEMP/veyra-qemu" --jobs 2
+      - name: Cache pinned reference Clang
+        uses: actions/cache@668228422ae6a00e4ad889ee87cd7109ec5666a7 # v5.0.4
+        with:
+          path: ${{ runner.temp }}/veyra-reference-clang18
+          key: reference-clang-18.1.8-ubuntu24-${{ runner.arch }}-${{ hashFiles('tools/setup_reference_clang.py', 'tools/reference_clang18.json') }}
+      - name: Set up and verify reference Clang 18.1.8
+        run: |
+          python tools/setup_reference_clang.py --prefix "$RUNNER_TEMP/veyra-reference-clang18"
+          python tools/setup_reference_clang.py --verify "$RUNNER_TEMP/veyra-reference-clang18"
       - name: Check CI evidence isolation
         run: python tools/ci_verify_tests.py
       - name: Run full gate in disposable copy
@@ -52,6 +61,7 @@ jobs:
           python tools/ci_verify.py
           --qemu "$RUNNER_TEMP/veyra-qemu/build/qemu-system-aarch64"
           --qemu-build-record "$RUNNER_TEMP/veyra-qemu/qemu-build.json"
+          --reference-clang "$RUNNER_TEMP/veyra-reference-clang18/bin/clang-18"
       - name: Upload fresh evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

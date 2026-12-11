@@ -1,0 +1,21 @@
+{
+  "format": "veyra-reference-clang-pins-1",
+  "version": "18.1.8",
+  "host": "x86_64-linux-gnu",
+  "archive_url": "https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/clang%2Bllvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04.tar.xz",
+  "archive_bytes": 1044930068,
+  "archive_sha256": "54ec30358afcc9fb8aa74307db3046f5187f9fb89fb37064cdde906e062ebf36",
+  "library_package_url": "https://deb.debian.org/debian/pool/main/n/ncurses/libtinfo5_6.4-4_amd64.deb",
+  "library_package_bytes": 328276,
+  "library_package_sha256": "dd347f794e651039e7b4c391f86c674fed7f415b3dca6b0937beb0d470f09c1a",
+  "library_checksum_source": "https://packages.debian.org/bookworm/amd64/libtinfo5/download",
+  "bootstrap_run": "https://github.com/MatiasHiltunen/veyra/actions/runs/48818599351",
+  "bootstrap_commit": "bf1c4da3c179758e5c2d9f72cd6b8e5b5a3fca21",
+  "trust_boundary": "The LLVM archive digest was observed from the official HTTPS release before any R13 corpus execution, then pinned and checked on a second download. This is not a verified upstream signature. Debian publishes the pinned package SHA256. Host libc/libstdc++/zlib/loader remain environment dependencies. These binaries are test comparators, not VEYRA production tools.",
+  "files": {
+    "bin/clang-18": {"bytes": 192791536, "sha256": "7cb5d097969e46eb669a3f834825e426e3661974dfa0749a3928923476891837"},
+    "lib/libtinfo.so.5.9": {"bytes": 195888, "sha256": "8f4b85599bc2bf2f98b5007f85e5502c26b823df687f95964e454c41f8676416"},
+    "libtinfo5-copyright.txt": {"bytes": 4670, "sha256": "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"}
+  },
+  "symlinks": {"bin/clang": "clang-18", "lib/libtinfo.so.5": "libtinfo.so.5.9"}
+}

@@ -1,0 +1,410 @@
+{
+  "artifact_inventory_sha256": "6923681c8bf7829752717e1bdf066ed2b08de6b72b5f32a452ece264f82c143b",
+  "execution_cost_result_sha256": "1750145e17454f98f4d532b50919f25f3d9b435667c56dc6db2df19845d3dcb2",
+  "execution_cost_validation_log": "replayed 1000/7938 observations\nreplayed 2000/7938 observations\nreplayed 3000/7938 observations\nreplayed 4000/7938 observations\nreplayed 5000/7938 observations\nreplayed 6000/7938 observations\nreplayed 7000/7938 observations\n{\"accepted\": true, \"format\": \"veyra-execution-cost-1\", \"observation_count\": 7938, \"pair_count\": 3969, \"replay_count\": 7938, \"result_sha256\": \"1750145e17454f98f4d532b50919f25f3d9b435667c56dc6db2df19845d3dcb2\"}\n",
+  "focused_tests_log": ".............................................................................................................................\n----------------------------------------------------------------------\nRan 125 tests in 3.430s\n\nOK\n",
+  "format": "veyra-r13-local-full-gate-1",
+  "input_inventory_sha256": "6b01004bb5e4e19e826d44b27a174d85e73191952689adf4060d86bc237d1031",
+  "layers": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "spike/emitter_tests.py",
+        "--log",
+        "/tmp/veyra-ci-es99r5qq/source/results/emitter_unittest.log",
+        "--json",
+        "/tmp/veyra-ci-es99r5qq/source/results/emitter_unittest.json"
+      ],
+      "exit": 0,
+      "log": "results/emitter_unittest_runner.log",
+      "name": "emitter_unittest"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "spike/checker_tests.py"
+      ],
+      "exit": 0,
+      "log": "results/checker_unittest_runner.log",
+      "name": "checker_unittest"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "spike/fixup_tests.py"
+      ],
+      "exit": 0,
+      "log": "results/scalar_fixup_schema_runner.log",
+      "name": "scalar_fixup_schema"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "ownership/run_checks.py"
+      ],
+      "exit": 0,
+      "log": "results/ownership_runner.log",
+      "name": "ownership"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "run_experiments.py"
+      ],
+      "exit": 0,
+      "log": "results/native_runner.log",
+      "name": "native"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/emitter_tests.py",
+        "--log",
+        "/tmp/veyra-ci-es99r5qq/source/native_owner/results/emitter_unittest.log",
+        "--json",
+        "/tmp/veyra-ci-es99r5qq/source/native_owner/results/emitter_unittest.json"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_emitter_runner.log",
+      "name": "native_owner_emitter"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/checker_tests.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_checker_runner.log",
+      "name": "native_owner_checker"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/body_preservation_tests.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_body_preservation_runner.log",
+      "name": "native_owner_body_preservation"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/cleanup_preservation_tests.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_cleanup_preservation_runner.log",
+      "name": "native_owner_cleanup_preservation"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/admission_tests.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_admission_runner.log",
+      "name": "native_owner_admission"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/run_native.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_execution_runner.log",
+      "name": "native_owner_execution"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "native_owner/decoder_audit.py"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_decoder_audit_runner.log",
+      "name": "native_owner_decoder_audit"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "review/run_gemini_cases.py",
+        "--target-root",
+        "/tmp/veyra-ci-es99r5qq/source",
+        "--mode",
+        "fixed",
+        "--output",
+        "/tmp/veyra-ci-es99r5qq/source/review/gemini_fixed_suite.json"
+      ],
+      "exit": 0,
+      "log": "native_owner/results/native_owner_gemini_cases_runner.log",
+      "name": "native_owner_gemini_cases"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "call_module/tests.py"
+      ],
+      "exit": 0,
+      "log": "results/call_module_runner.log",
+      "name": "call_module"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "boot/tests.py",
+        "--qemu",
+        "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64"
+      ],
+      "exit": 0,
+      "log": "results/boot_runner.log",
+      "name": "boot"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "mmu_boot/tests.py",
+        "--qemu",
+        "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64"
+      ],
+      "exit": 0,
+      "log": "results/mmu_boot_runner.log",
+      "name": "mmu_boot"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "context_boot/tests.py",
+        "--qemu",
+        "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64"
+      ],
+      "exit": 0,
+      "log": "results/context_boot_runner.log",
+      "name": "context_boot"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "user_boot/tests.py",
+        "--qemu",
+        "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64"
+      ],
+      "exit": 0,
+      "log": "results/user_boot_runner.log",
+      "name": "user_boot"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "irq_boot/tests.py",
+        "--qemu",
+        "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64"
+      ],
+      "exit": 0,
+      "log": "results/irq_boot_runner.log",
+      "name": "irq_boot"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "dispatch_boot/tests.py",
+        "--qemu",
+        "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64"
+      ],
+      "exit": 0,
+      "log": "results/dispatch_boot_runner.log",
+      "name": "dispatch_boot"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "cost_baseline.tests"
+      ],
+      "exit": 0,
+      "log": "results/cost_baseline_tests_runner.log",
+      "name": "cost_baseline_tests"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "cost_baseline.comparison_tests"
+      ],
+      "exit": 0,
+      "log": "results/cost_baseline_comparison_runner.log",
+      "name": "cost_baseline_comparison"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "cost_baseline.runner",
+        "--mode",
+        "smoke",
+        "--out",
+        "/tmp/veyra-ci-es99r5qq/source/cost_baseline/results"
+      ],
+      "exit": 0,
+      "log": "results/cost_baseline_smoke_runner.log",
+      "name": "cost_baseline_smoke"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "execution_cost.reference_tests",
+        "execution_cost.execution_tests",
+        "execution_cost.runner_tests"
+      ],
+      "exit": 0,
+      "log": "results/execution_cost_tests_runner.log",
+      "name": "execution_cost_tests"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "execution_cost.runner",
+        "--clang",
+        "/workspace/scratch/dda1332b12b8/r13_tools/clang18/bin/clang-18",
+        "--out",
+        "/tmp/veyra-ci-es99r5qq/source/execution_cost/results"
+      ],
+      "exit": 0,
+      "log": "results/execution_cost_runner.log",
+      "name": "execution_cost"
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "model/run_models.py",
+        "--download-tlc"
+      ],
+      "exit": 0,
+      "log": "results/model_runner.log",
+      "name": "model"
+    }
+  ],
+  "observations_identical_to_retained_standalone_run": true,
+  "observations_sha256": "1eef4d42e372dfcdd5ddb740871e0fdde86c47fcc524c853e500908940839f47",
+  "provenance": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_all.py",
+      "--download-tlc",
+      "--qemu",
+      "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64",
+      "--reference-clang",
+      "/workspace/scratch/dda1332b12b8/r13_tools/clang18/bin/clang-18",
+      "--deps",
+      "/workspace/scratch/dda1332b12b8/veyra_test_deps"
+    ],
+    "finished_at_utc": "2026-12-11T16:10:09.382322+00:00",
+    "git": {
+      "commit": "acb27235b1112dd3c319ba684edd8faf93712b9f",
+      "tree": "c451be95f5a92181998302cd6105f429c4b54c92",
+      "working_tree_status": "M .github/workflows/verify.yml\n M .gitignore\n M run_all.py\n M tools/ci_verify.py\n M tools/ci_verify_tests.py\n?? execution_cost/CONTRACT.md\n?? execution_cost/PROTOCOL.md\n?? execution_cost/__init__.py\n?? execution_cost/corpus.py\n?? execution_cost/execution.py\n?? execution_cost/execution_tests.py\n?? execution_cost/history/protocol_v1.json\n?? execution_cost/protocol.json\n?? execution_cost/reference.py\n?? execution_cost/reference_tests.py\n?? execution_cost/runner.py\n?? execution_cost/runner_tests.py\n?? tools/reference_clang18.json\n?? tools/setup_reference_clang.py"
+    },
+    "github": {},
+    "input_scope": "Current working-tree files copied before execution, excluding historical outputs, root SHA256SUMS, dependencies and caches.",
+    "qemu": {
+      "build_record": {
+        "bytes": 3112,
+        "scope": "Observed build record; not a signed build attestation.",
+        "sha256": "49ba916a509f2396c19fa45bc9e6f8a87e4793c55a919fb4280a1d4cb28ba47c",
+        "source_commit": "ae35f033b874c627d81d51070187fbf55f0bf1a7"
+      },
+      "bytes": 101942648,
+      "path": "/workspace/scratch/dda1332b12b8/r6_tools/qemu/build/qemu-system-aarch64",
+      "sha256": "f73221cb18fa8cfa9be76f5c404b8b30482fbfd4b76266eeb8de4f0fbeffeab9",
+      "version": "QEMU emulator version 9.2.0 (v9.2.0)"
+    },
+    "reference_clang": {
+      "bytes": 192791536,
+      "path": "/workspace/scratch/dda1332b12b8/r13_tools/clang18/bin/clang-18",
+      "sha256": "7cb5d097969e46eb669a3f834825e426e3661974dfa0749a3928923476891837",
+      "toolchain": {
+        "archive_sha256": "54ec30358afcc9fb8aa74307db3046f5187f9fb89fb37064cdde906e062ebf36",
+        "clang_path": "/workspace/scratch/dda1332b12b8/r13_tools/clang18/bin/clang-18",
+        "files": {
+          "bin/clang-18": {
+            "bytes": 192791536,
+            "sha256": "7cb5d097969e46eb669a3f834825e426e3661974dfa0749a3928923476891837"
+          },
+          "lib/libtinfo.so.5.9": {
+            "bytes": 195888,
+            "sha256": "8f4b85599bc2bf2f98b5007f85e5502c26b823df687f95964e454c41f8676416"
+          },
+          "libtinfo5-copyright.txt": {
+            "bytes": 4670,
+            "sha256": "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"
+          }
+        },
+        "format": "veyra-reference-clang-installation-1",
+        "library_package_sha256": "dd347f794e651039e7b4c391f86c674fed7f415b3dca6b0937beb0d470f09c1a",
+        "pins_sha256": "c9c167d42c1a8f08175b9add37515a8673d0c70dfa11ec9740704f27f85c5703",
+        "prefix": "/workspace/scratch/dda1332b12b8/r13_tools/clang18",
+        "symlinks": {
+          "bin/clang": "clang-18",
+          "lib/libtinfo.so.5": "libtinfo.so.5.9"
+        },
+        "version": "clang version 18.1.8\nTarget: x86_64-unknown-linux-gnu\nThread model: posix"
+      }
+    },
+    "runtime": {
+      "deps_directory": "/workspace/scratch/dda1332b12b8/veyra_test_deps",
+      "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+      "packages": {
+        "capstone": "5.0.6",
+        "unicorn": "2.1.4"
+      },
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+    },
+    "source_root": "/workspace/scratch/dda1332b12b8/veyra",
+    "started_at_utc": "2026-12-11T16:03:28.715944+00:00",
+    "tlc": {
+      "cache_source": "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tla2tools.jar",
+      "expected_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "observed_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar"
+    }
+  },
+  "scope": "Local isolated pre-publication snapshot; hosted CI on the published commit is the final repository gate. Full source and artifact inventories remain in the CI output.",
+  "verification": {
+    "changed_inputs": [],
+    "errors": [],
+    "expected_layers": [
+      "emitter_unittest",
+      "checker_unittest",
+      "scalar_fixup_schema",
+      "ownership",
+      "native",
+      "native_owner_emitter",
+      "native_owner_checker",
+      "native_owner_body_preservation",
+      "native_owner_cleanup_preservation",
+      "native_owner_admission",
+      "native_owner_execution",
+      "native_owner_decoder_audit",
+      "native_owner_gemini_cases",
+      "call_module",
+      "boot",
+      "mmu_boot",
+      "context_boot",
+      "user_boot",
+      "irq_boot",
+      "dispatch_boot",
+      "cost_baseline_tests",
+      "cost_baseline_comparison",
+      "cost_baseline_smoke",
+      "execution_cost_tests",
+      "execution_cost",
+      "model"
+    ],
+    "full_gate": true,
+    "runner_exit": 0,
+    "source_unchanged": true,
+    "status": "passed"
+  }
+}
