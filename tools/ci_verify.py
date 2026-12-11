@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "model/results")
+RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "model/results")
 REVIEW_SUFFIXES = (".json", ".raw.json", ".supplement.json", ".stderr.txt")
 REVIEW_OUTPUTS = tuple("review/gemini_fixed_suite" + suffix for suffix in REVIEW_SUFFIXES)
 EXCLUDED_PATHS = set(RESULT_DIRS) | {
@@ -200,17 +200,19 @@ def validate_summary(snapshot, expected):
                     or relative != expected_log
                     or not (snapshot / relative).is_file()):
                 errors.append(f"layer {name} has no fresh runner log")
-        if 'boot' in expected:
-            boot = json.loads((snapshot / 'boot/results/summary.json').read_text(encoding='utf-8'))
+        for name in ('boot', 'mmu_boot'):
+            if name not in expected:
+                continue
+            boot = json.loads((snapshot / name / 'results/summary.json').read_text(encoding='utf-8'))
             if (boot.get('status') != 'passed' or boot.get('full_gate') is not True
                     or boot.get('qemu_requested') is not True):
-                errors.append('boot layer lacks a fresh full QEMU execution gate')
+                errors.append(f'{name} layer lacks a fresh full QEMU execution gate')
             count, cases = boot.get('qemu_execution_cases'), boot.get('qemu_cases')
             if (type(count) is not int or count <= 0 or type(cases) is not list
                     or len(cases) != count or not all(type(case) is dict
                         and type(case.get('execution')) is dict
                         and case['execution'].get('passed') is True for case in cases)):
-                errors.append('boot layer lacks a positive matching set of passed QEMU cases')
+                errors.append(f'{name} layer lacks a positive matching set of passed QEMU cases')
     except (OSError, ValueError, TypeError, AttributeError) as error:
         errors.append(f"missing or invalid fresh runner summary: {error}")
     return errors

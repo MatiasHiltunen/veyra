@@ -38,6 +38,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write("native_owner/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("call_module/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("boot/results/summary.json", '{"status":"passed","old":true}\n')
+        self.write("mmu_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("model/results/summary.json", '{"old":true}\n')
         for kind in ("baseline", "fixed"):
             for suffix in ci_verify.REVIEW_SUFFIXES:
@@ -72,6 +73,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((snapshot / "results").exists())
         self.assertFalse((snapshot / "call_module/results").exists())
         self.assertFalse((snapshot / "boot/results").exists())
+        self.assertFalse((snapshot / "mmu_boot/results").exists())
         self.assertFalse((snapshot / "model/results").exists())
         self.assertFalse((snapshot / "review/gemini_fixed_suite.json").exists())
         self.assertFalse((snapshot / "review/gemini_baseline_suite.json").exists())
@@ -89,6 +91,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         ci_verify.write_json(snapshot / "native_owner/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "call_module/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "boot/results/summary.json", {"fresh": True})
+        ci_verify.write_json(snapshot / "mmu_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "model/results/summary.json", {"fresh": True})
         for name in ci_verify.REVIEW_OUTPUTS:
             (snapshot / name).write_text("fresh reviewer output\n", encoding="utf-8")
@@ -141,6 +144,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((artifacts / "model/results/summary.json").exists())
         self.assertFalse((artifacts / "call_module/results/summary.json").exists())
         self.assertFalse((artifacts / "boot/results/summary.json").exists())
+        self.assertFalse((artifacts / "mmu_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "review/gemini_fixed_suite.json").exists())
         self.assertEqual((artifacts / "results/first_runner.log").read_text(), "fresh failure\n")
 
@@ -311,6 +315,27 @@ class EvidenceIsolationTests(unittest.TestCase):
                 code,_,report = self.run_ci(empty)
                 self.assertEqual(code,1)
                 self.assertIn('boot layer lacks a positive matching set of passed QEMU cases',report['errors'])
+
+    def test_both_boot_layers_require_their_own_execution_evidence(self):
+        self.write('run_all.py',"EXPECTED_LAYERS = ('first', 'second', 'boot', 'mmu_boot')\n")
+        for empty_layer in (None,'boot','mmu_boot'):
+            with self.subTest(empty_layer=empty_layer):
+                def boot_runs(snapshot,command,logfile):
+                    self.fresh_success(snapshot,command,logfile)
+                    report = self.success_summary()
+                    for name in ('boot','mmu_boot'):
+                        report['layers'].append({'name':name,'exit':0,'log':f'results/{name}_runner.log'})
+                        (snapshot / f'results/{name}_runner.log').write_text('fresh boot evidence\n')
+                        cases = [] if name == empty_layer else [{'execution':{'passed':True}}]
+                        ci_verify.write_json(snapshot / name / 'results/summary.json',{
+                            'status':'passed','full_gate':True,'qemu_requested':True,
+                            'qemu_execution_cases':len(cases),'qemu_cases':cases})
+                    ci_verify.write_json(snapshot / 'results/all_runs.json',report)
+                    return 0
+                code,_,report = self.run_ci(boot_runs)
+                self.assertEqual(code,0 if empty_layer is None else 1)
+                if empty_layer:
+                    self.assertIn(f'{empty_layer} layer lacks a positive matching set of passed QEMU cases',report['errors'])
 
     def test_nonempty_artifact_target_is_preserved(self):
         artifacts = self.root / "existing-artifacts"

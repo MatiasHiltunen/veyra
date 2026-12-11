@@ -4,23 +4,27 @@ VEYRA explores one forward source traversal, direct AArch64 emission and
 independent checking of the final image. The implemented language is deliberately
 small: scalar experiments, a closed native ownership family with typed views,
 spills and cleanup, a checked caller importing that ownership code, and a
-single-CPU cold-boot scalar image for pinned QEMU.
+single-CPU cold boot and static MMU setup for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R5 milestone](reports/R5_EXECUTION_REPORT.md) adds an independently
-checked freestanding entry, register-only stack/x28 establishment, a guarded
-scalar call, all sixteen terminal exception vectors and actual QEMU execution.
-Its 30 boot cases cover addition, overflow, insufficient stack before a frame
-store, and an exception before stack establishment. MMU and caches stay off;
-this gate does not run the owner family or establish hardware page protection.
-GitHub Actions reruns all fifteen layers on the published commit.
+The current [R6 milestone](reports/R6_EXECUTION_REPORT.md) adds independently
+checked static page tables, MMU enablement into Normal Non-cacheable memory,
+and the existing caller/owner module running in that environment. Its 42 QEMU
+cases cover ownership cleanup, unaligned reads, failure priority, insufficient
+stack and actual read-only, non-executable and unmapped-page faults. Caches stay
+disabled. This is a fixed single-CPU mapping profile, with no dynamic mapping
+or hardware-platform claim. GitHub Actions reruns all sixteen layers on the
+published commit.
+The [R5 report](reports/R5_EXECUTION_REPORT.md) records the preceding pre-MMU
+scalar boot and 30 execution cases, retained as a separate regression gate.
 The [R4 report](reports/R4_EXECUTION_REPORT.md) records the preceding checked
 caller/callee composition and its 1,316 composed native executions.
 The [R3 report](reports/R3_EXECUTION_REPORT.md) records the preceding 86,208-case
 body correspondence gate; [R2](reports/R2_EXECUTION_REPORT.md) records cleanup
 preservation and continuous verification. Read
-[boot/CONTRACT.md](boot/CONTRACT.md) for the cold-boot boundary,
+[mmu_boot/CONTRACT.md](mmu_boot/CONTRACT.md) for the static translation and
+ownership-import boundary, [boot/CONTRACT.md](boot/CONTRACT.md) for cold boot,
 [call_module/CONTRACT.md](call_module/CONTRACT.md) for callable composition,
 [native_owner/CONTRACT.md](native_owner/CONTRACT.md)
 for the exact admitted program and environment, and
@@ -75,7 +79,7 @@ checks that tests did not alter inputs or the QEMU executable. A supplied build
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The fifteen-layer runner can also be called directly as
+the hash-pinned JAR. The sixteen-layer runner can also be called directly as
 `run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
@@ -101,6 +105,7 @@ python native_owner/run_native.py
 python native_owner/decoder_audit.py
 python call_module/tests.py
 python boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
+python mmu_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
 ```
 
@@ -117,6 +122,16 @@ against modified source or regenerated reports.
 
 ## Implemented boundaries
 
+- The R6 MMU image is a 28,672-byte ET_EXEC file with separate code, report,
+  arena and page-table segments. Its checker validates every table entry,
+  effective permission, physical alias, control-register value and transition
+  instruction. It freshly checks the exact 680 imported bytes and their
+  relocated relative edges, and establishes the concrete initial typed arena.
+  The execution API binds a separate `ExpectedMMU` before launching QEMU.
+  Actual register traces establish MMU readbacks, call/return context and fault
+  syndromes. Imported memory effects are reconstructed from completed decoded
+  instructions and observed registers, then compared with the source oracle;
+  this is not a separate hardware memory readback.
 - The cold-boot image is an 8,448-byte ET_EXEC file with exact physical loading
   ranges, initialized report data and a complete vector page. The independent
   checker decodes every instruction and binds entry controls, guards, frame,
@@ -160,15 +175,40 @@ against modified source or regenerated reports.
 
 ## Closed scope
 
-The boot front end admits three body operations in one fixed order: declare a
+The R6 front end admits three body operations in one fixed order: enable the
+MMU, call the already compiled R4 module, and report. It emits the bootstrap,
+terminal vectors, initialized arena, static tables and ELF directly, retaining
+the imported native bytes without replaying either imported source body. The
+three-level 4 KiB table layout maps code read-only/executable, report and table
+pages read-only/non-executable, and arena/stack pages writable/non-executable.
+All mappings are identity mappings with no aliases; every other entry is zero.
+MAIR selects Normal Non-cacheable memory, and SCTLR keeps I/D caches off.
+
+Build the MMU example using only the standard library:
+
+```sh
+python -m mmu_boot.demo --out .ci-artifacts/mmu-demo
+```
+
+The demo builds the independent owner and caller artifacts, then supplies their
+native output to the MMU emitter and verifies the final physical image. Use
+`mmu_boot/tests.py --qemu /path/to/qemu-system-aarch64` for actual execution.
+The caller receives the arena's provider-header base, not its slot-array
+address. The checker derives ownership and initialization from the loaded bytes;
+the generated bounds guards do not validate arbitrary hostile raw arenas.
+
+No warm handoff, cacheable mapping, EL0, resumable IRQ, SMP, dynamic mapping,
+DMA or allocator is admitted. Static permissions and fault probes in QEMU do
+not establish later mapping-retirement protocols or physical cache behavior.
+
+The preceding R5 front end admits three body operations in one fixed order: declare a
 bounded scratch extent, perform checked u64 addition, and return. It uses bank0
 with F=16+scratch, K=0 and E=F, a fixed register-only entry and stackless terminal
 paths. It emits text/ELF bytes directly and resolves 33 typed fixups. Cold reset,
 the exact QEMU configuration, reserved physical storage and test-only
-semihosting are explicit premises. No warm handoff, MMU enablement, EL0,
-resumable IRQ, SMP, DMA or allocator is admitted. In particular, the existing
-owner code's unaligned accesses require a checked Normal-memory environment
-before it can be imported into a later boot milestone.
+semihosting are explicit premises. That separate regression profile still keeps
+MMU and caches disabled and excludes the owner family. R6 supplies the checked
+Normal-memory environment required by its unaligned accesses.
 
 Build the boot example using only the standard library:
 
@@ -224,7 +264,7 @@ The external machine engine and load parser are independent implementations, whi
 the concrete lifetime shadow intentionally depends on verifier-authenticated event
 locations. Source/resource comparison adds separate finite semantic evidence.
 
-No formal soundness/preservation theorem, native OS/resumable-IRQ/DMA implementation,
+No formal soundness/preservation theorem, complete native OS/resumable-IRQ/DMA implementation,
 physical Cortex-A53 cache/timing test or RFC performance gate is claimed. The
 retained lifecycle model remains an abstract finite experiment, not a refinement
 proof for this native code.
@@ -249,7 +289,10 @@ proof for this native code.
 | `call_module/execution.py`, `oracle.py`, `tests.py`, `demo.py` | Actual call/return observations, source comparison, mutation corpus and example build |
 | `boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Closed cold-boot source, direct ELF emission, independent complete-image checking and interface binding |
 | `boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Fixed launch, actual CPU-trace checks, independent scalar evaluation and boot/mutation corpus |
+| `mmu_boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Static Normal-memory translation, concrete arena/import checking and fixed physical image |
+| `mmu_boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Actual MMU/permission observations, trace-driven arena reconstruction, source comparison and mutations |
 | `tools/setup_qemu.py` | Pinned QEMU source build, validated cache and build provenance |
+| `reports/R6_EXECUTION_REPORT.md` | Executed static-MMU and freestanding ownership milestone |
 | `reports/R5_EXECUTION_REPORT.md` | Executed single-CPU cold-boot milestone |
 | `reports/R4_EXECUTION_REPORT.md` | Executed caller/callee composition milestone |
 | `reports/R3_EXECUTION_REPORT.md` | Executed body/view/Ptr correspondence and cleanup-join milestone |

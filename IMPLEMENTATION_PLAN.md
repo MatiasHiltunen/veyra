@@ -1,6 +1,6 @@
 # VEYRA implementation plan
 
-**7 December 2026.** Starting point: native ownership R1, imported at
+**Updated 11 December 2026.** Starting point: native ownership R1, imported at
 `7ec64033e16f9b35e8e4503ad0de270beef32232`. The repository now carries the
 implementation and reproducible gates. The RFC's one forward source traversal,
 direct AArch64 emission, closed recipe catalogue and independent final-image
@@ -87,6 +87,32 @@ Existing owner code is excluded because its unaligned accesses need a separately
 checked Normal-memory environment. ELF permission flags are not hardware
 permission enforcement in this profile.
 
+## R6 — static translation and freestanding ownership
+
+R6 extends the actual cold launch with a closed three-level stage-1 identity
+map. The independent checker validates every descriptor, physical alias,
+effective permission, MAIR/TCR/TTBR/SCTLR value and transition instruction.
+Code is read-only/executable; reports and tables are read-only/non-executable;
+the initialized arena and stacks are writable/non-executable. Normal
+Non-cacheable attributes support the existing owner's unaligned reads while
+both instruction and data caches remain disabled.
+
+The final image imports the actual 680-byte R4 caller/owner module. Acceptance
+requires fresh checking of those final bytes, relocated branch/call equations,
+the caller-owned expected interface and the concrete typed arena. Its guarded
+entry still establishes E=48+owner_B before any frame store. The first actual
+execution exposed a wrong A+16 import argument in the initial integration
+contract; R6 now supplies the required provider-header base A, with static and
+execution regressions preserving that distinction.
+
+The focused suite passes 20 tests, 128 source shapes, 230 image mutations and
+645 exact-type regressions. Forty-two actual QEMU cases cover ordinary ownership
+and arithmetic outcomes, unaligned reads, outer stack aborts and all six named
+permission/translation probes. The full gate requires this new layer separately
+from R5 and rejects missing execution evidence in either. The
+[R6 report](reports/R6_EXECUTION_REPORT.md) records complete integration results
+and the trace-driven memory observer's boundary.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -98,18 +124,17 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 2 — complete | Extend correspondence to view/Ptr spill/reload, helper clobbers and all cleanup joins | R3's 86,208 body cases, 53 principal semantic mutants, equivalence and lifetime controls, and full CI | Maintain the fixed authority and annotation boundaries as regression premises |
 | 3 — complete | One checked scalar caller around the native-owner import | R4 final-prefix verification, predeclared stack/interface binding, 1,316 native differential cases and full integration | Keep the call recipe and owner representation closed; retain full-image checking |
 | 4 — complete | First independently checked single-CPU freestanding scalar artifact | R5 exact-image checking, actual stack/floor/control/return traces, 30 pinned-QEMU boots and full CI | Maintain the cold pre-MMU profile as a regression gate |
-| 5 — next | Checked single-CPU MMU enablement and Normal-memory entry | Pin MAIR/TCR/TTBR/SCTLR, static page-table and alias permissions, bootstrap-spanning mappings, maintenance recipe and actual before/after execution | Keep R5 scalar-only; do not import the owner family before its memory premises are established |
-| 6 | Refine the finite lifecycle model to actual entry/resume and revocation code | Instruction-level adapter validation plus one-/four-CPU tests and model interleavings | Keep the first demonstrator single-CPU; do not infer SMP safety from an abstract model |
+| 5 — complete | Checked single-CPU MMU enablement, static Normal-memory permissions and R4 ownership import | R6 final-image/table/arena checking, 42 actual QEMU executions, six fault kinds and full integration | Keep the fixed static mapping profile as a regression gate |
+| 6 — next | Refine entry and resumable context transfer, beginning with one CPU and distinct saved user/kernel records | Instruction-level adapter validation, exact register/stack/continuation restoration, then model-bound one-/four-CPU tests before native SMP revocation | Keep the first demonstrator single-CPU; do not infer SMP safety from an abstract model |
 | 7 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 5 starts from the actual R5 cold launch. Before broadening ordinary code,
-the checker must establish the concrete page-table and control-register state,
-the resident instruction/stack ranges spanning enablement, and the Normal-memory
-permissions required by subsequent accesses. Importing the R4 owner/caller is
-a separate acceptance check within that gate, with its typed arena and provider
-premises established explicitly. The existing composed ELF remains an
-internal-ABI test artifact. The abstract lifecycle model cannot establish any
-of these native initialization observations.
+Step 6 must preserve R6's explicit initial-state and mapping premises. The next
+small gate should establish an exact save/restore adapter and single-consumer
+continuation before adding preemption, migration or dynamic root retirement.
+User and kernel records, entry origin, SP selection, x28, permitted SPSR/ELR
+values and live resource retention must be checked together. The existing
+lifecycle model can guide its state machine but cannot substitute for an
+instruction-level refinement or actual execution.
 
 General closures, arbitrary owner containers, concurrent DMA, hostile device
 confinement, reusable certificates and optimizing IR remain outside that step.
