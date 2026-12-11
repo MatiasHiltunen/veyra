@@ -1,0 +1,76 @@
+name: Prepare pinned Clang reference
+on:
+  push:
+    branches: [r13-toolchain-bootstrap]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch official LLVM 18.1.8 archive
+        shell: bash
+        run: |
+          curl --fail --location --retry 3 'https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/clang%2Bllvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04.tar.xz' -o llvm.tar.xz
+          sha256sum llvm.tar.xz
+      - name: Extract minimal header-free C comparator toolchain
+        shell: bash
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path, PurePosixPath
+          import hashlib,json,os,shutil,subprocess,tarfile
+          dest=Path('toolchain');dest.mkdir()
+          symlinks=[];selected=[]
+          with tarfile.open('llvm.tar.xz','r|xz') as archive:
+              for member in archive:
+                  parts=PurePosixPath(member.name).parts
+                  if len(parts)<3 or '..' in parts or parts[0]=='/':continue
+                  rel=PurePosixPath(*parts[1:])
+                  name=rel.name
+                  keep=(str(rel) in ('bin/clang','bin/clang-18') or (str(rel).startswith('lib/') and (name.startswith('libLLVM') or name.startswith('libclang-cpp')) and '.so' in name))
+                  if not keep:continue
+                  out=dest/str(rel);out.parent.mkdir(parents=True,exist_ok=True)
+                  if member.isfile():
+                      with archive.extractfile(member) as src,out.open('wb') as target:shutil.copyfileobj(src,target)
+                      out.chmod(0o755)
+                      selected.append(str(rel))
+                  elif member.issym():symlinks.append((str(rel),member.linkname))
+                  elif member.islnk():symlinks.append((str(rel),PurePosixPath(member.linkname).name))
+                  else:raise RuntimeError('unsupported selected archive member')
+          for rel,target in symlinks:
+              out=dest/rel
+              assert not PurePosixPath(target).is_absolute() and '..' not in PurePosixPath(target).parts
+              resolved=out.parent/target
+              assert resolved.is_file(),(rel,target)
+              out.symlink_to(target)
+          binary=dest/'bin/clang-18'
+          if not binary.exists():binary=dest/'bin/clang'
+          env=dict(os.environ,LD_LIBRARY_PATH=str((dest/'lib').resolve()))
+          ldd=subprocess.run(['ldd',str(binary)],text=True,capture_output=True)
+          print(ldd.stdout,ldd.stderr)
+          (dest/'ldd.txt').write_text(ldd.stdout+ldd.stderr)
+          version=subprocess.run([str(binary),'--version'],env=env,text=True,capture_output=True,check=True)
+          print(version.stdout)
+          assert 'clang version 18.1.8' in version.stdout
+          probe=Path('probe.c');probe.write_text('typedef unsigned long long U; typedef struct { U value,status; } R; R kernel(U a,U b){ U c; if(__builtin_add_overflow(a,b,&c)) return (R){0,1}; return (R){c,0}; }\n')
+          command=[str(binary),'--target=aarch64-none-elf','-mcpu=cortex-a53','-O2','-std=c17','-ffixed-x28','-mgeneral-regs-only','-ffreestanding','-fno-builtin','-fno-stack-protector','-fno-unwind-tables','-fno-asynchronous-unwind-tables','-c',str(probe),'-o',str(dest/'probe.o')]
+          subprocess.run(command,env=env,check=True)
+          files={}
+          for p in sorted(dest.rglob('*')):
+              if p.is_file():files[str(p.relative_to(dest))]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'symlink':os.readlink(p) if p.is_symlink() else None}
+          record={'format':'veyra-reference-clang-bootstrap-1','origin':'official LLVM llvmorg-18.1.8 release asset over HTTPS; initial digest observed before R13 protocol freeze','archive_sha256':hashlib.file_digest(Path('llvm.tar.xz').open('rb'),'sha256').hexdigest(),'version':version.stdout,'command':command,'files':files}
+          (dest/'bootstrap.json').write_text(json.dumps(record,indent=2)+'\n')
+          print(json.dumps(record,indent=2))
+          PYCODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clang-18.1.8-minimal
+          path: toolchain/
+          if-no-files-found: error
+          retention-days: 7
