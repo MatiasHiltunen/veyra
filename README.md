@@ -9,15 +9,25 @@ restoration, controlled timer interrupts and two-task dispatch for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R10 milestone](reports/R10_EXECUTION_REPORT.md) runs two tasks on
+The current [R11 milestone](reports/R11_EXECUTION_REPORT.md) adds a reproducible
+cost baseline for 19 frozen compiler/checker cases. Each sample starts a fresh
+Python process, builds imported sources afresh, writes and reads back the image,
+and performs complete production checking with a pinned interface. Emission,
+verification, metadata, native size and observed process RSS stay paired. This
+measures the implemented Python pipeline; it is not native runtime evidence or
+a Rust/Clang comparison. The [protocol](cost_baseline/PROTOCOL.md) separates
+the seven-round baseline from CI's three-case smoke and imposes no timing
+threshold. GitHub Actions requires all twenty-two correctness/evidence layers.
+
+The [R10 milestone](reports/R10_EXECUTION_REPORT.md) runs two tasks on
 one CPU through the closed schedule A fresh, B fresh, A resume, B resume.
 Both user records and both interrupted kernel records remain pending together
 before the first kernel resumes. Dispatch authority passes through a checked,
 masked adapter with explicit intermediate stores. The emitter, native checker,
 source evaluator, finite protocol model and QEMU observer are separate
 implementations. Both tasks share one static address space; this does not add
-process isolation, arbitrary preemption or a general scheduler. GitHub Actions
-requires all twenty layers, retaining every earlier gate.
+process isolation, arbitrary preemption or a general scheduler. Its execution
+and mutation gates remain mandatory.
 
 The [R9 milestone](reports/R9_EXECUTION_REPORT.md) adds one actual
 physical timer IRQ while an EL1t syscall retains its pending user record.
@@ -122,7 +132,7 @@ checks that tests did not alter inputs or the QEMU executable. A supplied build
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The twenty-layer runner can also be called directly as
+the hash-pinned JAR. The twenty-two-layer runner can also be called directly as
 `run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
@@ -153,8 +163,20 @@ python context_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python user_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python irq_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python dispatch_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
+python -m cost_baseline.tests
+python -m cost_baseline.runner --mode baseline --out .ci-artifacts/cost-baseline
+python -m cost_baseline.runner --validate --mode baseline --out .ci-artifacts/cost-baseline
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
 ```
+
+The cost baseline requires Linux/Python 3.12 and no third-party measurement
+package. Its 19 warmups and 133 measured subprocesses retain raw observations,
+exact images/manifests, input/runtime provenance and checksums. Fresh process
+does not imply cold caches; frequency and load are observed, not controlled.
+Use a new output directory for each run. CI runs only the fixed three-case
+smoke plus harness integrity tests; an ordinary CI pass is not a full timing
+baseline. The full baseline's compiled artifacts are still independently
+checked, and earlier native-execution tests remain separate requirements.
 
 Gemini's `adversarial_cases.py` is unchanged. Its original UNEXECUTED header is
 retained to preserve authorship; locally executed before/after records are

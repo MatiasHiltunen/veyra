@@ -18,7 +18,8 @@ EXPECTED_LAYERS = (
     'native_owner_emitter', 'native_owner_checker',
     'native_owner_body_preservation', 'native_owner_cleanup_preservation', 'native_owner_admission',
     'native_owner_execution', 'native_owner_decoder_audit',
-    'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot', 'dispatch_boot', 'model',
+    'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot', 'dispatch_boot',
+    'cost_baseline_tests', 'cost_baseline_smoke', 'model',
 )
 
 
@@ -65,6 +66,8 @@ def main():
         ('user_boot', ['user_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('irq_boot', ['irq_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('dispatch_boot', ['dispatch_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
+        ('cost_baseline_tests', ['-m', 'cost_baseline.tests']),
+        ('cost_baseline_smoke', ['-m', 'cost_baseline.runner', '--mode', 'smoke', '--out', str(ROOT/'cost_baseline/results')]),
         ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
     ]
     if tuple(name for name, _ in commands) != EXPECTED_LAYERS:

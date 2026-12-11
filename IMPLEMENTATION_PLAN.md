@@ -231,6 +231,29 @@ is not mutual process isolation. No arbitrary language owner is suspended by
 this profile, and no new claim is made for dynamic mapping, SMP, physical
 cache behavior or hardware latency.
 
+## R11 — frozen compiler/checker cost baseline
+
+R11 adds a frozen 19-case corpus and fresh-process cost harness. One warmup
+and seven measured rounds retain 152 paired samples of emission, full-image
+admission, serialization/readback, native/metadata sizes and kernel-reported
+RSS estimates. Every imported source dependency is compiled afresh. Protocol 2
+corrects a measured pre-exec ru_maxrss contamination issue while retaining the
+entire protocol 1 run and exact measured source snapshot. It changes no case,
+order, timing boundary or sample count and does not select results across runs.
+
+The [R11 report](reports/R11_EXECUTION_REPORT.md) and
+[raw records](reports/R11_COST_BASELINE.json) show the observed host results.
+The largest scalar case's diagnostic-free manifest is 1,752,189 bytes for 65,704
+executable bytes; 8,200 fixup records contribute 99.95% of that manifest. The
+two-task image's median compile/verify times are 6.372/71.489 ms on the recorded
+host. These are closed Python-pipeline observations, not native runtime or
+matched Rust/Clang results. All production emitters/checkers remain unchanged.
+
+The harness has 31 passing test methods and CI adds its integrity suite plus
+a three-case smoke to the earlier 20 layers. No timing threshold is enforced.
+The full baseline remains a separate explicit command, with the corpus,
+protocol, raw tuple distributions and measurement limitations preserved.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -247,16 +270,17 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 6b — complete | EL0 entry/return and distinct user/kernel records | R8 exact privilege/stack validation, retained UserTrapFrame through KernelContFrame suspension, actual EL0 permission faults and full CI | Maintain the synchronous dual-record gate |
 | 6c — complete | One controlled physical timer IRQ on one CPU | R9 actual GIC/timer entry, decoded acknowledgement/source-disable/EOI and dual-record restoration, mutation controls and full CI | Maintain the fixed interrupt boundary and emulator premises as a regression gate |
 | 6d — complete | Two-task dispatch on one CPU | R10 decoded intermediate authority transfers, four saved records, finite model, two actual IRQ cycles and checked restores | Maintain the fixed schedule, shared address space and emulator premises as a regression gate |
-| 7 — next | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
+| 7a — complete | Establish reproducible build/check/size/memory observations for the implemented closed slices | R11 frozen 19-case/152-sample baseline, raw distributions, fresh full-image admission and an integrity-tested harness | Keep native runtime and broad C09 claims unmeasured |
+| 7b — next | Compact redundant scalar fixup metadata under a versioned schema | Preserve native bytes and all independent fixup/placement obligations; mutation/equivalence gates and unchanged-corpus paired cost observations | Retain current schema if safety/correspondence or measured tradeoffs do not justify the change |
+| 7c — pending | Evaluate native runtime and matched-workload cost hypotheses | Frozen comparator algorithms/contracts, target execution, build/size/RSS tuples and authoring evidence | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 7 starts with a reproducible cost baseline for the implemented closed
-slices. Freeze the corpus, commands and input sizes before collecting paired
-emission, final-image validation, certificate/metadata size, peak memory and
-native-size measurements. Keep complete-image validation mandatory. Compare
-only matched work and preserve every configuration's complete result tuple;
-a faster emitter does not make checker work free. QEMU functional traces do
-not provide physical runtime or latency evidence, and measurements of these
-fixed grammars cannot establish the full RFC's C09 workload hypothesis.
+Step 7a is complete for the implemented closed slices; it does not complete
+the RFC's compiler/runtime cost hypothesis. Step 7b addresses the concrete
+fixup-metadata pressure revealed by that baseline. Keep complete-image
+validation mandatory and preserve every configuration's complete result tuple.
+Do not silently remove obligations, relabel diagnostic metadata as a minimal
+certificate or change workloads after observing a result. QEMU functional
+traces do not provide physical runtime or latency evidence.
 
 After that baseline, extending native dispatch to live owner-bearing frames,
 alternative scheduling, migration, four-CPU rendezvous or dynamic root

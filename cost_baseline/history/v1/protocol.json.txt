@@ -1,0 +1,21 @@
+{
+  "format": "veyra-cost-protocol-1",
+  "corpus_sha256": "b255e9cf599a7052efddc3d4edb1a0f24312be8d0cc75ce78105b0217c88fd98",
+  "case_count": 19,
+  "baseline": {"warmup_rounds": 1, "measurement_rounds": 7},
+  "smoke": {
+    "case_ids": ["scalar_bank0_64", "owner_n1_k16", "two_task_dispatch"],
+    "warmup_rounds": 0,
+    "measurement_rounds": 1
+  },
+  "rotation_stride": 7,
+  "sample_timeout_seconds": 120,
+  "python_major_minor": [3, 12],
+  "platform": "linux",
+  "gc": "enabled_default_thresholds",
+  "python_hash_seed": "0",
+  "python_optimize": "0",
+  "python_dont_write_bytecode": "1",
+  "timing_thresholds": null,
+  "native_runtime_measured": false
+}

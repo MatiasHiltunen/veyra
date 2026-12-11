@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "irq_boot/results", "dispatch_boot/results", "model/results")
+RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "irq_boot/results", "dispatch_boot/results", "cost_baseline/results", "model/results")
 REVIEW_SUFFIXES = (".json", ".raw.json", ".supplement.json", ".stderr.txt")
 REVIEW_OUTPUTS = tuple("review/gemini_fixed_suite" + suffix for suffix in REVIEW_SUFFIXES)
 EXCLUDED_PATHS = set(RESULT_DIRS) | {
@@ -213,6 +213,16 @@ def validate_summary(snapshot, expected):
                         and type(case.get('execution')) is dict
                         and case['execution'].get('passed') is True for case in cases)):
                 errors.append(f'{name} layer lacks a positive matching set of passed QEMU cases')
+        if 'cost_baseline_smoke' in expected:
+            # Run the evidence validator from the exact copied implementation.
+            # An exit0 wrapper alone cannot replace three fresh bound samples.
+            command = [sys.executable, '-m', 'cost_baseline.runner', '--validate', '--mode', 'smoke',
+                       '--out', str(snapshot / 'cost_baseline/results')]
+            checked = subprocess.run(command, cwd=snapshot, text=True, capture_output=True,
+                                     env=dict(os.environ, PYTHONOPTIMIZE='0', PYTHONDONTWRITEBYTECODE='1'),
+                                     timeout=120)
+            if checked.returncode != 0:
+                errors.append('cost baseline smoke lacks fresh validated evidence: ' + checked.stderr[-2000:].strip())
     except (OSError, ValueError, TypeError, AttributeError) as error:
         errors.append(f"missing or invalid fresh runner summary: {error}")
     return errors

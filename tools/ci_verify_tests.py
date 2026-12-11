@@ -8,6 +8,7 @@ import io
 import json
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -43,6 +44,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write("user_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("irq_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("dispatch_boot/results/summary.json", '{"status":"passed","old":true}\n')
+        self.write("cost_baseline/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("model/results/summary.json", '{"old":true}\n')
         for kind in ("baseline", "fixed"):
             for suffix in ci_verify.REVIEW_SUFFIXES:
@@ -82,6 +84,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((snapshot / "user_boot/results").exists())
         self.assertFalse((snapshot / "irq_boot/results").exists())
         self.assertFalse((snapshot / "dispatch_boot/results").exists())
+        self.assertFalse((snapshot / "cost_baseline/results").exists())
         self.assertFalse((snapshot / "model/results").exists())
         self.assertFalse((snapshot / "review/gemini_fixed_suite.json").exists())
         self.assertFalse((snapshot / "review/gemini_baseline_suite.json").exists())
@@ -104,6 +107,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         ci_verify.write_json(snapshot / "user_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "irq_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "dispatch_boot/results/summary.json", {"fresh": True})
+        ci_verify.write_json(snapshot / "cost_baseline/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "model/results/summary.json", {"fresh": True})
         for name in ci_verify.REVIEW_OUTPUTS:
             (snapshot / name).write_text("fresh reviewer output\n", encoding="utf-8")
@@ -161,6 +165,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((artifacts / "user_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "irq_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "dispatch_boot/results/summary.json").exists())
+        self.assertFalse((artifacts / "cost_baseline/results/summary.json").exists())
         self.assertFalse((artifacts / "review/gemini_fixed_suite.json").exists())
         self.assertEqual((artifacts / "results/first_runner.log").read_text(), "fresh failure\n")
 
@@ -352,6 +357,28 @@ class EvidenceIsolationTests(unittest.TestCase):
                 self.assertEqual(code,0 if empty_layer is None else 1)
                 if empty_layer:
                     self.assertIn(f'{empty_layer} layer lacks a positive matching set of passed QEMU cases',report['errors'])
+
+    def test_cost_smoke_requires_its_fresh_bound_evidence_validator(self):
+        snapshot = self.root / "cost-snapshot"
+        ci_verify.snapshot_source(self.source, snapshot, self.root / "cost-artifacts")
+        self.fresh_success(snapshot, ["--download-tlc"], self.root / "cost-runner.log")
+        report = self.success_summary()
+        report['layers'].append({'name': 'cost_baseline_smoke', 'exit': 0,
+                                 'log': 'results/cost_baseline_smoke_runner.log'})
+        (snapshot / 'results/cost_baseline_smoke_runner.log').write_text('fresh smoke launch\n')
+        ci_verify.write_json(snapshot / 'results/all_runs.json', report)
+        for returncode in (0, 1):
+            with self.subTest(returncode=returncode):
+                result = SimpleNamespace(returncode=returncode, stderr='missing or altered sample', stdout='')
+                with patch.object(ci_verify.subprocess, 'run', return_value=result) as invocation:
+                    errors = ci_verify.validate_summary(snapshot, ('first', 'second', 'cost_baseline_smoke'))
+                self.assertEqual(bool(errors), bool(returncode))
+                command = invocation.call_args.args[0]
+                self.assertEqual(command[1:6], ['-m', 'cost_baseline.runner', '--validate', '--mode', 'smoke'])
+                self.assertEqual(command[-2:], ['--out', str(snapshot / 'cost_baseline/results')])
+                self.assertEqual(invocation.call_args.kwargs['cwd'], snapshot)
+                if returncode:
+                    self.assertIn('cost baseline smoke lacks fresh validated evidence', errors[0])
 
     def test_nonempty_artifact_target_is_preserved(self):
         artifacts = self.root / "existing-artifacts"
