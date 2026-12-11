@@ -1,0 +1,414 @@
+{
+  "format": "veyra-r12-cache-control-review-1",
+  "preserved_at_utc": "2026-12-11T15:04:29.403969+00:00",
+  "comparison_sha256": "b9667b274c6ce7544302052ced6d7485d5e161ff5948bec17538a3260362dd4c",
+  "measured_source_inputs": {
+    "boot/__init__.py": {
+      "bytes": 66,
+      "sha256": "2ee6af7355a7fa1b736de52075f69b816972d1681e791f94b06dcbd84645ceff"
+    },
+    "boot/admission.py": {
+      "bytes": 2598,
+      "sha256": "124650d474e143773c58272dc2c80fd22b7e2a7715eaad5ef805a4cc0008794b"
+    },
+    "boot/checker.py": {
+      "bytes": 23544,
+      "sha256": "9081cc5f263d756019b3c097314d0b8062144885a2199a87cf14f0ba6677a042"
+    },
+    "boot/demo.py": {
+      "bytes": 1505,
+      "sha256": "dcd4ca8d8b5defda64fa198a5a4c778fdf44170ecff9578e38cbf20867d4533d"
+    },
+    "boot/emitter.py": {
+      "bytes": 16026,
+      "sha256": "ec601d8038c84c67ccc47f64782f36ae41c12b0b8e6ae332274998646e026150"
+    },
+    "boot/examples/add.vboot": {
+      "bytes": 171,
+      "sha256": "4e2e3a51682dd668414934218e9e035faf199f5e3edffc86a3dd170ea2d6a257"
+    },
+    "boot/oracle.py": {
+      "bytes": 3039,
+      "sha256": "ccd007ca59b2f440b421920f2d1f78b3614415a101d86f7d2700d33afc60b97d"
+    },
+    "boot/run_qemu.py": {
+      "bytes": 16446,
+      "sha256": "07ad91be626e12b41ac62dc00648f0c92b670dee27c8aea4d339d9daee75e754"
+    },
+    "boot/tests.py": {
+      "bytes": 38410,
+      "sha256": "17d381af91e1d2730f60dd91d56d4c4df33bedf2581c4132f75df31717ab1076"
+    },
+    "call_module/__init__.py": {
+      "bytes": 64,
+      "sha256": "1b63955ba1da2b337ceaeb624dddb7d28f24b7625d8921f84e392478409d86b0"
+    },
+    "call_module/admission.py": {
+      "bytes": 2607,
+      "sha256": "e8fca489c471b7191e0925774bc7b74c33a8da1317290665613303e20a015b79"
+    },
+    "call_module/checker.py": {
+      "bytes": 20942,
+      "sha256": "5b4a4c4812ddfa38fe01a80cabfafa784dc381bef9f7ed76dd15aeab142e039a"
+    },
+    "call_module/demo.py": {
+      "bytes": 1831,
+      "sha256": "154bc8fce2c0d2f216f975950dd9078d2430b61aa93c33123e386d62b69aafa9"
+    },
+    "call_module/emitter.py": {
+      "bytes": 20111,
+      "sha256": "00a8e962104d9c9cbd267504391bd8b0ceb628f48404c48087297a77fda74609"
+    },
+    "call_module/examples/caller.vcall": {
+      "bytes": 255,
+      "sha256": "2fa9b8310f9d9b985124e2fb01b6d320ddcc30584f2f4b54d08c154ffb029e17"
+    },
+    "call_module/execution.py": {
+      "bytes": 2125,
+      "sha256": "4cc0bd850ead590c65628fdbe0643d4df51b0230a01e119643b14d6b3d6847ad"
+    },
+    "call_module/oracle.py": {
+      "bytes": 3838,
+      "sha256": "b4d828266136728399dcda1d0bebbb8f30af99c491626dfa28cd7e74f975725e"
+    },
+    "call_module/tests.py": {
+      "bytes": 36086,
+      "sha256": "445aa049400d62127e5774800edeb347f0d49fa92b15175a25ad364e961bc039"
+    },
+    "context_boot/__init__.py": {
+      "bytes": 56,
+      "sha256": "3ae840a867a792266b370b95012ead5affedd0b15314e226b54e83fedd32edff"
+    },
+    "context_boot/admission.py": {
+      "bytes": 2029,
+      "sha256": "7ad8c86b5540c68d3baa874a2d4cc1804cfa3989b580e08144999427c640d2a0"
+    },
+    "context_boot/checker.py": {
+      "bytes": 29116,
+      "sha256": "189b694d0529c3d9937efb615ab03150be49e564e9c03b8d10ea696d5565725d"
+    },
+    "context_boot/demo.py": {
+      "bytes": 1380,
+      "sha256": "8c7bc094fd26bef5d99181484e193a0e1af103e48cbc3bc3902fee38f6953f86"
+    },
+    "context_boot/emitter.py": {
+      "bytes": 15073,
+      "sha256": "3056ce4a29f8551d2a47b21ceeb585c68b02b346424b0d6c3a7b18b87ccca9b2"
+    },
+    "context_boot/examples/roundtrip.vctx": {
+      "bytes": 159,
+      "sha256": "da956b13eba43a23b33517378afc23c6c664f9678c91e002de7e66e88a338a82"
+    },
+    "context_boot/oracle.py": {
+      "bytes": 3095,
+      "sha256": "cdb93e1a6c939a10dd7187893940db85f6bf600bd8b62f4f2ed653ac120d33aa"
+    },
+    "context_boot/run_qemu.py": {
+      "bytes": 19468,
+      "sha256": "b35041ad754f0c47887bf8986364498f8bc98f02a7be005d78f24accf98700f5"
+    },
+    "context_boot/tests.py": {
+      "bytes": 30609,
+      "sha256": "fb8b9ab6796214c510cfa6eddef935f56ee3eb198518e7038ee320a787fdf329"
+    },
+    "cost_baseline/PROTOCOL.md": {
+      "bytes": 9299,
+      "sha256": "a0b0f37230d102ff274233a2d8c979534418503d24ac8157692a2f5b23a1f6c0"
+    },
+    "cost_baseline/__init__.py": {
+      "bytes": 73,
+      "sha256": "41479ef46975fbbf07a7a5addabd4470122d1a04e4546526082441396f11feaf"
+    },
+    "cost_baseline/cache_control.py": {
+      "bytes": 8275,
+      "sha256": "37878a5255f54c43f6b8ad3cebab187e3f17014568e6edf2778b39e3f4d320d4"
+    },
+    "cost_baseline/comparison.py": {
+      "bytes": 22512,
+      "sha256": "3a627975fa500cbad265cba13a289ec4e6b96c97862ca3e0753c916a386db0b7"
+    },
+    "cost_baseline/comparison_tests.py": {
+      "bytes": 25057,
+      "sha256": "0ae7bca87d4e6447fc664e9332991256c78000b282387f5211dcb52a1447a0f1"
+    },
+    "cost_baseline/corpus.json": {
+      "bytes": 12205,
+      "sha256": "b255e9cf599a7052efddc3d4edb1a0f24312be8d0cc75ce78105b0217c88fd98"
+    },
+    "cost_baseline/corpus.py": {
+      "bytes": 11628,
+      "sha256": "f9eb2f0ff07b28ce199c1e04a45a325c1c94acadb716c56afa497a0ca416db3e"
+    },
+    "cost_baseline/protocol.json": {
+      "bytes": 867,
+      "sha256": "511ccbef128e41d3c9b31830d38b019db4e1b5682ccb36383c3b17a33e534d16"
+    },
+    "cost_baseline/runner.py": {
+      "bytes": 26768,
+      "sha256": "24e055a135e606e3ca33034a31c5b0e0cfd162b21a34c53a84c4af332be8eece"
+    },
+    "cost_baseline/tests.py": {
+      "bytes": 35623,
+      "sha256": "e557c9b415d34261403dc1f99db0008d124751637c0f1d6f70e5d693ab706ae4"
+    },
+    "cost_baseline/worker.py": {
+      "bytes": 16849,
+      "sha256": "30b8bd4875afff4b0232ab1325fab276ba2de7b1f81473ebe0601092e56b8503"
+    },
+    "dispatch_boot/__init__.py": {
+      "bytes": 60,
+      "sha256": "9bfa419136678d45705ab398d232a12f902f15c8251995455661cd130fdd8418"
+    },
+    "dispatch_boot/admission.py": {
+      "bytes": 2129,
+      "sha256": "9d4ce312b7cb86689eb570e56f8788e84d2d0277ffcfced82ac69b4f0d0e285f"
+    },
+    "dispatch_boot/checker.py": {
+      "bytes": 63139,
+      "sha256": "f475b69d49a5021347fbdca7cee8d9224bf232a1f5b8ef2827ebcfe66b0c2386"
+    },
+    "dispatch_boot/demo.py": {
+      "bytes": 1393,
+      "sha256": "b2397a32d9a69f3a0c16d2037cacd71fe23819a5664f001f249f4b9704f17aa4"
+    },
+    "dispatch_boot/emitter.py": {
+      "bytes": 24797,
+      "sha256": "a7b7224bfe528353c0b5e329827e40ce3430897515b589d349789c4933a2ac2f"
+    },
+    "dispatch_boot/examples/two_tasks.vdispatch": {
+      "bytes": 276,
+      "sha256": "2a0ac760924b321d2dbc2e75dd2ce799191e7d0e552d9881ed02c6805b6acdc7"
+    },
+    "dispatch_boot/model.py": {
+      "bytes": 34887,
+      "sha256": "cb1bbc0e4bd1f07b4cd7f6999764d1a5104b5f86b2df5b08153c88d4b55a589d"
+    },
+    "dispatch_boot/oracle.py": {
+      "bytes": 4462,
+      "sha256": "0cf382d2da574002e5cd1f8f61b4e013451e2d446030b03db855484ba94189a3"
+    },
+    "dispatch_boot/run_qemu.py": {
+      "bytes": 39574,
+      "sha256": "14e03432a027dc9eab2273d3bbc49f3746d155719bbf03a965a3361f5ecfe423"
+    },
+    "dispatch_boot/tests.py": {
+      "bytes": 30328,
+      "sha256": "55f3a13678bdc2f69ed994dd642bc6764c62e2500b6d75ecd2ed5dc46f8d410c"
+    },
+    "irq_boot/__init__.py": {
+      "bytes": 66,
+      "sha256": "e725eb096a4333fd7a3f0f8f3fb9e352e5db2452a6b4d15a7a32d192b2df94c7"
+    },
+    "irq_boot/admission.py": {
+      "bytes": 2013,
+      "sha256": "ea5b86ff01a97926e0802f2df861938ba93218cdb777c939d38d87f75ab3ca06"
+    },
+    "irq_boot/checker.py": {
+      "bytes": 56945,
+      "sha256": "af054c13142879944d99c91ada6c0bd39db2f4c74bb1caee12862dadec42353e"
+    },
+    "irq_boot/demo.py": {
+      "bytes": 1368,
+      "sha256": "0a510bc9f48355c2070bbd2b09ba06bd5b23836d748f6c6871466126b0d05b31"
+    },
+    "irq_boot/emitter.py": {
+      "bytes": 20464,
+      "sha256": "b7cf6e0f769dd1f83e0f8e2906caad875725c1d39b785b8d0135aad9fcfd62be"
+    },
+    "irq_boot/examples/timer.virq": {
+      "bytes": 188,
+      "sha256": "60fab266c7fb5939afe0a3cc9e43b081f1013b11b147abccacb6a2df029ec864"
+    },
+    "irq_boot/oracle.py": {
+      "bytes": 4256,
+      "sha256": "54a2ec21b6b431e7d0804bdcd805063fdefd3239783b06595dfc476fb582c900"
+    },
+    "irq_boot/run_qemu.py": {
+      "bytes": 29049,
+      "sha256": "fd67b9b38fd0060dc05d2681d34c717ae4e87054b2f0cfe661f98bfa8c303429"
+    },
+    "irq_boot/tests.py": {
+      "bytes": 39926,
+      "sha256": "f4f349b6b4d89d285cd2b0267b388a2edbeead29a24edf37f4d1991b5a778fb3"
+    },
+    "mmu_boot/__init__.py": {
+      "bytes": 72,
+      "sha256": "f545308e6461acfd10db56409d0d690d9a731bc72276d058a7745bee0310843a"
+    },
+    "mmu_boot/admission.py": {
+      "bytes": 2691,
+      "sha256": "3f3a3cf19f17f571468d28f5cd755fc59a2999f775bedc5854b0749bc1315804"
+    },
+    "mmu_boot/checker.py": {
+      "bytes": 32405,
+      "sha256": "6a6d599d525a74134833cb579ddebe73e0012943fac9e7cd9f77b2c2584f3fd0"
+    },
+    "mmu_boot/demo.py": {
+      "bytes": 2043,
+      "sha256": "7997dd8876d522846ff6d3f9f3017ab06748500ac915257e6144859365bc260f"
+    },
+    "mmu_boot/emitter.py": {
+      "bytes": 17415,
+      "sha256": "489dd9b9615f913110ba6be3f183b1b3eb6d82958100cd3747199120591d443f"
+    },
+    "mmu_boot/examples/module.vcall": {
+      "bytes": 175,
+      "sha256": "480c66910d722dd5d676eb7bf7f174004871b9a14994c78281195e6f84e168d4"
+    },
+    "mmu_boot/examples/owner.vmb": {
+      "bytes": 229,
+      "sha256": "3286cc0bf3b64ec88f751d9cd417ef0557ff297f2ae345a00bdfeee655d4a8f9"
+    },
+    "mmu_boot/oracle.py": {
+      "bytes": 5011,
+      "sha256": "59e3d6be161e6908d7585ef9653ce330101117fed5e09cfc6fe857672e2cb457"
+    },
+    "mmu_boot/run_qemu.py": {
+      "bytes": 22364,
+      "sha256": "97ff74e4b3f7380a6137ccb4e0d1400cf322f4bc37b6f48f15ca28aa97ea65de"
+    },
+    "mmu_boot/tests.py": {
+      "bytes": 47024,
+      "sha256": "dfe2db31449214d294abe839b8385d1f4351fcbd9dcb6a39540958acc95262e2"
+    },
+    "native_owner/admission.py": {
+      "bytes": 3603,
+      "sha256": "2272e17a5b59d65d01fdf8c2664afc462b7562ee1a35e47dbcd7605555e30d33"
+    },
+    "native_owner/admission_tests.py": {
+      "bytes": 17990,
+      "sha256": "855e23c4d265fd9d2e23e100376db17c6b678f19f3c6e14bc41481ed837134fb"
+    },
+    "native_owner/body_preservation.py": {
+      "bytes": 34200,
+      "sha256": "8835b629671b4026be393e9d198042dd63464a98179137fbe0096ad309e1cd46"
+    },
+    "native_owner/body_preservation_tests.py": {
+      "bytes": 41566,
+      "sha256": "9c6ba5db2af82a62ac620a9db5317bce5387b28433910b2e685b094aacb1318a"
+    },
+    "native_owner/checker.py": {
+      "bytes": 18514,
+      "sha256": "81345d763c9729ebe5ff60c23184af558381e7a254c1987c2596b98b491aaa16"
+    },
+    "native_owner/checker_tests.py": {
+      "bytes": 21900,
+      "sha256": "58325592163c5c5ff3bcf36d859c79aa46c4334812e4fe4a2900854668d0f45a"
+    },
+    "native_owner/cleanup_preservation.py": {
+      "bytes": 27225,
+      "sha256": "df19d10d7bcb528f04bfcd1ef762c56b0c8d07d624e03097c158996ec23fb96d"
+    },
+    "native_owner/cleanup_preservation_tests.py": {
+      "bytes": 20954,
+      "sha256": "abce5485d908a95109030e4c13f7aaf2e1e07959368ceb9343665450d067e61c"
+    },
+    "native_owner/decoder_audit.py": {
+      "bytes": 5262,
+      "sha256": "73d03d47a6fe0e2566bf778c6d4060f63270113a096e9b01a5eca643178159d1"
+    },
+    "native_owner/emitter.py": {
+      "bytes": 23657,
+      "sha256": "ab43d2826279cd09cf1b2bcec23a764fadd6e78071b42a3cb9ed61556df7e3ce"
+    },
+    "native_owner/emitter_tests.py": {
+      "bytes": 14233,
+      "sha256": "dbfcfe3bd312d96401863cc84590e9520812730cc515122aa4675f4c81eb8e85"
+    },
+    "native_owner/examples/n1_k16.vow": {
+      "bytes": 295,
+      "sha256": "99164386b43794f6bbd4dae982007ad44672d7ef3e72dc670019e0e256536458"
+    },
+    "native_owner/examples/n8_k256.vow": {
+      "bytes": 300,
+      "sha256": "8c16286f1e2af4dd657fecee50db31746ada2e50fe73a6e075f77f430f1b82e5"
+    },
+    "native_owner/examples/n8_k64.vow": {
+      "bytes": 298,
+      "sha256": "38c9b03bf864f70b9b842efdf58e97ae1000c8c79e044d23339b84cab4f8b7df"
+    },
+    "native_owner/execution.py": {
+      "bytes": 20647,
+      "sha256": "d5aec95178a3726dfe035e379c8141e7c32f1cbb5578aaa5a8e1ef4fc21448e8"
+    },
+    "native_owner/native_flow.py": {
+      "bytes": 40638,
+      "sha256": "82475e11408e11c754a607fe92d8163d12361e87d225b9a0aa35dfd99b7fbfd9"
+    },
+    "native_owner/oracle.py": {
+      "bytes": 7425,
+      "sha256": "bc233ccf686932821c6e0cd467169b2b35aeb7e412be08155d199ebe138ac6ad"
+    },
+    "native_owner/run_native.py": {
+      "bytes": 17645,
+      "sha256": "f36a60eff7e2bbd96c72693244b9823c8b87816ea33961e13a089c72ac4da3b5"
+    },
+    "spike/checker.py": {
+      "bytes": 48904,
+      "sha256": "a75753899f5b6950ec4f2040ae355edfe89ff974803cef70a6f7d34e5d3ff393"
+    },
+    "spike/checker_tests.py": {
+      "bytes": 9978,
+      "sha256": "4e05c7293839afd3200a46a2e6b666b0b07c00c11b1300d9dd29a86cf0193f8b"
+    },
+    "spike/emitter.py": {
+      "bytes": 32282,
+      "sha256": "3b36fd1e423ef58ceec9cc54852aff4dd0fc77bb8d90bbb001810ab747469a24"
+    },
+    "spike/emitter_tests.py": {
+      "bytes": 16411,
+      "sha256": "0ca34fad0e071c88a12bf655ec349bd41ea0dcbc50f4e23fcdd414f45b8cb8e2"
+    },
+    "spike/examples/rel32_call.vsp": {
+      "bytes": 396,
+      "sha256": "d8de7250c63e7122bb551a7fdf6b6faa22d5d66f41c3d00405ba37af51f2ec53"
+    },
+    "spike/fixup_tests.py": {
+      "bytes": 21179,
+      "sha256": "927470abe5ccb920e13b6e8aeb3e0aafcfe125efbdd95f633ea867694137db28"
+    },
+    "user_boot/__init__.py": {
+      "bytes": 81,
+      "sha256": "a3e2e71880085d036d8720fd67232d7b0ab8f66c1d1ac4754ab627d0dcb17a3b"
+    },
+    "user_boot/admission.py": {
+      "bytes": 2020,
+      "sha256": "99af9cf314079362c2954f23f136063a7a53ba6b29e2a24968779b16bb169617"
+    },
+    "user_boot/checker.py": {
+      "bytes": 49987,
+      "sha256": "edb58336da916d280bf212fa27e216871e2e88a880e01ad9e1b7a9612e55e1d7"
+    },
+    "user_boot/demo.py": {
+      "bytes": 1376,
+      "sha256": "6179e2640e511f67e1152db174d860c2198008be40e49eb3747de31c88ef552a"
+    },
+    "user_boot/emitter.py": {
+      "bytes": 19174,
+      "sha256": "18a6bee8f84543bb22d4e0b8387d78e10a5ad35868092caec2126417cd7b9b48"
+    },
+    "user_boot/examples/roundtrip.vuser": {
+      "bytes": 188,
+      "sha256": "c63130e80c3c2c82c174df0b80117d0e24022ac9a3e04a5d130d1294b3de2193"
+    },
+    "user_boot/oracle.py": {
+      "bytes": 4654,
+      "sha256": "e374e3583352bce6ef24c623df62107e0a7520678cedf9126e1740c244705613"
+    },
+    "user_boot/run_qemu.py": {
+      "bytes": 23357,
+      "sha256": "6823239dc71cc18a6eef1669e9a646c32ed200a819e91547c4c95392d3a6a45c"
+    },
+    "user_boot/tests.py": {
+      "bytes": 32464,
+      "sha256": "6e64ab4c670772637c74c9b3cde8537aa1d801bea076b4115d6a68a3f83871ee"
+    }
+  },
+  "actual_runs_passed": true,
+  "observed_cache_contamination": false,
+  "reason": [
+    "Independent review found os.walk scan errors could be skipped; actual scans reported no errors.",
+    "Independent review found the cache-record digest came from a second read without identity comparison; no record replacement was observed."
+  ],
+  "decision": "Harden both fail-closed paths, retain the original records and measured source, then repeat both complete baselines once under the same protocol and workload."
+}

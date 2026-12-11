@@ -14,12 +14,12 @@ ROOT = Path(__file__).resolve().parent
 # Also consumed by the isolated CI runner. A successful full gate must contain
 # this exact ordered set, with no skipped layers or missing late-stage evidence.
 EXPECTED_LAYERS = (
-    'emitter_unittest', 'checker_unittest', 'ownership', 'native',
+    'emitter_unittest', 'checker_unittest', 'scalar_fixup_schema', 'ownership', 'native',
     'native_owner_emitter', 'native_owner_checker',
     'native_owner_body_preservation', 'native_owner_cleanup_preservation', 'native_owner_admission',
     'native_owner_execution', 'native_owner_decoder_audit',
     'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot', 'dispatch_boot',
-    'cost_baseline_tests', 'cost_baseline_smoke', 'model',
+    'cost_baseline_tests', 'cost_baseline_comparison', 'cost_baseline_smoke', 'model',
 )
 
 
@@ -47,6 +47,7 @@ def main():
     commands = [
         ('emitter_unittest', ['spike/emitter_tests.py', '--log', str(results/'emitter_unittest.log'), '--json', str(results/'emitter_unittest.json')]),
         ('checker_unittest', ['spike/checker_tests.py']),
+        ('scalar_fixup_schema', ['spike/fixup_tests.py']),
         ('ownership', ['ownership/run_checks.py']),
         ('native', ['run_experiments.py'] + (['--no-external'] if args.without_external else [])),
         ('native_owner_emitter', ['native_owner/emitter_tests.py', '--log', str(native_results/'emitter_unittest.log'), '--json', str(native_results/'emitter_unittest.json')]),
@@ -67,6 +68,7 @@ def main():
         ('irq_boot', ['irq_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('dispatch_boot', ['dispatch_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('cost_baseline_tests', ['-m', 'cost_baseline.tests']),
+        ('cost_baseline_comparison', ['-m', 'cost_baseline.comparison_tests']),
         ('cost_baseline_smoke', ['-m', 'cost_baseline.runner', '--mode', 'smoke', '--out', str(ROOT/'cost_baseline/results')]),
         ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
     ]

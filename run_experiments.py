@@ -150,9 +150,16 @@ def mutate_checks(artifacts):
     check('guard_K_unaligned_metadata','locals_bank4',lambda b,m:m['functions'][0].update(K=1))
     check('caller_ceiling_too_small','direct_call',lambda b,m:m['functions'][0].update(B=16))
     check('frame_size_certificate_forged','large_frame_bank8',lambda b,m:m['functions'][0].update(F=16,E=80))
-    check('missing_fixup','checked_add',lambda b,m:m['fixups'].pop())
-    check('fixup_opcode_mask','checked_add',lambda b,m:m['fixups'][0].update(mask=0xffffffff))
-    check('fixup_duplicate','checked_add',lambda b,m:m['fixups'].append(copy.deepcopy(m['fixups'][0])))
+    def fixup_records(m):
+        return m['fixups']['records'] if type(m['fixups']) is dict else m['fixups']
+    def override_mask(b,m):
+        if type(m['fixups']) is dict:
+            m['fixups']['mask'] = 0xffffffff  # closed v2 kinds forbid overrides
+        else:
+            m['fixups'][0]['mask'] = 0xffffffff
+    check('missing_fixup','checked_add',lambda b,m:fixup_records(m).pop())
+    check('fixup_opcode_mask','checked_add',override_mask)
+    check('fixup_duplicate','checked_add',lambda b,m:fixup_records(m).append(copy.deepcopy(fixup_records(m)[0])))
     check('ELF_entry_inside_prologue','checked_add',lambda b,m:struct.pack_into('<Q',b,24,4100))
     check('ELF_RX_segment_writable','checked_add',lambda b,m:struct.pack_into('<I',b,64+56+4,7))
     check('ELF_RO_segment_executable','checked_add',lambda b,m:struct.pack_into('<I',b,64+4,5))
@@ -207,6 +214,7 @@ def main():
     results=ROOT/'results';results.mkdir(exist_ok=True)
     sources={p.stem:p.read_text() for p in sorted((ROOT/'spike'/'examples').glob('*.vsp'))}
     artifacts={name:compile_source(src) for name,src in sources.items()}
+    legacy_artifacts={name:compile_source(src,manifest_version=1) for name,src in sources.items()}
     compiled=[];disassemblies={};runs=[]
     rng=random.Random(5106)
     vectors=[(0,0),(1,2),(MAX,0),(MAX,1),(MAX,MAX),(1<<63,1<<63),(0xFFFFFFFF,1)]
@@ -215,6 +223,9 @@ def main():
     for name,a in artifacts.items():
         validation=verify_image(a.elf,a.manifest)
         assert validation['accepted'],(name,validation)
+        legacy=legacy_artifacts[name]
+        assert a.elf==legacy.elf, 'manifest representation changed native bytes'
+        assert validation==verify_image(legacy.elf,legacy.manifest), 'manifest representations disagree'
         compiled.append({'fixture':name,'sha256':hashlib.sha256(a.elf).hexdigest(),'bytes':len(a.elf),
                          'functions':[{k:f[k] for k in ('name','F','E','K','B','bank')} for f in a.manifest['functions']],
                          'stats':a.stats,'native_validation':validation})
@@ -234,6 +245,7 @@ def main():
                                  'status':expected[0],'result':expected[1],'internal_steps':own['steps'],
                                  'unicorn_steps':external['instructions'] if external else None})
     mutants=mutate_checks(artifacts)
+    legacy_mutants=mutate_checks(legacy_artifacts)
     literal=artifacts['literal'];bad=bytearray(literal.elf);pc=literal.manifest['functions'][0]['body_start']
     struct.pack_into('<I',bad,pc,struct.unpack_from('<I',bad,pc)[0]^(1<<5))
     safe=verify_image(bytes(bad),literal.manifest)
@@ -246,17 +258,20 @@ def main():
     if not args.no_external:
         u=unicorn_run(bytes(bad),literal.manifest,(0,0),0x200000,biases[0]);assert u['result']==wrong['result']
         safe_case['unicorn_confirmed']=True
-    summary={'profile':'veyra-scalar-spike-1','fixture_count':len(artifacts),'execution_cases':len(runs),
+    summary={'profile':'veyra-scalar-spike-2','fixture_count':len(artifacts),'execution_cases':len(runs),
              'source_evaluator_agreement':True,'internal_interpreter_agreement':True,
              'external_execution_agreement':not args.no_external,'dependencies':deps,
              'invalid_image_mutations_rejected':len(mutants),'safe_wrong_result_witness':safe_case,
+             'legacy_invalid_image_mutations_rejected':len(legacy_mutants),
+             'legacy_native_bytes_and_derived_verdicts_identical':True,
              'native_ownership_lowering':False,'native_privileged_SMP_execution':False,
              'notes':['Internal interpreter shares decoder with checker; Unicorn is separately implemented execution evidence.',
                       'Capstone comparison checks complete decoding and opcode classes; it is not decoder equivalence proof.',
                       'ELF fixtures require caller-established internal ABI and are not Linux-startable or boot images.',
                       'No benchmark result or semantic preservation proof is inferred from this finite corpus.']}
     for filename,obj in [('native_summary.json',summary),('compiled_artifacts.json',compiled),('execution_cases.json',runs),
-                         ('native_mutations.json',mutants),('disassemblies.json',disassemblies)]:
+                         ('native_mutations.json',mutants),('native_legacy_mutations.json',legacy_mutants),
+                         ('disassemblies.json',disassemblies)]:
         (results/filename).write_text(json.dumps(obj,indent=2)+'\n')
     print(json.dumps(summary,indent=2))
 

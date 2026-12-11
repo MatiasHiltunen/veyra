@@ -1,0 +1,400 @@
+{
+  "format": "veyra-r12-application-cache-purge-1",
+  "started_at_utc": "2026-12-11T15:02:39.563244+00:00",
+  "reason": "Correct the preserved protocol1 application bytecode-cache setup confound before both protocol2 runs.",
+  "roots": [
+    {
+      "source_root": "/workspace/scratch/dda1332b12b8/veyra_r11_cost_reference",
+      "generated_files": [
+        {
+          "path": "cost_baseline/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 260,
+          "sha256": "af7cb25c5d4c1dcf0115cb3542ffe8200d06b60dd4b766e72cbdfbcd3ef36870"
+        },
+        {
+          "path": "cost_baseline/__pycache__/corpus.cpython-312.pyc",
+          "bytes": 14016,
+          "sha256": "66af5471089c2f8aedd853f5d9eecaf53b91ba51f16277c99a3e48cde5e168cc"
+        },
+        {
+          "path": "cost_baseline/__pycache__/runner.cpython-312.pyc",
+          "bytes": 40534,
+          "sha256": "4c6e728c7330eea56eb7c34472a1042a65d74abf8271b1b7005078d8859e119a"
+        },
+        {
+          "path": "cost_baseline/__pycache__/worker.cpython-312.pyc",
+          "bytes": 22852,
+          "sha256": "1ca7547af614ff0de15bbf5a2f9147bc8d8d3928dd147ae073860be8e47dd9cf"
+        }
+      ],
+      "remaining_application_pyc_count": 0
+    },
+    {
+      "source_root": "/workspace/scratch/dda1332b12b8/veyra",
+      "generated_files": [
+        {
+          "path": "boot/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 225,
+          "sha256": "082b83c8e5ed9ebdab6254001fd1fc74eea9f205879083eccef793c255be0be0"
+        },
+        {
+          "path": "boot/__pycache__/admission.cpython-312.pyc",
+          "bytes": 3897,
+          "sha256": "1c0711d279cc266f98287aec3f4f7bba0478a9b2fdb77c3dcddb9db44f179139"
+        },
+        {
+          "path": "boot/__pycache__/checker.cpython-312.pyc",
+          "bytes": 36438,
+          "sha256": "0f3505423e243b6895de9966521fda09514b4497332d3c81e4d549781325b3fc"
+        },
+        {
+          "path": "boot/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 26160,
+          "sha256": "22865d0a4dcbfddaf86eacefff5bdaa9e6ede7dc6542efc2a5ab8ca6120d93d4"
+        },
+        {
+          "path": "boot/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 5245,
+          "sha256": "ddabf0f44cf3e7415ade2a066859463c23ea1bd4499216061f6441b6b562cf49"
+        },
+        {
+          "path": "boot/__pycache__/run_qemu.cpython-312.pyc",
+          "bytes": 23425,
+          "sha256": "53273ad4f60b5a44a273cdb01c667ea9a854ec086b067a7d8a38cd839cf1f99a"
+        },
+        {
+          "path": "call_module/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 230,
+          "sha256": "365abe59691eea15112ca325c71a22086a678e59a7de32034e73a4f9dcf459be"
+        },
+        {
+          "path": "call_module/__pycache__/admission.cpython-312.pyc",
+          "bytes": 3920,
+          "sha256": "65f255c6054592cf0c382468fbfd3ee96a80212fe44f27fe9d049fb68e76daca"
+        },
+        {
+          "path": "call_module/__pycache__/checker.cpython-312.pyc",
+          "bytes": 30848,
+          "sha256": "cb6becfe996181bcc3ce2e28bb102473bbaaa692625006ba30370042c55f27ca"
+        },
+        {
+          "path": "call_module/__pycache__/demo.cpython-312.pyc",
+          "bytes": 3243,
+          "sha256": "477fc8d601d0831b881d6ab54a228a5306d07e50230a0aff455d4c3087e42a33"
+        },
+        {
+          "path": "call_module/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 29467,
+          "sha256": "57f6ea5f6c5516721b4ab76ae8f6e3136f47a00e85671340ef2c38fd1744725d"
+        },
+        {
+          "path": "call_module/__pycache__/execution.cpython-312.pyc",
+          "bytes": 2751,
+          "sha256": "42cd35c1a9beef65e277acc23f48f202b9eefd96cc890dbdc4050d878c27d108"
+        },
+        {
+          "path": "call_module/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 7260,
+          "sha256": "3177ef5a1de903ec6fe61538133207dcdc0e73c42d7b0aa069b6b5d0479e6565"
+        },
+        {
+          "path": "call_module/__pycache__/tests.cpython-312.pyc",
+          "bytes": 58152,
+          "sha256": "d42c953c6ce309950cf81d917584e3bbb45b8eaa990db4afddd72e67e38504d4"
+        },
+        {
+          "path": "context_boot/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 223,
+          "sha256": "935f88d7fcade2d4868af025d4467dedfcba2ea823ecb81a30a05e2bbe01813c"
+        },
+        {
+          "path": "context_boot/__pycache__/admission.cpython-312.pyc",
+          "bytes": 3531,
+          "sha256": "4cf7005329da58a50d086e0b42ac715bedef5e36faad310b6b1f52eddc1170a2"
+        },
+        {
+          "path": "context_boot/__pycache__/checker.cpython-312.pyc",
+          "bytes": 50259,
+          "sha256": "1ffdd2cf77fe891f35bf6441ad6c193b3385c3721159862a030547113e058aa1"
+        },
+        {
+          "path": "context_boot/__pycache__/demo.cpython-312.pyc",
+          "bytes": 3050,
+          "sha256": "4ee5ba091de116c16f480ed69ac965466e74a816f07fcf5504f05bda71e36678"
+        },
+        {
+          "path": "context_boot/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 30044,
+          "sha256": "69ee3d53d0432d723cdfa489084e1c6cb439d784d7aa75be908bf5fb67ca9352"
+        },
+        {
+          "path": "context_boot/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 4987,
+          "sha256": "b9d3d546caaf699855d03c15492dc2e6dee3d38d351cd2b994ff9004c25a18cd"
+        },
+        {
+          "path": "context_boot/__pycache__/run_qemu.cpython-312.pyc",
+          "bytes": 31773,
+          "sha256": "41781f082afb2ed7518fe280c45fbc436985b37f950877f67b4b556132b6a518"
+        },
+        {
+          "path": "context_boot/__pycache__/tests.cpython-312.pyc",
+          "bytes": 53758,
+          "sha256": "3b3eb9b1f9221e37e79bd60948a344f9f0143660b113ed496dcfa24128dffcb7"
+        },
+        {
+          "path": "cost_baseline/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 241,
+          "sha256": "00b7fd1fe0f5b77136de23f0a57f2afcd5cc3a7ee21e66a0f28d70f01ea8ecba"
+        },
+        {
+          "path": "cost_baseline/__pycache__/comparison.cpython-312.pyc",
+          "bytes": 26109,
+          "sha256": "2bf13803e75d00e3e66d0c5454aee58d17073dd6f1e0de65292175dd128bde14"
+        },
+        {
+          "path": "cost_baseline/__pycache__/comparison_tests.cpython-312.pyc",
+          "bytes": 27768,
+          "sha256": "7f3cd04eda9676ee432755b30b2d532029f9e643078d4acd035c70a7007fbff9"
+        },
+        {
+          "path": "cost_baseline/__pycache__/corpus.cpython-312.pyc",
+          "bytes": 13959,
+          "sha256": "f8a27e66614c6a833572be0d8a0f1fb9ab4f09c9053e024945237d01e6f81680"
+        },
+        {
+          "path": "cost_baseline/__pycache__/runner.cpython-312.pyc",
+          "bytes": 40530,
+          "sha256": "88f0219d415a0fc79cbc118bebe0954270afbd7f874e01f06978854e4886f85b"
+        },
+        {
+          "path": "cost_baseline/__pycache__/worker.cpython-312.pyc",
+          "bytes": 22833,
+          "sha256": "ba8a39db205c025f730a00cccc3ec46f0536caf36883fa79ab7f77148695303f"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 228,
+          "sha256": "f6c547d57638f0fe7b0819acb9c650ea17b30760cf5e4b7fb83dcef7f99c783b"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/admission.cpython-312.pyc",
+          "bytes": 3541,
+          "sha256": "5060a60b26f496166f94df963a68d1a3eef68846befe6e6e83da17e112ca263e"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/checker.cpython-312.pyc",
+          "bytes": 100067,
+          "sha256": "d0698f0015afb29138f91ad5ed8757143de14d1908adb8a560789f6f181f1e83"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/demo.cpython-312.pyc",
+          "bytes": 3065,
+          "sha256": "bc1f32c5930cb109539785453cebdd9e54fff5099a9df6a0bd33174d29dfb400"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 54322,
+          "sha256": "d7b4637992aac657e6a457d705d2f9faf441bc4ccd34a59e3680909db4a1c4d3"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/model.cpython-312.pyc",
+          "bytes": 51936,
+          "sha256": "d0d5e11183c72bb35c841dbbb6dca4fa535a51715ee26f6393705c791c933896"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 7184,
+          "sha256": "dbb689997b2bc6a7ee0a1b2b2a08980838362d76336cdc16c48576c4174dc03b"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/run_qemu.cpython-312.pyc",
+          "bytes": 60845,
+          "sha256": "a89977d55f7f0dae53c19072a96c52770ba69d298a323d8d4e9300d1f6beffa5"
+        },
+        {
+          "path": "dispatch_boot/__pycache__/tests.cpython-312.pyc",
+          "bytes": 57033,
+          "sha256": "e16615a00639264668f6de0f295b510ff1eff24e561916a7ed919a703c666d68"
+        },
+        {
+          "path": "irq_boot/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 229,
+          "sha256": "06473f417ae12f2cd843a9d82556d61b5267bcd1203fb56111a376645b57bf5c"
+        },
+        {
+          "path": "irq_boot/__pycache__/admission.cpython-312.pyc",
+          "bytes": 3508,
+          "sha256": "1f90cfa8b8ff318c9122413a96b3f0748eb933953590f11f56e525ed8d39e6f0"
+        },
+        {
+          "path": "irq_boot/__pycache__/checker.cpython-312.pyc",
+          "bytes": 85965,
+          "sha256": "43c4e875920fe0f8f5db9c40b3fbd7df4143c16f6b100b50bc368f88748e5509"
+        },
+        {
+          "path": "irq_boot/__pycache__/demo.cpython-312.pyc",
+          "bytes": 3037,
+          "sha256": "935bcc7631ee533190fb69d3dab587ed896467ffa0c5b0b0b590ff0d8fdafbe6"
+        },
+        {
+          "path": "irq_boot/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 43016,
+          "sha256": "26cc49ab412acc9867f99d064db4bb701530d2be2382284b911e95c490d9bd66"
+        },
+        {
+          "path": "irq_boot/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 6357,
+          "sha256": "d36c354afc4eb6fc7e5a096e8f097a20eac892fe91fe0c7a5a1d25df633d28c2"
+        },
+        {
+          "path": "irq_boot/__pycache__/run_qemu.cpython-312.pyc",
+          "bytes": 46917,
+          "sha256": "640ddc9a6bbbbd15b1845b94ccb71355dd0ed2ca4a8e1e757fb50c6480d98a02"
+        },
+        {
+          "path": "irq_boot/__pycache__/tests.cpython-312.pyc",
+          "bytes": 73515,
+          "sha256": "77d6c9228f58f474b905899d7bfc5f1110f002f40508184e3a88be6e2a31792d"
+        },
+        {
+          "path": "mmu_boot/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 235,
+          "sha256": "8f72e47044b76f279a98e73933481de40703bb185a98e6d1f6e90e573169fff6"
+        },
+        {
+          "path": "mmu_boot/__pycache__/admission.cpython-312.pyc",
+          "bytes": 4152,
+          "sha256": "4cd247cf0ae7fd0ec1f59777b5d857575bb25118f025c26d6c765b8ee84d1737"
+        },
+        {
+          "path": "mmu_boot/__pycache__/checker.cpython-312.pyc",
+          "bytes": 50646,
+          "sha256": "102deb53d4f68ae2726211fbbbf92569021e0ed1350ad59f95b73981f1aea807"
+        },
+        {
+          "path": "mmu_boot/__pycache__/demo.cpython-312.pyc",
+          "bytes": 3785,
+          "sha256": "08ba61491dd28247999bfd63b4c37b5af3f867f302a8f62c889f86e5371dba17"
+        },
+        {
+          "path": "mmu_boot/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 29886,
+          "sha256": "1222e6158e83a9a4514a02c5fe054eae9345c9567a1be0a9ee0b33a5bb0a6bcb"
+        },
+        {
+          "path": "mmu_boot/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 8650,
+          "sha256": "a98931f521066c57cca6562bfa522011381dc53561590be9f9014607c34ccadf"
+        },
+        {
+          "path": "mmu_boot/__pycache__/run_qemu.cpython-312.pyc",
+          "bytes": 36546,
+          "sha256": "86511edacf3156e36ea8f2131b726a320fd719db07a3097d0310101d0d42baf2"
+        },
+        {
+          "path": "mmu_boot/__pycache__/tests.cpython-312.pyc",
+          "bytes": 78204,
+          "sha256": "3b94918d674c4d40c7a3cac8869548382a1da6d3a33c52541ea45da1a10e7555"
+        },
+        {
+          "path": "native_owner/__pycache__/admission.cpython-312.pyc",
+          "bytes": 4556,
+          "sha256": "e13f68fa4df3ea7724dc9e724a294d857871874f843e57382a88e2ef4de3aac0"
+        },
+        {
+          "path": "native_owner/__pycache__/body_preservation.cpython-312.pyc",
+          "bytes": 54896,
+          "sha256": "2d07dfb33943e6bc4fee9fe2a191d10fce55166c2cccc4aec43979f56a110b88"
+        },
+        {
+          "path": "native_owner/__pycache__/body_preservation_tests.cpython-312.pyc",
+          "bytes": 59009,
+          "sha256": "298d036ab990ca8d4e53e37a83e8e82b5d05bd1b430c421c3834e6a4542daa05"
+        },
+        {
+          "path": "native_owner/__pycache__/checker.cpython-312.pyc",
+          "bytes": 29946,
+          "sha256": "ad5613d0857783fab0d11d2042366b600653cde411278ea6f68f30870d4da85c"
+        },
+        {
+          "path": "native_owner/__pycache__/cleanup_preservation.cpython-312.pyc",
+          "bytes": 44851,
+          "sha256": "998ffc7b74d29b69576792b7c68037a97dffd3da85c43e795603bb0a1a318dfc"
+        },
+        {
+          "path": "native_owner/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 36320,
+          "sha256": "5014f9f3732fbbbfe1a5b8d2bb0cf1411f3b1b0834c661f9910f3b670aec1cd4"
+        },
+        {
+          "path": "native_owner/__pycache__/execution.cpython-312.pyc",
+          "bytes": 30349,
+          "sha256": "b20a62b37c11407093012daa82dfa7e43964bb95950d5250cad88fa6d0351d3a"
+        },
+        {
+          "path": "native_owner/__pycache__/native_flow.cpython-312.pyc",
+          "bytes": 67729,
+          "sha256": "c576bba4a5bcdc7688f16efd452648a11201f688040da3a56d911c9163fb1163"
+        },
+        {
+          "path": "native_owner/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 14287,
+          "sha256": "9514420ff94ee865a3f7388a238cf9fc209afcd686a8d4c29fee45035b317154"
+        },
+        {
+          "path": "spike/__pycache__/checker.cpython-312.pyc",
+          "bytes": 66035,
+          "sha256": "f872d6c34a7ea096f12b545864d77368ee1a872935303e1c8c9a1a45390cab3a"
+        },
+        {
+          "path": "spike/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 45955,
+          "sha256": "f28bb05c7831fdffe33a239f2eabb964a49cfdc63a621315f35abf991c5690bb"
+        },
+        {
+          "path": "user_boot/__pycache__/__init__.cpython-312.pyc",
+          "bytes": 245,
+          "sha256": "d91531579703b9334e0183ef386963e251f95b50e030e21e37db56d1b224df60"
+        },
+        {
+          "path": "user_boot/__pycache__/admission.cpython-312.pyc",
+          "bytes": 3514,
+          "sha256": "0ad784979c862f1c2365292172561fdf167f90922024637af795033d99665467"
+        },
+        {
+          "path": "user_boot/__pycache__/checker.cpython-312.pyc",
+          "bytes": 76591,
+          "sha256": "2c31defe70ac6870bfb3155b2aca608e3d893de6962b2fd3c8575488587e51c2"
+        },
+        {
+          "path": "user_boot/__pycache__/demo.cpython-312.pyc",
+          "bytes": 3045,
+          "sha256": "0ed253f8accc70451fdeeee9e66cf6272d2b1723d9b35d1a1ff7dfc18b5d8ed3"
+        },
+        {
+          "path": "user_boot/__pycache__/emitter.cpython-312.pyc",
+          "bytes": 39337,
+          "sha256": "837594f9988f0fa262c52379e01f515779cf0266ce1801f9e55d7b505ee8fadb"
+        },
+        {
+          "path": "user_boot/__pycache__/oracle.cpython-312.pyc",
+          "bytes": 6289,
+          "sha256": "a75cc4fb9d456355f3260fc3b01263ef4c2d5b8c141d2ea9595c7669847e9d74"
+        },
+        {
+          "path": "user_boot/__pycache__/run_qemu.cpython-312.pyc",
+          "bytes": 37044,
+          "sha256": "56244159bca9b836212f5298d2c7c9298168cb3df6e852c03bf9ea417f42314c"
+        },
+        {
+          "path": "user_boot/__pycache__/tests.cpython-312.pyc",
+          "bytes": 61821,
+          "sha256": "26760389946bf29684cd823ce65d8f012ae29d0953506545b6fc53b144330c10"
+        }
+      ],
+      "remaining_application_pyc_count": 0
+    }
+  ],
+  "finished_at_utc": "2026-12-11T15:02:39.595480+00:00"
+}

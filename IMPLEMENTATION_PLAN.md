@@ -254,6 +254,30 @@ a three-case smoke to the earlier 20 layers. No timing threshold is enforced.
 The full baseline remains a separate explicit command, with the corpus,
 protocol, raw tuple distributions and measurement limitations preserved.
 
+## R12 — compact scalar fixup metadata
+
+R12 introduces scalar manifest 2 with a closed ten-kind table, a sorted symbol
+pool and six-field patch records. The independent checker derives the required
+sites from actual instructions and table cells, then checks every compact
+record directly. It does not import the emitter's serializer or expand the
+proposals into the previous verbose representation. Manifest 1 remains an
+explicit compatibility option with exact historical fixture output.
+
+The representation changes neither source syntax nor generated ELF bytes.
+Internal typed emission fixups, final placement, mandatory complete-image
+checking and independently pinned interfaces remain in place. The focused
+gates cover all ten kinds, exact legacy/default equivalence, 340 paired
+semantic mutations, type/canonicality failures and page-boundary placement.
+The integration runner compares both representations before native execution.
+
+The [R12 report](reports/R12_EXECUTION_REPORT.md) records the paired cost and
+full validation gates. The frozen R11 corpus, worker and measurement protocol
+remain unchanged. The comparison retains every observation and checks equal
+native bytes and derived verdicts. Its application bytecode-cache controller
+requires empty pre/post inventories; earlier pairs and the reasons for their
+replacement remain separately recorded. This measures the implemented Python
+build/check pipeline, not generated native runtime or matched Rust/Clang cost.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -271,12 +295,14 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 6c — complete | One controlled physical timer IRQ on one CPU | R9 actual GIC/timer entry, decoded acknowledgement/source-disable/EOI and dual-record restoration, mutation controls and full CI | Maintain the fixed interrupt boundary and emulator premises as a regression gate |
 | 6d — complete | Two-task dispatch on one CPU | R10 decoded intermediate authority transfers, four saved records, finite model, two actual IRQ cycles and checked restores | Maintain the fixed schedule, shared address space and emulator premises as a regression gate |
 | 7a — complete | Establish reproducible build/check/size/memory observations for the implemented closed slices | R11 frozen 19-case/152-sample baseline, raw distributions, fresh full-image admission and an integrity-tested harness | Keep native runtime and broad C09 claims unmeasured |
-| 7b — next | Compact redundant scalar fixup metadata under a versioned schema | Preserve native bytes and all independent fixup/placement obligations; mutation/equivalence gates and unchanged-corpus paired cost observations | Retain current schema if safety/correspondence or measured tradeoffs do not justify the change |
-| 7c — pending | Evaluate native runtime and matched-workload cost hypotheses | Frozen comparator algorithms/contracts, target execution, build/size/RSS tuples and authoring evidence | Improve local recipes or narrow workloads while preserving the compilation constraint |
+| 7b — complete | Compact redundant scalar fixup metadata under a versioned schema | R12 exact legacy/default bytes and derived verdicts, 340 paired semantic mutations, 19-case/304-observation final cost pair and full 24-layer gate | Retain v1 compatibility and full checking; keep observed time/RSS regressions visible |
+| 7c — next | Evaluate native runtime and matched-workload cost hypotheses | Frozen comparator algorithms/contracts, target execution, build/size/RSS tuples and authoring evidence | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 7a is complete for the implemented closed slices; it does not complete
-the RFC's compiler/runtime cost hypothesis. Step 7b addresses the concrete
-fixup-metadata pressure revealed by that baseline. Keep complete-image
+Steps 7a and 7b are complete for the implemented closed slices; they do not
+complete the RFC's compiler/runtime cost hypothesis. R12 addresses the concrete
+fixup-metadata pressure revealed by R11. Step 7c must first freeze matched
+reference kernels, their exact arithmetic/failure/stack contracts and the
+execution platform before collecting native-runtime observations. Keep complete-image
 validation mandatory and preserve every configuration's complete result tuple.
 Do not silently remove obligations, relabel diagnostic metadata as a minimal
 certificate or change workloads after observing a result. QEMU functional
@@ -286,7 +312,7 @@ After that baseline, extending native dispatch to live owner-bearing frames,
 alternative scheduling, migration, four-CPU rendezvous or dynamic root
 retirement requires separately closed contracts and evidence. General
 closures, arbitrary owner containers, concurrent DMA, hostile-device
-confinement, reusable certificates and optimizing IR remain outside R10.
+confinement, reusable certificates and optimizing IR remain outside R12.
 New dependencies or broader native recipes need an explicit contract and a
 failing test that the change addresses.
 

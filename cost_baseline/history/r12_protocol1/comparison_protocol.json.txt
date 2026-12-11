@@ -1,0 +1,20 @@
+{
+  "format": "veyra-cost-comparison-protocol-1",
+  "before_commit": "8e01b18a560a54a5e569874b262226166419e864",
+  "cost_protocol_sha256": "511ccbef128e41d3c9b31830d38b019db4e1b5682ccb36383c3b17a33e534d16",
+  "corpus_sha256": "b255e9cf599a7052efddc3d4edb1a0f24312be8d0cc75ce78105b0217c88fd98",
+  "mode": "baseline",
+  "runs": 2,
+  "run_order": ["before", "after"],
+  "samples_per_run": 152,
+  "case_count": 19,
+  "scalar_case_count": 10,
+  "warmup_rounds": 1,
+  "measurement_rounds": 7,
+  "before_scalar_format": "veyra-scalar-spike-1",
+  "after_scalar_format": "veyra-scalar-spike-2",
+  "required_identical_artifacts": ["elf_sha256", "verdict_sha256"],
+  "scalar_manifest_changes_allowed": ["format", "fixups"],
+  "timing_thresholds": null,
+  "native_runtime_measured": false
+}

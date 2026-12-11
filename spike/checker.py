@@ -234,7 +234,9 @@ def _bank(bank: Any) -> tuple[list[int], list[int]]:
 def _verify(elf: bytes, manifest: dict) -> dict:
     image = parse_elf(elf)
     need(type(manifest) is dict, "manifest is not an object")
-    need(manifest.get("format") == "veyra-scalar-spike-1", "unknown manifest profile")
+    profile = manifest.get("format")
+    need(type(profile) is str and profile in ("veyra-scalar-spike-1", "veyra-scalar-spike-2"),
+         "unknown manifest profile")
     need(len(image.segments) == 2, "scalar profile requires exactly two segments")
     ro, textseg = image.segments
     need((ro.offset, ro.vaddr, ro.flags) == (0, 0, 4) and 176 <= ro.filesz <= PAGE,
@@ -508,7 +510,10 @@ def _verify(elf: bytes, manifest: dict) -> dict:
     for cell, (_, _, target) in cell_info.items():
         native_sites[cell] = {"kind": "rel32", "value": target - cell, "target_rva": target,
                              "target": "function:" + fn_by_start[target]["name"], "pair": None}
-    _check_fixups(manifest.get("fixups"), native_sites, bypc, image)
+    if profile == "veyra-scalar-spike-1":
+        _check_fixups(manifest.get("fixups"), native_sites, bypc, image)
+    else:
+        _check_compact_fixups(manifest.get("fixups"), native_sites, bypc, image)
     return {"accepted": True, "reasons": [], "entry": image.entry,
             "functions": derived, "tables": len(tables), "instructions": len(allcode),
             "calls": len(recognized_calls), "image_bytes": len(elf),
@@ -556,6 +561,103 @@ def _check_fixups(fixups: Any, sites: dict, bypc: dict, image: Image) -> None:
              "fixup file/text coordinate disagreement")
         seen.add(pc)
     need(seen == set(sites), "fixup list does not cover every admitted patch site")
+
+
+# Manifest-2's closed schema is defined in FORMAT.md. These definitions belong
+# to the checker, independently of the emitter's encoder/packing implementation.
+# Each tuple is kind, field mask, signed, scale, minimum, maximum, section.
+_COMPACT_KINDS = (
+    ("frame_F_lo16", 0x001fffe0, False, 1, 0, 65535, "text"),
+    ("frame_F_hi16", 0x001fffe0, False, 1, 0, 65535, "text"),
+    ("headroom_E_lo16", 0x001fffe0, False, 1, 0, 65535, "text"),
+    ("headroom_E_hi16", 0x001fffe0, False, 1, 0, 65535, "text"),
+    ("branch_cond19", 0x00ffffe0, True, 4, -(1 << 20), (1 << 20) - 4, "text"),
+    ("branch26", 0x03ffffff, True, 4, -(1 << 27), (1 << 27) - 4, "text"),
+    ("call26", 0x03ffffff, True, 4, -(1 << 27), (1 << 27) - 4, "text"),
+    ("adrp21", 0x60ffffe0, True, 4096, -(1 << 32), (1 << 32) - 4096, "text"),
+    ("add_lo12", 0x003ffc00, False, 1, 0, 4095, "text"),
+    ("rel32", 0xffffffff, True, 1, -(1 << 31), (1 << 31) - 1, "ro"),
+)
+
+
+def _check_compact_fixups(fixups: Any, sites: dict, bypc: dict, image: Image) -> None:
+    """Check compact proposals directly against independently decoded sites.
+
+    No verbose proposal list is reconstructed and no emitter helper is used.
+    Strict ordering plus equal cardinality and membership establish exact site
+    coverage. Schema constants cannot be overridden by candidate metadata.
+    """
+    need(type(fixups) is dict and set(fixups) == {"format", "symbols", "records"},
+         "compact fixup object has missing or extra fields")
+    need(type(fixups["format"]) is str and fixups["format"] == "veyra-scalar-fixups-2",
+         "unknown compact fixup schema")
+    symbols, records = fixups["symbols"], fixups["records"]
+    need(type(records) is list and len(records) == len(sites),
+         "compact fixup records do not cover every admitted patch site")
+    need(type(symbols) is list and 0 < len(symbols) <= 2 * len(sites)
+         and all(type(s) is str and s for s in symbols), "invalid compact symbol pool")
+    need(symbols == sorted(set(symbols)), "compact symbols must be sorted and unique")
+    used_symbols: set[int] = set()
+    previous = -1
+    for row in records:
+        need(type(row) is list and len(row) == 6, "compact fixup record must have six fields")
+        pc = integer(row[0], "compact fixup site")
+        need(pc > previous and pc % 4 == 0 and pc in sites,
+             "compact sites must be increasing, unique, aligned and recognized")
+        previous = pc
+        kind_id = integer(row[1], "compact fixup kind", 0, len(_COMPACT_KINDS) - 1)
+        target_id = integer(row[2], "compact target symbol", 0, len(symbols) - 1)
+        kind, mask, signed, scale, minimum, maximum, section = _COMPACT_KINDS[kind_id]
+        site = sites[pc]
+        need(kind == site["kind"], "compact fixup kind disagrees with decoded native site")
+        value = row[5]
+        need(type(value) is int and minimum <= value <= maximum and value % scale == 0,
+             "compact fixup value is not representable by its kind")
+        need(value == site["value"], "compact fixup value disagrees with decoded final bytes")
+        need(symbols[target_id] == site["target"], "compact symbolic target identity mismatch")
+        used_symbols.add(target_id)
+        if site["pair"] is None:
+            need(row[4] is None, "compact unpaired site has a pair identity")
+        else:
+            pair_id = integer(row[4], "compact pair symbol", 0, len(symbols) - 1)
+            need(symbols[pair_id] == site["pair"], "compact producer/consumer pair mismatch")
+            used_symbols.add(pair_id)
+        if site.get("target_rva") is not None:
+            target = integer(row[3], "compact target RVA")
+            need(target == site["target_rva"], "compact target does not resolve to actual native address")
+        else:
+            need(row[3] is None, "compact frame field must not claim a target RVA")
+
+        # Section and offset are fixed by kind and site, rather than duplicated
+        # in every row. The validated ELF map and instruction partition supply
+        # their extent/permission obligation. Recheck the actual encoded field
+        # against the schema mask without trusting a candidate mask or domain.
+        offset = pc - (PAGE if section == "text" else 0)
+        need(offset >= 0 and (section == "ro" or pc in bypc),
+             "compact fixup has an invalid section-relative coordinate")
+        # Text words were already read from the validated RX span by the
+        # decoder. Reuse that exact word instead of copying four bytes again.
+        word = (bypc[pc].word if section == "text"
+                else struct.unpack("<I", image.at(pc, 4, 4))[0])
+        if kind_id <= 3:
+            field = value << 5
+        elif kind_id == 4:
+            field = ((value // 4) & 0x7ffff) << 5
+        elif kind_id in (5, 6):
+            field = (value // 4) & 0x3ffffff
+        elif kind_id == 7:
+            pages = (value // 4096) & 0x1fffff
+            field = ((pages & 3) << 29) | ((pages >> 2) << 5)
+        elif kind_id == 8:
+            field = value << 10
+        else:
+            field = value & 0xffffffff
+        need(field & ~mask == 0 and word & mask == field,
+             "compact fixed field disagrees with its closed opcode mask")
+        # `signed` is a schema property; negative values are admitted only by
+        # the corresponding signed range, never by a supplied truthy flag.
+        need(signed or value >= 0, "negative value in an unsigned compact field")
+    need(used_symbols == set(range(len(symbols))), "compact symbol pool contains unused entries")
 
 
 def verify_image(elf: bytes, manifest: dict) -> dict:

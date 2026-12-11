@@ -1,0 +1,61 @@
+{
+  "format": "veyra-cost-comparison-protocol-2",
+  "before_commit": "8e01b18a560a54a5e569874b262226166419e864",
+  "cost_protocol_sha256": "511ccbef128e41d3c9b31830d38b019db4e1b5682ccb36383c3b17a33e534d16",
+  "corpus_sha256": "b255e9cf599a7052efddc3d4edb1a0f24312be8d0cc75ce78105b0217c88fd98",
+  "mode": "baseline",
+  "runs": 2,
+  "run_order": [
+    "before",
+    "after"
+  ],
+  "samples_per_run": 152,
+  "case_count": 19,
+  "scalar_case_count": 10,
+  "warmup_rounds": 1,
+  "measurement_rounds": 7,
+  "before_scalar_format": "veyra-scalar-spike-1",
+  "after_scalar_format": "veyra-scalar-spike-2",
+  "required_identical_artifacts": [
+    "elf_sha256",
+    "verdict_sha256"
+  ],
+  "scalar_manifest_changes_allowed": [
+    "format",
+    "fixups"
+  ],
+  "timing_thresholds": null,
+  "native_runtime_measured": false,
+  "application_bytecode_policy": {
+    "format": "veyra-application-bytecode-policy-1",
+    "source_dirs": [
+      "cost_baseline",
+      "spike",
+      "native_owner",
+      "call_module",
+      "boot",
+      "mmu_boot",
+      "context_boot",
+      "user_boot",
+      "irq_boot",
+      "dispatch_boot"
+    ],
+    "file_suffix": ".pyc",
+    "excluded_path_components": [
+      "results"
+    ],
+    "required_before": "empty",
+    "required_after": "empty",
+    "wrapper_dont_write_bytecode": true,
+    "runner_flag": "-B",
+    "runner_environment": {
+      "PYTHONHASHSEED": "0",
+      "PYTHONOPTIMIZE": "0",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "LC_ALL": "C.UTF-8"
+    },
+    "worker_command": "unchanged frozen R11 protocol 2",
+    "filesystem_cache_flushed": false,
+    "stdlib_bytecode_cache_controlled": false
+  }
+}

@@ -9,7 +9,21 @@ restoration, controlled timer interrupts and two-task dispatch for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R11 milestone](reports/R11_EXECUTION_REPORT.md) adds a reproducible
+The current [R12 milestone](reports/R12_EXECUTION_REPORT.md) adds compact scalar
+fixup metadata. Manifest 2 uses a closed kind table, interned target/pair names
+and six-field records. The independent checker validates every record against
+decoded native sites without expanding verbose proposals or importing the
+emitter's packer. Manifest 1 remains supported; both representations preserve
+the exact generated ELF and derived native contracts. The
+[comparison protocol](cost_baseline/COMPARISON_PROTOCOL.md) pairs fresh R11/R12
+cost runs on the unchanged corpus. The [complete measured pair](reports/R12_COST_COMPARISON.json)
+retains all 304 observations. In the largest scalar case, metadata excluding
+designated diagnostics falls from 1,752,189 to 236,717 bytes; native code is
+identical. Timing tradeoffs and the preserved measurement corrections are
+reported separately. GitHub Actions requires all twenty-four
+correctness/evidence layers.
+
+The [R11 milestone](reports/R11_EXECUTION_REPORT.md) adds a reproducible
 cost baseline for 19 frozen compiler/checker cases. Each sample starts a fresh
 Python process, builds imported sources afresh, writes and reads back the image,
 and performs complete production checking with a pinned interface. Emission,
@@ -17,7 +31,7 @@ verification, metadata, native size and observed process RSS stay paired. This
 measures the implemented Python pipeline; it is not native runtime evidence or
 a Rust/Clang comparison. The [protocol](cost_baseline/PROTOCOL.md) separates
 the seven-round baseline from CI's three-case smoke and imposes no timing
-threshold. GitHub Actions requires all twenty-two correctness/evidence layers.
+threshold. These earlier gates remain mandatory.
 
 The [R10 milestone](reports/R10_EXECUTION_REPORT.md) runs two tasks on
 one CPU through the closed schedule A fresh, B fresh, A resume, B resume.
@@ -132,7 +146,7 @@ checks that tests did not alter inputs or the QEMU executable. A supplied build
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The twenty-two-layer runner can also be called directly as
+the hash-pinned JAR. The twenty-four-layer runner can also be called directly as
 `run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
@@ -163,7 +177,9 @@ python context_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python user_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python irq_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python dispatch_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
+python spike/fixup_tests.py
 python -m cost_baseline.tests
+python -m cost_baseline.comparison_tests
 python -m cost_baseline.runner --mode baseline --out .ci-artifacts/cost-baseline
 python -m cost_baseline.runner --validate --mode baseline --out .ci-artifacts/cost-baseline
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
@@ -177,6 +193,12 @@ Use a new output directory for each run. CI runs only the fixed three-case
 smoke plus harness integrity tests; an ordinary CI pass is not a full timing
 baseline. The full baseline's compiled artifacts are still independently
 checked, and earlier native-execution tests remain separate requirements.
+
+Scalar emission now defaults to manifest 2. Use `manifest_version=1` in
+`spike.emitter.compile_source` or `--manifest-version 1` on its CLI for exact
+historical metadata. The [format contract](spike/FORMAT.md) fixes both schemas.
+The paired-cost command and original-checkout validation requirements are in
+[COMPARISON_PROTOCOL.md](cost_baseline/COMPARISON_PROTOCOL.md).
 
 Gemini's `adversarial_cases.py` is unchanged. Its original UNEXECUTED header is
 retained to preserve authorship; locally executed before/after records are

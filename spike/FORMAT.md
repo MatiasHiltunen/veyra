@@ -1,4 +1,4 @@
-# Scalar streaming spike format, version 1
+# Scalar streaming spike: source version 1, manifest versions 1 and 2
 
 This contract is shared by separately implemented emitter and checker. The checker
 must not import or read the emitter encoder. This is a tiny experimental language,
@@ -123,8 +123,14 @@ Page-aligned common load bias preserves relative calls and table addressing.
 
 ## Python API and untrusted manifest
 
-`compile_source(text: str) -> Artifact` with `.elf: bytes`, `.manifest: dict`,
-`.stats: dict`. Manifest JSON has `format="veyra-scalar-spike-1"`, `entry`,
+`compile_source(text: str, *, manifest_version: int = 2) -> Artifact` with
+`.elf: bytes`, `.manifest: dict`, `.stats: dict`. Version 2 is the default;
+`manifest_version=1` retains the historical verbose manifest. Only the exact
+integers 1 and 2 are accepted. Source syntax and native bytes are unchanged.
+The CLI accepts `--manifest-version 1|2` with the same default.
+
+Manifest JSON has `format="veyra-scalar-spike-1"` or
+`format="veyra-scalar-spike-2"`, `entry`,
 `text_rva=4096`, `text_size`, `ro_size`, `functions`, `tables`, `fixups`, `stats`.
 Functions are a list, each:
 `{name,start,end,body_start,overflow,epilogue,stack_abort,bank,K,B,F,E,locals,carries,calls,operations}`.
@@ -137,7 +143,7 @@ Tables list `{name,start,count,B,targets,cells}`; cells are RVAs.
 Every metadata fact is attacker-editable; this is neither authenticity nor a
 complete semantic-preservation certificate.
 
-Typed fixups list `{kind,section,offset,site_rva,target,target_rva,mask,signed,
+Version 1 typed fixups list `{kind,section,offset,site_rva,target,target_rva,mask,signed,
 scale,min,max,pair,value}`. `offset` is text-relative or ro-relative (ro origin0).
 Kinds: `frame_F_lo16`, `frame_F_hi16`, `headroom_E_lo16`, `headroom_E_hi16`,
 `branch_cond19`, `branch26`, `call26`, `adrp21`, `add_lo12`, `rel32`.
@@ -147,6 +153,65 @@ Branch values are byte displacements, scale4, signed; ADRP value is page delta,
 scale4096, signed. F/E chunks are unsigned, scale1; paired identity groups
 both fields. add_lo12 is unsigned0..4095. rel32 is signed byte displacement.
 Masks may never overlap and opcode/register bits cannot change after commitment.
+
+### Manifest 2 compact fixups
+
+Only the manifest format and the representation of `fixups` change. Manifest 2
+uses exactly this object (no extra keys):
+
+```text
+{
+  "format": "veyra-scalar-fixups-2",
+  "symbols": [sorted, unique, nonempty strings],
+  "records": [[site_rva, kind_id, target_symbol, target_rva, pair_symbol, value], ...]
+}
+```
+
+`target_symbol` and non-null `pair_symbol` are zero-based indices into `symbols`.
+Every symbol must be referenced; the pool cannot contain unused entries. Records
+must be lists of exactly six fields, strictly increasing by `site_rva`, with
+complete coverage of the independently reconstructed patch sites. Integers must
+have exact integer type: booleans, floating-point values and numeric strings
+are rejected. `target_rva` is null only for frame/headroom chunks. `pair_symbol`
+is null only for branches, direct calls and rel32 cells. Other numeric fields
+cannot be null. The checker compares target identities, values and pairing
+identities to facts independently derived from the exact native image.
+
+The following kind table is closed and versioned. Masks, signedness, scale,
+range and section are constants of the kind, not candidate-supplied overrides.
+Offsets are `site_rva - 4096` in text or `site_rva` in the read-only segment.
+
+| ID | Kind | Mask | Signed | Scale | Inclusive value range | Section |
+| ---: | --- | --- | --- | ---: | --- | --- |
+| 0 | frame_F_lo16 | 0x001fffe0 | no | 1 | 0..65535 | text |
+| 1 | frame_F_hi16 | 0x001fffe0 | no | 1 | 0..65535 | text |
+| 2 | headroom_E_lo16 | 0x001fffe0 | no | 1 | 0..65535 | text |
+| 3 | headroom_E_hi16 | 0x001fffe0 | no | 1 | 0..65535 | text |
+| 4 | branch_cond19 | 0x00ffffe0 | yes | 4 | -2^20..2^20-4 | text |
+| 5 | branch26 | 0x03ffffff | yes | 4 | -2^27..2^27-4 | text |
+| 6 | call26 | 0x03ffffff | yes | 4 | -2^27..2^27-4 | text |
+| 7 | adrp21 | 0x60ffffe0 | yes | 4096 | -2^32..2^32-4096 | text |
+| 8 | add_lo12 | 0x003ffc00 | no | 1 | 0..4095 | text |
+| 9 | rel32 | 0xffffffff | yes | 1 | -2^31..2^31-1 | ro |
+
+The checker validates compact records directly against its decoded site map,
+without rebuilding verbose dictionaries or importing the emitter's packer.
+It also checks each encoded field under the fixed mask against the final word.
+The ELF load map and decoded instruction/table partitions still establish all
+extent, permission, alignment and same-cell address obligations. A complete
+image check remains mandatory; compact metadata grants no cached acceptance.
+
+Version 1 remains accepted by its existing path, including its legacy ordering
+rules. Version 1 with a compact object, or version 2 with a verbose list, is
+rejected. Equivalence means identical native acceptance and derived contracts
+for corresponding canonical manifests; it does not promise that version 2
+accepts all noncanonical legacy metadata spellings.
+
+The emitter still retains typed patch records while resolving fixed-width
+fields. Compact serialization happens during disclosed finalization, after
+resolution, and reads only those records. It never rereads source bodies or
+changes native instruction selection. This initial change reduces serialized
+metadata; it does not claim a compact internal patch representation.
 
 Stats instrument source lines yielded once, statement count, per-line visit
 counts, tokens consumed, bytes committed, patch writes, largest transient source

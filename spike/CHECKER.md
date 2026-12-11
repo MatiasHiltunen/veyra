@@ -84,6 +84,20 @@ the emitter's historical promise that a committed opcode was never rewritten.
 That promise belongs to emission instrumentation and, eventually, a construction
 proof. Likewise, an attacker-editable manifest is not an authenticity root.
 
+The checker accepts historical manifest 1 and compact manifest 2. Version 2
+interns target/pair names and stores six-field records; its fixed kind table
+supplies masks, domains, sections and coordinate rules. Every variable field is
+checked directly against the same independently decoded native-site map, with
+strict integer types, sorted/unique sites, exact coverage and no unused symbols.
+It additionally compares the masked final word with the admitted field value.
+No emitter packer or shared encoding table is imported, and no expanded verbose
+proposal list is needed. See [FORMAT.md](FORMAT.md) for the frozen schema.
+
+The two representations have identical derived verdicts for corresponding
+canonical artifacts. Version 2 deliberately rejects noncanonical spellings
+such as reordered records; legacy acceptance remains on the version-1 path.
+Neither representation establishes source preservation or artifact authenticity.
+
 ## Why the guarded frame transition is sufficient for this fragment
 
 Let incoming stack pointer be S and the established floor be L. The first

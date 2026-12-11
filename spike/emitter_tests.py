@@ -1,4 +1,4 @@
-"""Reproduce the 26 emitter-side checks recorded in examples/generated.
+"""Emitter-side source, instrumentation and manifest compatibility checks.
 
 This module imports only the emitter under test.  It does not import/read the
 native checker or an instruction decoder.  Its assertions cover deterministic
@@ -19,14 +19,16 @@ Standard unittest discovery also works:
 from __future__ import annotations
 
 import argparse
+from contextlib import redirect_stdout
 import io
 import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 import unittest
 
-from emitter import CompileError, compile_source
+from emitter import CompileError, compile_source, main as emitter_main
 
 
 EXAMPLES = Path(__file__).resolve().parent / "examples"
@@ -37,7 +39,7 @@ FIXTURES = (
 
 
 class EmitterTests(unittest.TestCase):
-    """Six deterministic fixtures, nineteen rejects, one late frame allocation."""
+    """Frozen v1 fixtures, v2 packing, source rejection and late allocation."""
 
     @classmethod
     def setUpClass(cls):
@@ -80,6 +82,84 @@ class EmitterTests(unittest.TestCase):
 
     def test_deterministic_rel32_call(self):
         self._deterministic("rel32_call")
+
+    def test_manifest_legacy_matches_all_recorded_fixtures(self):
+        for name, source in self.sources.items():
+            with self.subTest(fixture=name):
+                artifact = compile_source(source, manifest_version=1)
+                base = EXAMPLES / "generated" / name
+                self.assertEqual(artifact.elf, base.with_suffix(".elf").read_bytes())
+                self.assertEqual(artifact.manifest, json.loads(
+                    base.with_suffix(".manifest.json").read_text(encoding="utf-8")))
+                self.assertEqual(artifact.stats, artifact.manifest["stats"])
+
+    def test_manifest_compact_preserves_frozen_artifacts_and_obligations(self):
+        # This test compares the serializer against immutable legacy artifacts;
+        # it neither imports checker/encoder tables nor establishes native safety.
+        kinds = ("frame_F_lo16", "frame_F_hi16", "headroom_E_lo16", "headroom_E_hi16",
+                 "branch_cond19", "branch26", "call26", "adrp21", "add_lo12", "rel32")
+        seen_kinds = set()
+        for name, source in self.sources.items():
+            with self.subTest(fixture=name):
+                base = EXAMPLES / "generated" / name
+                legacy = json.loads(base.with_suffix(".manifest.json").read_text(encoding="utf-8"))
+                artifact = compile_source(source)
+                self.assertEqual(artifact.elf, base.with_suffix(".elf").read_bytes())
+                self.assertEqual(artifact.stats, legacy["stats"])
+                self.assertEqual(artifact.manifest["format"], "veyra-scalar-spike-2")
+                self.assertEqual({k: v for k, v in artifact.manifest.items() if k not in ("format", "fixups")},
+                                 {k: v for k, v in legacy.items() if k not in ("format", "fixups")})
+                compact = artifact.manifest["fixups"]
+                self.assertEqual(set(compact), {"format", "symbols", "records"})
+                self.assertEqual(compact["format"], "veyra-scalar-fixups-2")
+                symbols, rows = compact["symbols"], compact["records"]
+                expected_symbols = {f["target"] for f in legacy["fixups"]}
+                expected_symbols.update(f["pair"] for f in legacy["fixups"] if f["pair"] is not None)
+                self.assertEqual(symbols, sorted(expected_symbols))
+                sites = {f["site_rva"]: f for f in legacy["fixups"]}
+                self.assertEqual([row[0] for row in rows], sorted(sites))
+                self.assertEqual(len(rows), len(legacy["fixups"]))
+                for row in rows:
+                    self.assertEqual(len(row), 6)
+                    pc, kind_id, target_id, target_rva, pair_id, value = row
+                    for field in (pc, kind_id, target_id, value):
+                        self.assertIs(type(field), int)
+                    for field in (target_rva, pair_id):
+                        self.assertTrue(field is None or type(field) is int)
+                    original = sites[pc]
+                    self.assertEqual(kinds[kind_id], original["kind"])
+                    self.assertEqual(symbols[target_id], original["target"])
+                    self.assertEqual(target_rva, original["target_rva"])
+                    self.assertEqual(None if pair_id is None else symbols[pair_id], original["pair"])
+                    self.assertEqual(value, original["value"])
+                    seen_kinds.add(kinds[kind_id])
+                self.assertLess(len(json.dumps(compact, separators=(",", ":"))),
+                                len(json.dumps(legacy["fixups"], separators=(",", ":"))))
+        self.assertEqual(seen_kinds, set(kinds))
+
+    def test_manifest_version_has_strict_integer_type(self):
+        for value in (None, True, False, 1.0, 2.0, "1", "2", 0, 3, -1):
+            with self.subTest(version=value):
+                with self.assertRaisesRegex(CompileError, "manifest_version must be integer 1 or 2"):
+                    compile_source("unread invalid source", manifest_version=value)
+
+    def test_manifest_cli_default_and_explicit_versions(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for version in (None, 1, 2):
+                with self.subTest(version=version):
+                    elf = root / f"{version}.elf"
+                    manifest = root / f"{version}.json"
+                    argv = [str(EXAMPLES / "rel32_call.vsp"), "--elf", str(elf),
+                            "--manifest", str(manifest)]
+                    if version is not None:
+                        argv.extend(["--manifest-version", str(version)])
+                    with redirect_stdout(io.StringIO()):
+                        self.assertEqual(emitter_main(argv), 0)
+                    expected = compile_source(self.sources["rel32_call"],
+                                              manifest_version=2 if version is None else version)
+                    self.assertEqual(elf.read_bytes(), expected.elf)
+                    self.assertEqual(json.loads(manifest.read_text()), expected.manifest)
 
     def test_reject_uninitialized_local(self):
         source = self.sources["checked_add"].replace(
@@ -196,8 +276,8 @@ class EmitterTests(unittest.TestCase):
         self.assertEqual(len(additions), 1000)
         self.assertEqual(local["pc"], additions[-1]["end"])
         size_fields = {
-            f["kind"]: f["value"] for f in artifact.manifest["fixups"]
-            if f["kind"].startswith(("frame_F_", "headroom_E_"))
+            ("frame_F_lo16", "frame_F_hi16", "headroom_E_lo16", "headroom_E_hi16")[f[1]]: f[5]
+            for f in artifact.manifest["fixups"]["records"] if f[1] < 4
         }
         self.assertEqual(size_fields, {
             "frame_F_lo16": 80, "frame_F_hi16": 0,
@@ -246,6 +326,7 @@ def main(argv=None):
             "deterministic_fixtures": sum(".test_deterministic_" in c["test"] for c in result.cases),
             "source_rejections": sum(".test_reject_" in c["test"] for c in result.cases),
             "late_frame_allocation": sum(".test_late_frame_" in c["test"] for c in result.cases),
+            "manifest_formats": sum(".test_manifest_" in c["test"] for c in result.cases),
         },
         "cases": result.cases,
         "status": "passed" if result.wasSuccessful() else "failed",

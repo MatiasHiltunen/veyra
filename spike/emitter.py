@@ -22,7 +22,17 @@ import struct
 from typing import Any
 
 
-FORMAT = "veyra-scalar-spike-1"
+FORMAT = "veyra-scalar-spike-2"
+LEGACY_FORMAT = "veyra-scalar-spike-1"
+COMPACT_FIXUP_FORMAT = "veyra-scalar-fixups-2"
+# Serialization tags only.  The native checker owns an independent schema and
+# re-derives obligations from final bytes; it does not import these constants.
+_FIXUP_KIND_IDS = {
+    "frame_F_lo16": 0, "frame_F_hi16": 1,
+    "headroom_E_lo16": 2, "headroom_E_hi16": 3,
+    "branch_cond19": 4, "branch26": 5, "call26": 6,
+    "adrp21": 7, "add_lo12": 8, "rel32": 9,
+}
 TEXT_RVA = 4096
 TABLE_RVA = 176
 PAGE = 4096
@@ -51,6 +61,24 @@ class Artifact:
 
 def _align16(value: int) -> int:
     return (value + 15) & ~15
+
+
+def _compact_fixups(fixups: list[dict[str, Any]]) -> dict[str, Any]:
+    """Pack resolved metadata, without reading source or changing native bytes.
+
+    The versioned kind fixes mask, domain and section; site_rva determines the
+    section offset.  Every variable obligation remains explicit in each row.
+    Internal patch records stay unchanged until emission/finalization finishes.
+    """
+    symbols = sorted({f["target"] for f in fixups}
+                     | {f["pair"] for f in fixups if f["pair"] is not None})
+    ids = {symbol: index for index, symbol in enumerate(symbols)}
+    records = [
+        [f["site_rva"], _FIXUP_KIND_IDS[f["kind"]], ids[f["target"]],
+         f["target_rva"], None if f["pair"] is None else ids[f["pair"]], f["value"]]
+        for f in sorted(fixups, key=lambda record: record["site_rva"])
+    ]
+    return {"format": COMPACT_FIXUP_FORMAT, "symbols": symbols, "records": records}
 
 
 def _movwide(reg: int, value: int, half: int = 0, keep: bool = False) -> int:
@@ -557,7 +585,7 @@ class _Emitter:
         if not self.declarations or len(self.declarations) != len(self.functions):
             self.fail("every declaration requires exactly one body")
 
-    def finalize(self) -> Artifact:
+    def finalize(self, *, manifest_version: int = 2) -> Artifact:
         # Only native fields and declared layout symbols are inspected here.
         for fixup in self.fixups:
             if fixup["value"] is not None:
@@ -593,10 +621,12 @@ class _Emitter:
         self.stats["retained_proof_debug_records"] = self.stats["proof_debug_records"]
         stats = dict(self.stats)
         manifest = {
-            "format": FORMAT, "entry": entry, "entry_kind": "internal_abi_guarded_fixture",
+            "format": FORMAT if manifest_version == 2 else LEGACY_FORMAT,
+            "entry": entry, "entry_kind": "internal_abi_guarded_fixture",
             "text_rva": TEXT_RVA, "text_size": text_size, "ro_size": ro_size,
             "functions": self.functions, "tables": list(self.tables.values()),
-            "fixups": self.fixups, "stats": stats,
+            "fixups": _compact_fixups(self.fixups) if manifest_version == 2 else self.fixups,
+            "stats": stats,
             "assumptions": ["trusted caller-established SP and x28", "16-byte aligned incoming SP",
                             "mapped ordinary stack", "page-aligned common load bias",
                             "immutable accepted image", "no asynchronous exceptions modeled"],
@@ -609,15 +639,19 @@ class _Emitter:
         return Artifact(elf=elf, manifest=manifest, stats=stats)
 
 
-def compile_source(text: str) -> Artifact:
+def compile_source(text: str, *, manifest_version: int = 2) -> Artifact:
     """Consume source once, patch typed fields, and directly write one ELF fixture.
 
     A fresh emitter is used for every compilation. The returned manifest and
     statistics are untrusted proposals for independent examination, not proofs.
+    Version 2 packs only the final fixup metadata.  Version 1 retains the original
+    manifest for compatibility and differential checks; both emit identical ELF.
     """
+    if type(manifest_version) is not int or manifest_version not in (1, 2):
+        raise CompileError("manifest_version must be integer 1 or 2")
     emitter = _Emitter()
     emitter.parse(text)
-    return emitter.finalize()
+    return emitter.finalize(manifest_version=manifest_version)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -625,9 +659,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("source", type=Path)
     parser.add_argument("--elf", type=Path, required=True)
     parser.add_argument("--manifest", type=Path, required=True)
+    parser.add_argument("--manifest-version", type=int, choices=(1, 2), default=2,
+                        help="fixup representation version (default: 2, compact)")
     args = parser.parse_args(argv)
     try:
-        artifact = compile_source(args.source.read_text(encoding="utf-8"))
+        artifact = compile_source(args.source.read_text(encoding="utf-8"),
+                                  manifest_version=args.manifest_version)
     except CompileError as exc:
         parser.exit(2, f"rejected: {exc}\n")
     args.elf.parent.mkdir(parents=True, exist_ok=True)

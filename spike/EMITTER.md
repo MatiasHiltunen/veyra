@@ -31,6 +31,11 @@ untrusted_certificate = artifact.manifest
 instrumentation = artifact.stats
 ```
 
+The default is manifest 2 with compact, typed fixup records. Passing
+`manifest_version=1` (or CLI `--manifest-version 1`) preserves historical
+manifest output. Both versions generate identical ELF bytes and instrumentation.
+The checker supports both through separately implemented validation paths.
+
 Invalid or unsupported source raises `CompileError`; it does not fall back to an
 assembler, add a helper, silently grow a register bank, or change an entry recipe.
 The compiler itself makes no subprocess calls. The command-line driver only
@@ -46,6 +51,11 @@ sequence. At `end`, it rounds the final frame extent, checks E=F+K and call boun
 and resolves the reserved fields and local branches. Global finalization patches
 declared calls and relative references and writes ELF headers/segments. Neither
 closure nor finalization reads the source body or replays its operations.
+Manifest-2 finalization then packs the already resolved fixup records into a
+sorted symbol pool and six-field rows. This is a metadata serialization step;
+the internal patch representation is unchanged. The versioned schema fixes
+repeated mask/domain/coordinate properties, while every variable target, pair,
+value and site remains explicit for independent checking.
 
 All carries are u64. Checked addition emits ADDS followed immediately by B.CS;
 overflow returns `(x0,x1)=(0,1)` through the common epilogue. Normal return has
@@ -91,8 +101,11 @@ addition recipes. The latter finalizes F=80 and E=96 without body replay. These
 checks do not establish native safety; independent validation and mutation results
 are reported separately by the checker/runner.
 
-The same 26 cases are reproducible as individual unittest methods in
-`emitter_tests.py`. It imports the emitter only and does not import or read the
+The historical 26 cases remain reproducible in `emitter_tests.py`, now joined
+by four manifest-version/compatibility methods (30 methods total). They compare
+legacy output to all six immutable stored fixtures, require exact native bytes,
+stats and non-fixup metadata across versions, and check compact obligations and
+API/CLI version selection. The suite imports the emitter only and does not read the
 independent native checker. From this directory, run:
 
 ```sh
