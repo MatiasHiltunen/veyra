@@ -259,18 +259,31 @@ class _Emitter:
             "_fixup_start": len(self.fixups),
         }
         self.labels["function:" + name] = self.pc
-        self.size_pair("E")
+        leaf16 = declaration.get("entry_recipe") == "leaf16-v1"
+        if leaf16:
+            # The declaration fixes F=16 and prohibits locals/calls. E is
+            # therefore known before consuming any body operation. These are
+            # committed constants, not unresolved frame fields or a late
+            # rewrite of the ordinary prologue.
+            headroom = 16 + declaration["K"]
+            self.emit(_movwide(15, headroom & 65535))
+            if headroom >> 16:
+                self.emit(_movwide(15, headroom >> 16, 1, True))
+        else:
+            self.size_pair("E")
         self.emit(_arith_imm(16, 31, 0))
         self.emit(_arith_reg(16, 16, 28, sub=True, flags=True))
         self.branch(self.label("stack_abort"), condition=3)  # CC/LO: SP < x28
         self.emit(_arith_reg(31, 16, 15, sub=True, flags=True))
         self.branch(self.label("stack_abort"), condition=3)
-        self.size_pair("F")
-        self.emit(_arith_imm(15, 15, 16, sub=True))
+        if not leaf16:
+            self.size_pair("F")
+            self.emit(_arith_imm(15, 15, 16, sub=True))
         self.emit(0xA9BF7BFD)  # STP x29,x30,[SP,#-16]!
         self.emit(_arith_imm(29, 31, 0))
-        self.emit(_arith_reg(16, 29, 15, sub=True))
-        self.emit(_arith_imm(31, 16, 0))
+        if not leaf16:
+            self.emit(_arith_reg(16, 29, 15, sub=True))
+            self.emit(_arith_imm(31, 16, 0))
         if declaration["bank"] != "bank0":
             for index, reg in enumerate(BANKS[declaration["bank"]], 1):
                 self.emit(_unscaled(reg, 29, -8 * index, load=False))
@@ -411,6 +424,9 @@ class _Emitter:
                    "add": 4, "call": 5, "callref": 6, "return": 2}
         if t[0] not in arities or len(t) != arities[t[0]]:
             self.fail("unsupported statement or wrong operand count")
+        if f.get("entry_recipe") == "leaf16-v1" and t[0] in (
+                "local", "store", "load", "call", "callref"):
+            self.fail("leaf16-v1 permits no local storage, memory operations or calls")
         op: dict[str, Any] = {"op": t[0], "pc": self.pc, "line": self.line}
         if t[0] == "carry":
             name = self.name(t[1])
@@ -525,7 +541,7 @@ class _Emitter:
                 first = False
                 continue
             if t[0] == "declare":
-                if self.bodies_started or self.current is not None or len(t) != 7:
+                if self.bodies_started or self.current is not None or len(t) not in (7, 9):
                     self.fail("declare must precede bodies and provide bank, cleanup_credit K, ceiling B")
                 name = self.name(t[1])
                 if name in self.declarations or name in self.tables:
@@ -536,6 +552,14 @@ class _Emitter:
                 if k % 16 or b == 0 or b % 16:
                     self.fail("K and positive B must be multiples of 16")
                 self.declarations[name] = {"name": name, "bank": t[2], "K": k, "B": b}
+                if len(t) == 9:
+                    if t[7:] != ["entry", "leaf16-v1"]:
+                        self.fail("unknown entry recipe; expected 'entry leaf16-v1'")
+                    if t[2] != "bank0":
+                        self.fail("leaf16-v1 requires bank0")
+                    if 16 + k > b:
+                        self.fail("leaf16-v1 ceiling does not cover its fixed F+K")
+                    self.declarations[name]["entry_recipe"] = "leaf16-v1"
                 self.declaration_order.append(name)
             elif t[0] == "table":
                 if self.bodies_started or self.current is not None or len(t) < 6 or t[2] != "ceiling" or t[4] != "=":

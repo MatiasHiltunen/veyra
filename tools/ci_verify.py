@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "irq_boot/results", "dispatch_boot/results", "cost_baseline/results", "execution_cost/results", "model/results")
+RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "irq_boot/results", "dispatch_boot/results", "cost_baseline/results", "execution_cost/results", "leaf_entry/results", "model/results")
 REVIEW_SUFFIXES = (".json", ".raw.json", ".supplement.json", ".stderr.txt")
 REVIEW_OUTPUTS = tuple("review/gemini_fixed_suite" + suffix for suffix in REVIEW_SUFFIXES)
 EXCLUDED_PATHS = set(RESULT_DIRS) | {
@@ -276,6 +276,33 @@ def validate_summary(snapshot, expected, reference_clang=None, deps=None):
                 if checked.returncode != 0:
                     detail = (checked.stderr or checked.stdout)[-2000:].strip()
                     errors.append('execution-cost layer lacks fresh validated evidence: ' + detail)
+        if 'leaf_entry' in expected:
+            if report.get('reference_compiler_requested') is not True:
+                errors.append('full leaf-entry gate requires reference_compiler_requested=true')
+            if reference_clang is None:
+                errors.append('leaf-entry validation requires the pinned reference compiler')
+            result = json.loads((snapshot / 'leaf_entry/results/result.json').read_text(encoding='utf-8'))
+            if (type(result) is not dict or result.get('format') != 'veyra-leaf-entry-cost-1'
+                    or result.get('status') != 'pass'
+                    or any(type(result.get(key)) is not int or result[key] != value
+                           for key, value in (('observation_count', 3969),
+                                              ('replay_count', 3969),
+                                              ('build_sample_count', 40)))):
+                errors.append('leaf-entry layer lacks the complete execution and build matrix')
+            elif reference_clang is not None:
+                command = [sys.executable, '-m', 'leaf_entry.runner', '--validate',
+                           str(snapshot / 'leaf_entry/results'), '--clang', str(reference_clang)]
+                env = dict(os.environ, PYTHONOPTIMIZE='0', PYTHONDONTWRITEBYTECODE='1',
+                           VEYRA_REFERENCE_CLANG=str(reference_clang))
+                if deps:
+                    env['PYTHONPATH'] = str(deps) + os.pathsep + env.get('PYTHONPATH', '')
+                checked = subprocess.run(command, cwd=snapshot, text=True, capture_output=True,
+                                         env=env, timeout=600)
+                (snapshot / 'results/leaf_entry_validation.log').write_text(
+                    checked.stdout + checked.stderr, encoding='utf-8')
+                if checked.returncode != 0:
+                    detail = (checked.stderr or checked.stdout)[-2000:].strip()
+                    errors.append('leaf-entry layer lacks fresh validated evidence: ' + detail)
     except (OSError, ValueError, TypeError, AttributeError, subprocess.SubprocessError) as error:
         errors.append(f"missing or invalid fresh runner summary: {error}")
     return errors
@@ -340,7 +367,7 @@ def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_rec
                 raise ValueError("EXPECTED_LAYERS must declare unique layer names")
             verification["expected_layers"] = list(expected)
             try:
-                if 'execution_cost' in expected:
+                if 'execution_cost' in expected or 'leaf_entry' in expected:
                     if reference_clang is not None and Path(reference_clang).resolve().is_relative_to(source):
                         raise ValueError('reference Clang test dependency must be outside the source tree')
                     provenance['reference_clang'] = reference_clang_provenance(snapshot, reference_clang)
@@ -368,7 +395,7 @@ def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_rec
                     provenance["tlc"]["cache_source"] = str(cached)
                 command = [sys.executable, "run_all.py", "--download-tlc",
                            '--qemu', provenance['qemu']['path']]
-                if 'execution_cost' in expected:
+                if 'execution_cost' in expected or 'leaf_entry' in expected:
                     command.extend(['--reference-clang', provenance['reference_clang']['path']])
                 if deps:
                     command.extend(["--deps", str(deps)])
@@ -386,7 +413,7 @@ def verify(source, artifacts, deps=None, tlc_jar=None, qemu=None, qemu_build_rec
                     verification["errors"].append("TLC JAR is absent or does not match the pinned hash")
                 if digest(Path(provenance['qemu']['path']))['sha256'] != provenance['qemu']['sha256']:
                     verification['errors'].append('QEMU executable changed during the gate')
-                if 'execution_cost' in expected:
+                if 'execution_cost' in expected or 'leaf_entry' in expected:
                     observed = reference_clang_provenance(snapshot, provenance['reference_clang']['path'])
                     if observed != provenance['reference_clang']:
                         verification['errors'].append('reference Clang toolchain changed during the gate')

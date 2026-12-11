@@ -9,7 +9,24 @@ restoration, controlled timer interrupts and two-task dispatch for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R13 milestone](reports/R13_EXECUTION_REPORT.md) adds the first
+The current [R14 milestone](reports/R14_EXECUTION_REPORT.md) adds an explicit
+`entry leaf16-v1` declaration for
+bank0 routines with no locals or calls. It keeps the 16-byte FP/LR frame,
+continuous x28 floor, full E=F+K entry check and existing failure ABI. Header-known
+frame size removes redundant entry construction without replaying the source.
+The [recipe contract](spike/FORMAT.md) and [comparison protocol](leaf_entry/PROTOCOL.md)
+separate this opt-in change from legacy emission. In the complete 1,323-input
+comparison, the new leaf saves six executed instructions and 24 text bytes in
+each shape: one checked addition takes 18 instructions instead of 24, and
+64 additions take 144 instead of 150. All 3,969 observations are replayed;
+forty paired build/check samples retain mixed host timing results, including
+regressions. The [complete evidence](reports/R14_EXECUTION_EVIDENCE.tar.gz)
+and [raw results](reports/R14_EXECUTION_RESULTS.json) preserve those limits.
+This establishes an instruction reduction, not physical runtime improvement.
+The full gate requires
+twenty-eight correctness/evidence layers, including the preserved R13 baseline.
+
+The [R13 milestone](reports/R13_EXECUTION_REPORT.md) adds the first
 matched scalar native execution/count comparison with pinned Clang 18.1.8.
 Twelve checked-add shapes share the same result, overflow and 256-byte entry
 headroom contract. The gate executes 7,938 AArch64 cases in Unicorn, compares
@@ -21,7 +38,7 @@ artifacts and observations are retained in the
 [frozen protocol](execution_cost/PROTOCOL.md). For 64 successful additions,
 bank0 observes 150 instructions versus Clang's 137; for one addition it is
 24 versus 11. These are instruction observations, not physical cycles or
-latency. The full gate now requires twenty-six correctness/evidence layers.
+latency. Its original twenty-six-layer gate remains recorded with that milestone.
 
 The [R12 milestone](reports/R12_EXECUTION_REPORT.md) adds compact scalar
 fixup metadata. Manifest 2 uses a closed kind table, interned target/pair names
@@ -165,7 +182,7 @@ checks that tests did not alter inputs, QEMU or the pinned reference toolchain. 
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The twenty-six-layer runner can also be called directly as
+the hash-pinned JAR. The twenty-eight-layer runner can also be called directly as
 `run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64 --reference-clang /path/to/clang-18`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the

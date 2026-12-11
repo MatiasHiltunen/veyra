@@ -1,0 +1,479 @@
+{
+  "build_plan": [
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 0,
+      "sample": 0,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 1,
+      "sample": 0,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 2,
+      "sample": 1,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 3,
+      "sample": 1,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 4,
+      "sample": 2,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 5,
+      "sample": 2,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 6,
+      "sample": 3,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 7,
+      "sample": 3,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 8,
+      "sample": 4,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n0_bank0",
+      "ordinal": 9,
+      "sample": 4,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 10,
+      "sample": 0,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 11,
+      "sample": 0,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 12,
+      "sample": 1,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 13,
+      "sample": 1,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 14,
+      "sample": 2,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 15,
+      "sample": 2,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 16,
+      "sample": 3,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 17,
+      "sample": 3,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 18,
+      "sample": 4,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n1_bank0",
+      "ordinal": 19,
+      "sample": 4,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 20,
+      "sample": 0,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 21,
+      "sample": 0,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 22,
+      "sample": 1,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 23,
+      "sample": 1,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 24,
+      "sample": 2,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 25,
+      "sample": 2,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 26,
+      "sample": 3,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 27,
+      "sample": 3,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 28,
+      "sample": 4,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n8_bank0",
+      "ordinal": 29,
+      "sample": 4,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 30,
+      "sample": 0,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 31,
+      "sample": 0,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 32,
+      "sample": 1,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 33,
+      "sample": 1,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 34,
+      "sample": 2,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 35,
+      "sample": 2,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 36,
+      "sample": 3,
+      "variant": "leaf16"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 37,
+      "sample": 3,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 38,
+      "sample": 4,
+      "variant": "legacy"
+    },
+    {
+      "case_id": "chain_n64_bank0",
+      "ordinal": 39,
+      "sample": 4,
+      "variant": "leaf16"
+    }
+  ],
+  "case_specs": [
+    {
+      "B": 256,
+      "E": 256,
+      "F": 16,
+      "K": 240,
+      "additions": 0,
+      "bank": "bank0",
+      "case_id": "chain_n0_bank0"
+    },
+    {
+      "B": 256,
+      "E": 256,
+      "F": 16,
+      "K": 240,
+      "additions": 1,
+      "bank": "bank0",
+      "case_id": "chain_n1_bank0"
+    },
+    {
+      "B": 256,
+      "E": 256,
+      "F": 16,
+      "K": 240,
+      "additions": 8,
+      "bank": "bank0",
+      "case_id": "chain_n8_bank0"
+    },
+    {
+      "B": 256,
+      "E": 256,
+      "F": 16,
+      "K": 240,
+      "additions": 64,
+      "bank": "bank0",
+      "case_id": "chain_n64_bank0"
+    }
+  ],
+  "claims": {
+    "full_preservation_proof": false,
+    "general_C09_completed": false,
+    "physical_native_timing": false,
+    "target_cycles": false,
+    "thresholds": null
+  },
+  "format": "veyra-leaf-entry-protocol-1",
+  "host_costs": {
+    "cache_control": "Python bytecode disabled; OS/page caches uncontrolled; no cold-cache claim",
+    "compiler_vs_C_build_speed_claim": false,
+    "fresh_process": true,
+    "gc_thresholds": [
+      700,
+      10,
+      10
+    ],
+    "hash_seed": "0",
+    "memory": [
+      "Linux process VmHWM",
+      "Linux process VmRSS",
+      "separate launch-inclusive ru_maxrss"
+    ],
+    "parent_elapsed_includes": "process launch, whole worker, report output and exit",
+    "python_minor": "3.12",
+    "sample_count": 40,
+    "samples_per_case_variant": 5,
+    "timed_phases": [
+      "prepare",
+      "compile",
+      "serialize",
+      "write",
+      "read_parse",
+      "verify",
+      "postcheck"
+    ],
+    "timings_replayed": false,
+    "variants": [
+      "legacy",
+      "leaf16"
+    ]
+  },
+  "load_biases": [
+    268435456,
+    554766336,
+    2130710528
+  ],
+  "observation_count": 3969,
+  "parent_commit": "2aad85ace55b36ddbd755d39d30fd5a2cffdbe6b",
+  "plan_sha256": "1e8ff73ef2d26b66d106a7998af42f4812f2623aace6c8e61d4bcae73ccc5cb9",
+  "r13_artifacts": {
+    "legacy/chain_n0_bank0": {
+      "elf_sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f",
+      "manifest_sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+    },
+    "legacy/chain_n1_bank0": {
+      "elf_sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c",
+      "manifest_sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+    },
+    "legacy/chain_n64_bank0": {
+      "elf_sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522",
+      "manifest_sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+    },
+    "legacy/chain_n8_bank0": {
+      "elf_sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0",
+      "manifest_sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+    },
+    "reference/n0": {
+      "elf_sha256": "2a367a393bcfc2a444a029145cdfdf143e921b77988cfd3f0c3de76e4fec432e"
+    },
+    "reference/n1": {
+      "elf_sha256": "f1e83aa0944eb46b3e4ac75f7d8f0846b433f5b6bc3f01f209104dd73e95105c"
+    },
+    "reference/n64": {
+      "elf_sha256": "821b23406ab62aa130620c20867b5be997bbbfeb85e7dc97bd4a9c2b1b50b869"
+    },
+    "reference/n8": {
+      "elf_sha256": "5de4f15036f90ffa8ce53368a6375b387acf260e69458c9f313f1732d8f47b98"
+    }
+  },
+  "r13_evidence_archive_sha256": "fbd58635c4e723c973b1cc17f43770d6a3e1bc1eb2ff8c2af84d9c3db831b373",
+  "r13_protocol_sha256": "c37934cecf6f88aa7c52ed12970a4bdf3a154c53205d409a0281107d728f373e",
+  "recipe": {
+    "B": 256,
+    "E": 256,
+    "F": 16,
+    "K": 240,
+    "calls": false,
+    "declaration_suffix": "entry leaf16-v1",
+    "headroom_before_first_store": true,
+    "locals": false,
+    "name": "leaf16-v1",
+    "preserve_fp_lr": true,
+    "unit_only_high_headroom_boundaries": [
+      65520,
+      65536,
+      65552,
+      1048576,
+      1048592
+    ]
+  },
+  "reference_compile_arguments": [
+    "--no-default-config",
+    "--target=aarch64-none-elf",
+    "-mcpu=cortex-a53",
+    "-O2",
+    "-std=c17",
+    "-ffixed-x28",
+    "-mgeneral-regs-only",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-stack-protector",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-c",
+    "kernel.c",
+    "-o",
+    "reference.o"
+  ],
+  "revision": 1,
+  "source_and_vector_identities": {
+    "leaf16/chain_n0_bank0": {
+      "bytes": 134,
+      "sha256": "4e8d819495e0ab9922fde8acc1122ec7fa1909db903a659f0b28c91a385594dc"
+    },
+    "leaf16/chain_n1_bank0": {
+      "bytes": 151,
+      "sha256": "ce93ff48c373c0ab7d30680150637b8d873296f9ba53869085adbd2d98a9b103"
+    },
+    "leaf16/chain_n64_bank0": {
+      "bytes": 1222,
+      "sha256": "c414bf382d12488ffeecaa9e671c4966a57da6343707a4a8d172b83d2dae53b4"
+    },
+    "leaf16/chain_n8_bank0": {
+      "bytes": 270,
+      "sha256": "1235b58cecc7f1a56dc23f7c0b45ac0dcd5dcd1930d4336ca97ec55a2d12d6b3"
+    },
+    "legacy/chain_n0_bank0": {
+      "bytes": 118,
+      "sha256": "a7e90831c41b034d50370f42840d1c729abab87d5eb2f2ce212daa2cae344ea2"
+    },
+    "legacy/chain_n1_bank0": {
+      "bytes": 135,
+      "sha256": "7ac3a2c911ec7cdd3894a1103c13bf84239fe848a5c0b18822bed06b07ee2ad5"
+    },
+    "legacy/chain_n64_bank0": {
+      "bytes": 1206,
+      "sha256": "6ac5b93741febe5b8f4936a44d3a586fbc2f052bec3ef9fdf372a6dafd41a8d5"
+    },
+    "legacy/chain_n8_bank0": {
+      "bytes": 254,
+      "sha256": "3a6860ed4aa53bdd62ba5d1f2109418c2704116add148ce3dae465d63b98c83a"
+    },
+    "reference/n0": {
+      "bytes": 367,
+      "sha256": "a8cab48f2d363c1cc889afb6b9d6b7d0ced1f0202eea4ddf6efa10772eeee91d"
+    },
+    "reference/n1": {
+      "bytes": 488,
+      "sha256": "307a7815e3df1d8cc90becf8af920d2cc72be6854bfe7942b47bf56709c710b7"
+    },
+    "reference/n64": {
+      "bytes": 7229,
+      "sha256": "a77aec93cfdf294a29d8d63eaae0f5f4db0931c09cfc57f7bafdda15bf1731d9"
+    },
+    "reference/n8": {
+      "bytes": 1237,
+      "sha256": "7ee2387ce3dfb15d76240c18e3436bd4ba09ce3d28d3c730f9ea2ead25c9e9d7"
+    },
+    "vectors/n0": {
+      "bytes": 1048,
+      "sha256": "0706f4f2939d0ff9004ba4a439d5efbc83007078dfc018b0209b1ddc5bf3d656"
+    },
+    "vectors/n1": {
+      "bytes": 1105,
+      "sha256": "aa62bf1f21d80712ad13f35598fa4db2cf151b5a4aa9243f7cf3f940991777bc"
+    },
+    "vectors/n64": {
+      "bytes": 5069,
+      "sha256": "2d04416272d4a8a0a7e31d0911d850ddb1f53771f1d283be3c212fab5588cb5d"
+    },
+    "vectors/n8": {
+      "bytes": 1596,
+      "sha256": "1d8839e9b14f35fe17c7cfa5fab672648e1d62fd5c3ed8101c3719a062cb35f7"
+    }
+  },
+  "stack_extents": [
+    240,
+    256,
+    4096
+  ],
+  "triple_count": 1323,
+  "variants": [
+    "legacy",
+    "leaf16",
+    "reference"
+  ]
+}

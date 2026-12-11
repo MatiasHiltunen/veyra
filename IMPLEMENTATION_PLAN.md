@@ -303,6 +303,38 @@ work. This establishes a reproducible count baseline, not target timing,
 physical-memory traffic, a Rust comparison or a source-preservation theorem.
 No production compiler/checker recipe or prior cost corpus changes in R13.
 
+## R14 — explicit fixed leaf entry
+
+The selected next slice is the opt-in `entry leaf16-v1` declaration. It fixes a
+bank0 routine's frame at 16 bytes before its body and prohibits locals, memory
+operations and calls. Both stack guards still precede the FP/LR save. E=16+K
+is emitted directly from the header in a canonical one- or two-MOVwide form;
+F is established by the exact STP allocation. The ordinary return, overflow and
+stack-abort paths remain unchanged. Absence of the selector retains every
+legacy instruction and manifest field.
+
+The checker independently reconstructs this recipe from decoded instructions,
+checks the exact metadata and rejects fabricated frame/headroom fixups. Tests
+include independent literal instruction fixtures, unsafe mutations, safe but
+source-incorrect controls, actual Unicorn execution across the 64 KiB constant
+boundary, and ordinary direct/CodeRef callers invoking the selected leaf.
+
+The new comparison retains the four R13 bank0 workloads, all their input vectors,
+three stack extents, three load biases and exact reference bytes. It compares
+legacy, leaf16 and Clang observations for every input and adds forty fresh-process
+legacy/leaf build/check/size/RSS tuples. Full retained-trace replay and artifact
+rebuilding are mandatory. Historical R13 evidence remains tied to commit
+`2aad85ace55b36ddbd755d39d30fd5a2cffdbe6b`; it is not rewritten to use the new
+implementation hashes. No physical timing or general efficiency claim follows
+from an instruction reduction in these straight-line scalar workloads.
+
+R14 is complete for this slice: 56 focused tests, 28 CI-isolation tests and all
+28 full-gate layers passed. The 1,323 complete triples (3,969 observations)
+agree with the oracle and replay fully. The selected leaf saves six executed
+instructions and 24 text bytes at E=256; forty build/check samples retain mixed
+host timing results. The [R14 report](reports/R14_EXECUTION_REPORT.md) records
+the full evidence and limits.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -322,7 +354,8 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 7a — complete | Establish reproducible build/check/size/memory observations for the implemented closed slices | R11 frozen 19-case/152-sample baseline, raw distributions, fresh full-image admission and an integrity-tested harness | Keep native runtime and broad C09 claims unmeasured |
 | 7b — complete | Compact redundant scalar fixup metadata under a versioned schema | R12 exact legacy/default bytes and derived verdicts, 340 paired semantic mutations, 19-case/304-observation final cost pair and full 24-layer gate | Retain v1 compatibility and full checking; keep observed time/RSS regressions visible |
 | 7c.1 — complete | Matched closed scalar native instruction/count baseline | R13 7,938 actual executions, equal public outcomes/entry policy, exact reference byte audit, complete trace replay and mandatory 26-layer gate | Retain every outcome/configuration; do not treat emulation counts as timing |
-| 7c.2 — next | Evaluate fixed leaf-entry/frame costs and broaden matched workload coverage | Preserve the R13 baseline; any new local recipe gets independent native checks, semantic mutations, and paired counts plus build/size/RSS tuples | Keep the safety contract and single traversal; revise scope before making broader efficiency claims |
+| 7c.2 — complete | Explicit fixed leaf-entry recipe and paired cost observations | R14 independent native recipe, 79 boundary execution probes, exact R13 compatibility, 3,969 native observations with full replay, forty build/check samples and 28-layer gate | Keep the opt-in restriction and mixed host costs visible; do not infer physical speed from counts |
+| 7c.3 — next | Broaden matched workloads to admitted calls/local storage or a separately specified language slice | Freeze matched contracts before measurement; retain R13/R14 baselines, full validation and complete paired result tuples | Keep the safety contract and single traversal; revise scope before making broader efficiency claims |
 | 7d — later | Physical runtime and authoring cost | Pinned hardware/firmware, matched algorithms/contracts, actual timing distributions and source/edit studies | Keep unavailable measurements explicitly unmeasured |
 
 Steps 7a and 7b are complete for the implemented closed slices; they do not
@@ -331,8 +364,9 @@ fixup-metadata pressure revealed by R11. Step 7c.1 now fixes a small matched
 reference and its arithmetic/failure/stack contracts. The current grammar still
 has no general source loops, branches or byte-array workloads; R13's
 straight-line additions cannot represent the proposed UTF-8/TLV/OS benchmarks.
-Step 7c.2 should first examine the measured fixed leaf-entry/frame cost and
-declare any new recipe before changing production emission. Keep complete-image
+Step 7c.2 now addresses part of the measured fixed leaf-entry/frame cost with an
+explicit versioned recipe. Step 7c.3 should broaden the workload within declared
+contracts before changing further production emission. Keep complete-image
 validation mandatory and preserve every configuration's complete result tuple.
 Do not silently remove obligations, relabel diagnostic metadata as a minimal
 certificate or change workloads after observing a result. QEMU functional
@@ -342,7 +376,7 @@ After that baseline, extending native dispatch to live owner-bearing frames,
 alternative scheduling, migration, four-CPU rendezvous or dynamic root
 retirement requires separately closed contracts and evidence. General
 closures, arbitrary owner containers, concurrent DMA, hostile-device
-confinement, reusable certificates and optimizing IR remain outside R13.
+confinement, reusable certificates and optimizing IR remain outside R14.
 New dependencies or broader native recipes need an explicit contract and a
 failing test that the change addresses.
 

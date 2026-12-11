@@ -9,6 +9,7 @@ not the VEYRA compiler. Its ELF is an internal-ABI fixture, **not a Linux progra
 ```
 veyra-spike 1
 declare NAME bank0|bank4|bank8 cleanup_credit K ceiling B
+declare NAME bank0 cleanup_credit K ceiling B entry leaf16-v1
 ... all declarations before bodies ...
 table NAME ceiling B = TARGET TARGET ...
 fn NAME
@@ -52,12 +53,33 @@ E<=B<=16777216, and for every call F+callee/table ceiling<=B. Tables' advertised
 ceilings cover every target's declared ceiling. Recursion consequently cannot
 satisfy these positive-frame obligations. No credited entries or cleanup helpers.
 
+### Explicit fixed leaf entry (`leaf16-v1`)
+
+The optional declaration suffix `entry leaf16-v1` selects a closed, versioned
+native recipe before any body statement. It requires `bank0` and permits only
+`carry`, `add`, and terminal `return`. Any `local`, `store`, `load`, `call`, or
+`callref` rejects the source; a later body cannot silently change its entry
+recipe. The frame remains **F=16**, including the saved incoming FP/LR. K and B
+retain the ranges, alignment, cleanup-headroom and ceiling meanings above.
+E=16+K is known at declaration time and must fit B. The entry guard and failure
+contract are identical to ordinary guarded entries.
+
+This changes only entry construction. It does not create a frameless ABI,
+credited entry, new callee preservation rule, or ability to spend K as local
+storage. Ordinary bank4/bank8 callers and checked CodeRef tables may target a
+leaf16 function using its existing guarded contract and declared ceiling.
+Return/overflow/stack-abort sequences below remain unchanged.
+
+Absent the suffix, the original recipe, emitted bytes, manifest fields and
+typed fixups stay unchanged, including bank0 functions without locals. Native
+recipe version `leaf16-v1` is separate from fixup serialization versions 1/2.
+
 ## Exact native templates
 
 All instructions are little endian A64. Coordinates below are text offsets/RVAs,
 never assembly line numbers. Opcode bytes are independently implemented.
 
-Every prologue has this order (all arithmetic 64-bit):
+Every ordinary prologue has this order (all arithmetic 64-bit):
 
 ```
 MOVZ x15, E[15:0]
@@ -78,6 +100,30 @@ STUR x19, [x29, #-8]      ; bank4/bank8 only
 STUR x20, [x29, #-16]     ; etc, ascending registers
 ...
 ```
+
+An explicitly selected `leaf16-v1` prologue is instead:
+
+```
+MOVZ x15, E[15:0]
+MOVK x15, E[31:16], LSL #16 ; exactly when E >= 65536
+ADD x16, SP, #0
+SUBS x16, x16, x28
+B.LO stack_abort
+SUBS xzr, x16, x15
+B.LO stack_abort
+STP x29, x30, [SP, #-16]!
+ADD x29, SP, #0
+```
+
+The canonical form has eight instructions when E<65536 and nine otherwise;
+there is no zero high-half MOVK in the short form. E's immediate fields are
+committed directly from the header and are **not fixups**. F is established by
+the exact 16-byte STP allocation, with no F materialization or further SP
+subtraction. The native checker independently decodes E, validates E=16+K<=B,
+checks both failure branches before the first store, and proves no local or
+call authority exists in the body. `entry_recipe` must be the exact string
+`leaf16-v1` when present; null, alternate names and extra F/E fixups reject.
+The usual branch/call/table fixup checks continue to cover their actual sites.
 
 For `store/load` use STUR/LDUR Rt,[x29,#negative_offset] when offset fits signed
 imm9. Otherwise use MOVZ x15,offset[15:0]; MOVK x15,offset[31:16],LSL#16;
@@ -126,7 +172,8 @@ Page-aligned common load bias preserves relative calls and table addressing.
 `compile_source(text: str, *, manifest_version: int = 2) -> Artifact` with
 `.elf: bytes`, `.manifest: dict`, `.stats: dict`. Version 2 is the default;
 `manifest_version=1` retains the historical verbose manifest. Only the exact
-integers 1 and 2 are accepted. Source syntax and native bytes are unchanged.
+integers 1 and 2 are accepted. The two serialization choices emit identical
+native bytes for the same source, including the selected entry recipe.
 The CLI accepts `--manifest-version 1|2` with the same default.
 
 Manifest JSON has `format="veyra-scalar-spike-1"` or
@@ -134,6 +181,9 @@ Manifest JSON has `format="veyra-scalar-spike-1"` or
 `text_rva=4096`, `text_size`, `ro_size`, `functions`, `tables`, `fixups`, `stats`.
 Functions are a list, each:
 `{name,start,end,body_start,overflow,epilogue,stack_abort,bank,K,B,F,E,locals,carries,calls,operations}`.
+Only explicitly selected leaf16 functions add `entry_recipe="leaf16-v1"`.
+The checker validates that selector against the complete native recipe; it
+cannot grant authority to arbitrary bytes by itself. Legacy functions omit it.
 All native locations in these records are RVAs. `locals` lists
 `{name,size,first_offset}` positive offsets below x29; `carries` maps names to
 register numbers. Calls list `{kind,pc,target}` or `{kind,pc,table,index}`.

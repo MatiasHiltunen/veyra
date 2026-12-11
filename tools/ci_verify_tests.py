@@ -46,6 +46,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write("dispatch_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("cost_baseline/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("execution_cost/results/result.json", '{"status":"pass","old":true}\n')
+        self.write("leaf_entry/results/result.json", '{"status":"pass","old":true}\n')
         self.write("model/results/summary.json", '{"old":true}\n')
         for kind in ("baseline", "fixed"):
             for suffix in ci_verify.REVIEW_SUFFIXES:
@@ -87,6 +88,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((snapshot / "dispatch_boot/results").exists())
         self.assertFalse((snapshot / "cost_baseline/results").exists())
         self.assertFalse((snapshot / "execution_cost/results").exists())
+        self.assertFalse((snapshot / "leaf_entry/results").exists())
         self.assertFalse((snapshot / "model/results").exists())
         self.assertFalse((snapshot / "review/gemini_fixed_suite.json").exists())
         self.assertFalse((snapshot / "review/gemini_baseline_suite.json").exists())
@@ -111,6 +113,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         ci_verify.write_json(snapshot / "dispatch_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "cost_baseline/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "execution_cost/results/result.json", {"fresh": True})
+        ci_verify.write_json(snapshot / "leaf_entry/results/result.json", {"fresh": True})
         ci_verify.write_json(snapshot / "model/results/summary.json", {"fresh": True})
         for name in ci_verify.REVIEW_OUTPUTS:
             (snapshot / name).write_text("fresh reviewer output\n", encoding="utf-8")
@@ -428,6 +431,82 @@ class EvidenceIsolationTests(unittest.TestCase):
                                  'replay log\naltered observation')
                 if returncode:
                     self.assertIn('execution-cost layer lacks fresh validated evidence', errors[0])
+
+    def leaf_snapshot(self):
+        snapshot = self.root / 'leaf-snapshot'
+        ci_verify.snapshot_source(self.source, snapshot, self.root / 'leaf-artifacts')
+        self.fresh_success(snapshot, ['--download-tlc'], self.root / 'leaf-runner.log')
+        report = self.success_summary()
+        report['reference_compiler_requested'] = True
+        for name in ('leaf_entry_tests', 'leaf_entry'):
+            report['layers'].append({'name': name, 'exit': 0, 'log': f'results/{name}_runner.log'})
+            (snapshot / f'results/{name}_runner.log').write_text('fresh leaf-entry launch\n')
+        ci_verify.write_json(snapshot / 'results/all_runs.json', report)
+        ci_verify.write_json(snapshot / 'leaf_entry/results/result.json', {
+            'format': 'veyra-leaf-entry-cost-1', 'status': 'pass',
+            'observation_count': 3969, 'replay_count': 3969, 'build_sample_count': 40})
+        return snapshot, tuple(layer['name'] for layer in report['layers'])
+
+    def test_leaf_entry_requires_fresh_copied_code_replay(self):
+        snapshot, expected = self.leaf_snapshot()
+        clang = self.root / 'external-clang'
+        deps = self.root / 'test-deps'
+        for returncode in (0, 1):
+            with self.subTest(returncode=returncode):
+                result = SimpleNamespace(returncode=returncode, stderr='bad tuple', stdout='fresh replay\n')
+                with patch.object(ci_verify.subprocess, 'run', return_value=result) as invocation:
+                    errors = ci_verify.validate_summary(snapshot, expected, clang, deps)
+                self.assertEqual(bool(errors), bool(returncode))
+                self.assertEqual(invocation.call_args.args[0], [
+                    ci_verify.sys.executable, '-m', 'leaf_entry.runner', '--validate',
+                    str(snapshot / 'leaf_entry/results'), '--clang', str(clang)])
+                self.assertEqual(invocation.call_args.kwargs['cwd'], snapshot)
+                self.assertEqual(invocation.call_args.kwargs['env']['VEYRA_REFERENCE_CLANG'], str(clang))
+                self.assertEqual(invocation.call_args.kwargs['env']['PYTHONPATH'].split(ci_verify.os.pathsep)[0], str(deps))
+                self.assertEqual((snapshot / 'results/leaf_entry_validation.log').read_text(),
+                                 'fresh replay\nbad tuple')
+
+    def test_leaf_entry_rejects_missing_partial_or_mistyped_evidence(self):
+        snapshot, expected = self.leaf_snapshot()
+        path = snapshot / 'leaf_entry/results/result.json'
+        valid = json.loads(path.read_text())
+        changes = [{'format': 'other'}, {'status': 'failed'}]
+        for field in ('observation_count', 'replay_count', 'build_sample_count'):
+            changes.extend({field: value} for value in (valid[field] - 1, float(valid[field]), True, None))
+        for change in changes:
+            with self.subTest(change=change):
+                ci_verify.write_json(path, {**valid, **change})
+                with patch.object(ci_verify.subprocess, 'run') as invocation:
+                    errors = ci_verify.validate_summary(snapshot, expected, self.root / 'external-clang')
+                self.assertIn('leaf-entry layer lacks the complete execution and build matrix', errors)
+                invocation.assert_not_called()
+        path.unlink()
+        with patch.object(ci_verify.subprocess, 'run') as invocation:
+            self.assertTrue(ci_verify.validate_summary(snapshot, expected, self.root / 'external-clang'))
+        invocation.assert_not_called()
+
+    def test_leaf_entry_requires_pinned_compiler_and_requested_reference(self):
+        snapshot, expected = self.leaf_snapshot()
+        with patch.object(ci_verify.subprocess, 'run') as invocation:
+            errors = ci_verify.validate_summary(snapshot, expected)
+        self.assertIn('leaf-entry validation requires the pinned reference compiler', errors)
+        invocation.assert_not_called()
+        report = json.loads((snapshot / 'results/all_runs.json').read_text())
+        report['reference_compiler_requested'] = False
+        ci_verify.write_json(snapshot / 'results/all_runs.json', report)
+        with patch.object(ci_verify.subprocess, 'run', return_value=SimpleNamespace(
+                returncode=0, stdout='', stderr='')):
+            errors = ci_verify.validate_summary(snapshot, expected, self.root / 'external-clang')
+        self.assertIn('full leaf-entry gate requires reference_compiler_requested=true', errors)
+
+    def test_leaf_entry_only_gate_still_requires_toolchain_before_launch(self):
+        self.write('run_all.py', "EXPECTED_LAYERS = ('first', 'second', 'leaf_entry_tests', 'leaf_entry')\n")
+        def unexpected(*args):
+            self.fail('must not launch leaf gate without the pinned compiler')
+        code, _, report = self.run_ci(unexpected)
+        self.assertEqual(code, 1)
+        self.assertIsNone(report['runner_exit'])
+        self.assertTrue(any('requires --reference-clang' in error for error in report['errors']))
 
     def test_execution_cost_requires_exact_matrix_counts_and_types(self):
         snapshot, expected = self.execution_snapshot()

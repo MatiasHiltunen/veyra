@@ -20,7 +20,7 @@ EXPECTED_LAYERS = (
     'native_owner_execution', 'native_owner_decoder_audit',
     'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot', 'dispatch_boot',
     'cost_baseline_tests', 'cost_baseline_comparison', 'cost_baseline_smoke',
-    'execution_cost_tests', 'execution_cost', 'model',
+    'execution_cost_tests', 'execution_cost', 'leaf_entry_tests', 'leaf_entry', 'model',
 )
 
 
@@ -84,6 +84,12 @@ def main():
         ('execution_cost', None if args.without_external else
          ['-m', 'execution_cost.runner', '--clang', str(reference_clang),
           '--out', str(ROOT/'execution_cost/results')]),
+        ('leaf_entry_tests', None if args.without_external else
+         ['-m', 'unittest', 'spike.leaf_emitter_tests', 'spike.leaf_checker_tests',
+          'spike.leaf_execution_tests', 'leaf_entry.tests']),
+        ('leaf_entry', None if args.without_external else
+         ['-m', 'leaf_entry.runner', '--clang', str(reference_clang),
+          '--out', str(ROOT/'leaf_entry/results')]),
         ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
     ]
     if tuple(name for name, _ in commands) != EXPECTED_LAYERS:

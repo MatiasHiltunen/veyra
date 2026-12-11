@@ -305,10 +305,30 @@ def _verify(elf: bytes, manifest: dict) -> dict:
     for f in functions:
         name, start, end = f["name"], f["start"], f["end"]
         code = [bypc[pc] for pc in range(start, end, 4)]
+        leaf = "entry_recipe" in f
+        if leaf:
+            need(type(f["entry_recipe"]) is str and f["entry_recipe"] == "leaf16-v1",
+                 f"{name} has an unknown entry recipe")
+            need(f.get("bank") == "bank0", f"{name}: leaf16-v1 requires helper-free bank0")
         saved, available = _bank(f.get("bank"))
         nsave = len(saved)
-        need(len(code) >= 14 + nsave + 6 + nsave + 4, f"{name} is too short for guarded entry/return")
-        body_start = start + (14 + nsave) * 4
+        # The opt-in recipe has an F=16 frame fixed before the source body.
+        # Reconstruct the canonical E constant from actual bytes; metadata never
+        # selects a shorter guard, omits a high chunk, or grants frame storage.
+        entry_words = 14 + nsave
+        if leaf:
+            need(len(code) >= 18, f"{name} is too short for leaf16-v1 entry/return")
+            expect(code[0], "movz", rd=15, shift=0)
+            E = code[0].imm
+            chunks = 1
+            if code[1].op == "movk":
+                expect(code[1], "movk", rd=15, shift=16)
+                need(code[1].imm > 0, f"{name}: leaf16-v1 forbids a redundant zero high E chunk")
+                E |= code[1].imm << 16
+                chunks = 2
+            entry_words = chunks + 7
+        need(len(code) >= entry_words + 6 + nsave + 4, f"{name} is too short for guarded entry/return")
+        body_start = start + entry_words * 4
         abort = end - 4
         epilogue = end - (nsave + 4) * 4
         overflow = epilogue - 12
@@ -316,20 +336,32 @@ def _verify(elf: bytes, manifest: dict) -> dict:
         need(ret_start >= body_start, f"{name} has no body/return extent")
         need(f.get("body_start") == body_start and f.get("overflow") == overflow and f.get("epilogue") == epilogue and f.get("stack_abort") == abort,
              f"{name} proposed protection/return boundaries disagree with decoded layout")
-        E = _chunks(code, 0, 15)
-        expect(code[2], "add_imm", rd=16, rn=31, imm=0, flags=False)
-        expect(code[3], "sub_reg", rd=16, rn=16, rm=28, shift=0, flags=True)
-        expect(code[4], "b_cond", cond=3, target=abort)
-        expect(code[5], "sub_reg", rd=31, rn=16, rm=15, shift=0, flags=True)
-        expect(code[6], "b_cond", cond=3, target=abort)
-        F = _chunks(code, 7, 15)
-        expect(code[9], "sub_imm", rd=15, rn=15, imm=16, flags=False)
-        expect(code[10], "stp", rd=29, rt2=30, rn=31, imm=-16, mode="pre")
-        expect(code[11], "add_imm", rd=29, rn=31, imm=0, flags=False)
-        expect(code[12], "sub_reg", rd=16, rn=29, rm=15, shift=0, flags=False)
-        expect(code[13], "add_imm", rd=31, rn=16, imm=0, flags=False)
-        for j, reg in enumerate(saved):
-            expect(code[14 + j], "stur", rd=reg, rn=29, imm=-8 * (j + 1))
+        if leaf:
+            expect(code[chunks], "add_imm", rd=16, rn=31, imm=0, flags=False)
+            expect(code[chunks + 1], "sub_reg", rd=16, rn=16, rm=28, shift=0, flags=True)
+            expect(code[chunks + 2], "b_cond", cond=3, target=abort)
+            expect(code[chunks + 3], "sub_reg", rd=31, rn=16, rm=15, shift=0, flags=True)
+            expect(code[chunks + 4], "b_cond", cond=3, target=abort)
+            expect(code[chunks + 5], "stp", rd=29, rt2=30, rn=31, imm=-16, mode="pre")
+            expect(code[chunks + 6], "add_imm", rd=29, rn=31, imm=0, flags=False)
+            F = 16  # Derived from the exact sole SP-decrement/store above.
+            integer(f.get("F"), f"{name} fixed leaf frame", 16, 16)
+            integer(f.get("E"), f"{name} fixed leaf headroom", 16, MAX_FRAME + 16)
+        else:
+            E = _chunks(code, 0, 15)
+            expect(code[2], "add_imm", rd=16, rn=31, imm=0, flags=False)
+            expect(code[3], "sub_reg", rd=16, rn=16, rm=28, shift=0, flags=True)
+            expect(code[4], "b_cond", cond=3, target=abort)
+            expect(code[5], "sub_reg", rd=31, rn=16, rm=15, shift=0, flags=True)
+            expect(code[6], "b_cond", cond=3, target=abort)
+            F = _chunks(code, 7, 15)
+            expect(code[9], "sub_imm", rd=15, rn=15, imm=16, flags=False)
+            expect(code[10], "stp", rd=29, rt2=30, rn=31, imm=-16, mode="pre")
+            expect(code[11], "add_imm", rd=29, rn=31, imm=0, flags=False)
+            expect(code[12], "sub_reg", rd=16, rn=29, rm=15, shift=0, flags=False)
+            expect(code[13], "add_imm", rd=31, rn=16, imm=0, flags=False)
+            for j, reg in enumerate(saved):
+                expect(code[14 + j], "stur", rd=reg, rn=29, imm=-8 * (j + 1))
         K = integer(f.get("K"), f"{name} cleanup credit", 0, MAX_FRAME)
         B = integer(f.get("B"), f"{name} ceiling", 16, 16 * MAX_FRAME)
         need(F % 16 == K % 16 == B % 16 == 0 and 16 + nsave * 8 <= F <= MAX_FRAME,
@@ -337,14 +369,17 @@ def _verify(elf: bytes, manifest: dict) -> dict:
         need(E == F + K <= 2 * MAX_FRAME and E <= B,
              f"{name} F/E separation, credit equation or admission ceiling violation")
         need(f.get("F") == F and f.get("E") == E, f"{name} final F/E materializations disagree with metadata")
-        for j, (kind, value) in enumerate((("headroom_E_lo16", E & 65535), ("headroom_E_hi16", E >> 16))):
-            native_sites[start + j * 4] = {"kind": kind, "value": value, "target_rva": None,
-                                         "target": f"{name}:E", "pair": f"{name}:E"}
-        for j, (kind, value) in enumerate((("frame_F_lo16", F & 65535), ("frame_F_hi16", F >> 16))):
-            native_sites[start + (7 + j) * 4] = {"kind": kind, "value": value, "target_rva": None,
-                                               "target": f"{name}:F", "pair": f"{name}:F"}
+        if not leaf:
+            for j, (kind, value) in enumerate((("headroom_E_lo16", E & 65535), ("headroom_E_hi16", E >> 16))):
+                native_sites[start + j * 4] = {"kind": kind, "value": value, "target_rva": None,
+                                             "target": f"{name}:E", "pair": f"{name}:E"}
+            for j, (kind, value) in enumerate((("frame_F_lo16", F & 65535), ("frame_F_hi16", F >> 16))):
+                native_sites[start + (7 + j) * 4] = {"kind": kind, "value": value, "target_rva": None,
+                                                   "target": f"{name}:F", "pair": f"{name}:F"}
         locals_ = f.get("locals")
         need(type(locals_) is list, f"{name} locals are not a list")
+        if leaf:
+            need(not locals_, f"{name}: leaf16-v1 has no local storage")
         local_offsets: set[int] = set()
         local_names: set[str] = set()
         next_offset = nsave * 8 + 8
@@ -503,6 +538,8 @@ def _verify(elf: bytes, manifest: dict) -> dict:
         derived.append({"name": name, "start": start, "end": end, "bank": f["bank"],
                         "F": F, "K": K, "E": E, "B": B, "locals_bytes": sum(x["size"] for x in locals_),
                         "calls": calls, "instructions": len(code)})
+        if leaf:
+            derived[-1]["entry_recipe"] = "leaf16-v1"
 
     # Every admitted branch is part of a recognized protection/return recipe.
     # Re-derive immediate sites, allowing no metadata proposal to alter opcode,

@@ -1,0 +1,2562 @@
+{
+  "ci_isolation_tests": "test_all_boot_layers_require_their_own_execution_evidence (__main__.EvidenceIsolationTests.test_all_boot_layers_require_their_own_execution_evidence) ... ok\ntest_boot_requested_without_actual_cases_is_not_full_evidence (__main__.EvidenceIsolationTests.test_boot_requested_without_actual_cases_is_not_full_evidence) ... ok\ntest_boot_skip_cannot_be_a_full_gate (__main__.EvidenceIsolationTests.test_boot_skip_cannot_be_a_full_gate) ... ok\ntest_build_record_is_bound_and_retained (__main__.EvidenceIsolationTests.test_build_record_is_bound_and_retained) ... ok\ntest_build_record_must_bind_recipe_source_and_actual_binary (__main__.EvidenceIsolationTests.test_build_record_must_bind_recipe_source_and_actual_binary) ... ok\ntest_cost_smoke_requires_its_fresh_bound_evidence_validator (__main__.EvidenceIsolationTests.test_cost_smoke_requires_its_fresh_bound_evidence_validator) ... ok\ntest_execution_cost_cannot_validate_without_compiler (__main__.EvidenceIsolationTests.test_execution_cost_cannot_validate_without_compiler) ... ok\ntest_execution_cost_changed_toolchain_fails_after_gate (__main__.EvidenceIsolationTests.test_execution_cost_changed_toolchain_fails_after_gate) ... ok\ntest_execution_cost_compiler_is_forwarded_and_revalidated (__main__.EvidenceIsolationTests.test_execution_cost_compiler_is_forwarded_and_revalidated) ... ok\ntest_execution_cost_missing_compiler_fails_before_gate (__main__.EvidenceIsolationTests.test_execution_cost_missing_compiler_fails_before_gate) ... ok\ntest_execution_cost_requires_compiler_request_flag (__main__.EvidenceIsolationTests.test_execution_cost_requires_compiler_request_flag) ... ok\ntest_execution_cost_requires_exact_matrix_counts_and_types (__main__.EvidenceIsolationTests.test_execution_cost_requires_exact_matrix_counts_and_types) ... ok\ntest_execution_cost_uses_copied_replay_code_and_pinned_compiler (__main__.EvidenceIsolationTests.test_execution_cost_uses_copied_replay_code_and_pinned_compiler) ... ok\ntest_failed_run_cannot_reuse_old_success_or_late_reports (__main__.EvidenceIsolationTests.test_failed_run_cannot_reuse_old_success_or_late_reports) ... ok\ntest_leaf_entry_only_gate_still_requires_toolchain_before_launch (__main__.EvidenceIsolationTests.test_leaf_entry_only_gate_still_requires_toolchain_before_launch) ... ok\ntest_leaf_entry_rejects_missing_partial_or_mistyped_evidence (__main__.EvidenceIsolationTests.test_leaf_entry_rejects_missing_partial_or_mistyped_evidence) ... ok\ntest_leaf_entry_requires_fresh_copied_code_replay (__main__.EvidenceIsolationTests.test_leaf_entry_requires_fresh_copied_code_replay) ... ok\ntest_leaf_entry_requires_pinned_compiler_and_requested_reference (__main__.EvidenceIsolationTests.test_leaf_entry_requires_pinned_compiler_and_requested_reference) ... ok\ntest_missing_log_or_source_file_masquerading_as_log_fails (__main__.EvidenceIsolationTests.test_missing_log_or_source_file_masquerading_as_log_fails) ... ok\ntest_nested_artifact_target_and_explicit_dependencies (__main__.EvidenceIsolationTests.test_nested_artifact_target_and_explicit_dependencies) ... ok\ntest_nonempty_artifact_target_is_preserved (__main__.EvidenceIsolationTests.test_nonempty_artifact_target_is_preserved) ... ok\ntest_qemu_dependency_cannot_change_during_gate (__main__.EvidenceIsolationTests.test_qemu_dependency_cannot_change_during_gate) ... ok\ntest_reference_compiler_pin_code_runs_from_snapshot (__main__.EvidenceIsolationTests.test_reference_compiler_pin_code_runs_from_snapshot) ... ok\ntest_reference_compiler_rejects_snapshot_pin_failure (__main__.EvidenceIsolationTests.test_reference_compiler_rejects_snapshot_pin_failure) ... ok\ntest_skipped_incomplete_and_noninteger_successes_fail (__main__.EvidenceIsolationTests.test_skipped_incomplete_and_noninteger_successes_fail) ... ok\ntest_source_mutation_fails_without_modifying_original (__main__.EvidenceIsolationTests.test_source_mutation_fails_without_modifying_original) ... ok\ntest_success_uses_current_copy_and_preserves_original_evidence (__main__.EvidenceIsolationTests.test_success_uses_current_copy_and_preserves_original_evidence) ... ok\ntest_wrong_cached_jar_fails_before_running_gate (__main__.EvidenceIsolationTests.test_wrong_cached_jar_fails_before_running_gate) ... ok\n\n----------------------------------------------------------------------\nRan 28 tests in 0.916s\n\nOK\n",
+  "format": "veyra-r14-full-gate-record-1",
+  "full_gate_matrix_result": {
+    "aggregate": {
+      "chain_n0_bank0": {
+        "ok": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 216
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 216
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 22,
+              "min": 22,
+              "total": 2376
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 216
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1728
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 216
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 9,
+              "min": 9,
+              "total": 972
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 108
+        },
+        "stack_abort": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 378
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 432
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 378
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 54
+        }
+      },
+      "chain_n1_bank0": {
+        "ok": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 18,
+              "min": 18,
+              "total": 1620
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 24,
+              "min": 24,
+              "total": 2160
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 990
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 90
+        },
+        "overflow": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 18,
+              "min": 18,
+              "total": 432
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 48
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 48
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 24,
+              "min": 24,
+              "total": 576
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 48
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 384
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 48
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 11,
+              "min": 11,
+              "total": 264
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 24
+        },
+        "stack_abort": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 399
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 456
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 399
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 57
+        }
+      },
+      "chain_n64_bank0": {
+        "ok": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 144,
+              "min": 144,
+              "total": 10368
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 150,
+              "min": 150,
+              "total": 10800
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 137,
+              "total": 9864
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 72
+        },
+        "overflow": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 144,
+              "min": 18,
+              "total": 31908
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 852
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 852
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 150,
+              "min": 24,
+              "total": 34464
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 852
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 6816
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 852
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 137,
+              "min": 12,
+              "total": 29346
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 426
+        },
+        "stack_abort": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 1743
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 1992
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 1743
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 249
+        }
+      },
+      "chain_n8_bank0": {
+        "ok": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 32,
+              "min": 32,
+              "total": 2304
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 38,
+              "min": 38,
+              "total": 2736
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1152
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 144
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 25,
+              "total": 1800
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 72
+        },
+        "overflow": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 32,
+              "min": 18,
+              "total": 1992
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 38,
+              "min": 24,
+              "total": 2532
+            },
+            "max_stack_depth": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_read_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            },
+            "memory_write_bytes": {
+              "max": 16,
+              "min": 16,
+              "total": 1440
+            },
+            "memory_write_count": {
+              "max": 2,
+              "min": 2,
+              "total": 180
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 25,
+              "min": 12,
+              "total": 1446
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 90
+        },
+        "stack_abort": {
+          "leaf16": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 567
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "legacy": {
+            "instruction_count": {
+              "max": 8,
+              "min": 8,
+              "total": 648
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "reference": {
+            "instruction_count": {
+              "max": 7,
+              "min": 7,
+              "total": 567
+            },
+            "max_stack_depth": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_read_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_bytes": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            },
+            "memory_write_count": {
+              "max": 0,
+              "min": 0,
+              "total": 0
+            }
+          },
+          "triples": 81
+        }
+      }
+    },
+    "build_sample_count": 40,
+    "claims": {
+      "actual_a64_executions": true,
+      "architectural_instruction_counts": true,
+      "fresh_process_host_build_costs": true,
+      "general_C09_completed": false,
+      "performance_thresholds": null,
+      "source_correspondence_proved": false,
+      "target_cycles_measured": false,
+      "target_latency_measured": false
+    },
+    "format": "veyra-leaf-entry-cost-1",
+    "freeze_sha256": "271ea4672e489f3beb860d82384f67744d1aac42ed31a03a5485c8f0f2a71782",
+    "inventory": {
+      "cost/00_chain_n0_bank0_legacy/image.elf": {
+        "bytes": 4200,
+        "sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f"
+      },
+      "cost/00_chain_n0_bank0_legacy/manifest.json": {
+        "bytes": 2331,
+        "sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+      },
+      "cost/00_chain_n0_bank0_legacy/sample.json": {
+        "bytes": 1464,
+        "sha256": "2cc228dc964c8ed1fda7f8456779ceecc61be679700f6532f6dd04162969e731"
+      },
+      "cost/00_chain_n0_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "1a471a77dff78297e7b32a3e129c0a4f4f08b81ea76c36b525d88a669658d013"
+      },
+      "cost/01_chain_n0_bank0_leaf16/image.elf": {
+        "bytes": 4176,
+        "sha256": "987e491d57d7b8f466edc433017a409a4c44f75904e1b46c6714c0be7e1f4d71"
+      },
+      "cost/01_chain_n0_bank0_leaf16/manifest.json": {
+        "bytes": 2254,
+        "sha256": "232e2a9bfa5ee1f7c477c66ede8843b58165ed8628a7ca783827c428ead782e2"
+      },
+      "cost/01_chain_n0_bank0_leaf16/sample.json": {
+        "bytes": 1459,
+        "sha256": "3712cd6818861f3f104284ba3bcbbea22ff53f4c8d0e4fb574b4edfdfb77a2d4"
+      },
+      "cost/01_chain_n0_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "32b21953a967147f42f441016eec689d7addfdaa43e1b8ae7ba6be9604d1c4ae"
+      },
+      "cost/02_chain_n0_bank0_leaf16/image.elf": {
+        "bytes": 4176,
+        "sha256": "987e491d57d7b8f466edc433017a409a4c44f75904e1b46c6714c0be7e1f4d71"
+      },
+      "cost/02_chain_n0_bank0_leaf16/manifest.json": {
+        "bytes": 2254,
+        "sha256": "232e2a9bfa5ee1f7c477c66ede8843b58165ed8628a7ca783827c428ead782e2"
+      },
+      "cost/02_chain_n0_bank0_leaf16/sample.json": {
+        "bytes": 1461,
+        "sha256": "7c87cf04fd9191d2157099059b12dddd7a4a6812f9ba2de85d4ed4e180d97d2a"
+      },
+      "cost/02_chain_n0_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "32b21953a967147f42f441016eec689d7addfdaa43e1b8ae7ba6be9604d1c4ae"
+      },
+      "cost/03_chain_n0_bank0_legacy/image.elf": {
+        "bytes": 4200,
+        "sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f"
+      },
+      "cost/03_chain_n0_bank0_legacy/manifest.json": {
+        "bytes": 2331,
+        "sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+      },
+      "cost/03_chain_n0_bank0_legacy/sample.json": {
+        "bytes": 1462,
+        "sha256": "a3814fd5d2cd9678db85126df4f0d97d62316e5df7d2fc7733f2f808d5ee5a6a"
+      },
+      "cost/03_chain_n0_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "1a471a77dff78297e7b32a3e129c0a4f4f08b81ea76c36b525d88a669658d013"
+      },
+      "cost/04_chain_n0_bank0_legacy/image.elf": {
+        "bytes": 4200,
+        "sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f"
+      },
+      "cost/04_chain_n0_bank0_legacy/manifest.json": {
+        "bytes": 2331,
+        "sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+      },
+      "cost/04_chain_n0_bank0_legacy/sample.json": {
+        "bytes": 1462,
+        "sha256": "ef4a7e49dfd26668b1f635fde6c47c83863b832e4b2d8ee43a7be4354a439d35"
+      },
+      "cost/04_chain_n0_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "1a471a77dff78297e7b32a3e129c0a4f4f08b81ea76c36b525d88a669658d013"
+      },
+      "cost/05_chain_n0_bank0_leaf16/image.elf": {
+        "bytes": 4176,
+        "sha256": "987e491d57d7b8f466edc433017a409a4c44f75904e1b46c6714c0be7e1f4d71"
+      },
+      "cost/05_chain_n0_bank0_leaf16/manifest.json": {
+        "bytes": 2254,
+        "sha256": "232e2a9bfa5ee1f7c477c66ede8843b58165ed8628a7ca783827c428ead782e2"
+      },
+      "cost/05_chain_n0_bank0_leaf16/sample.json": {
+        "bytes": 1461,
+        "sha256": "4815fa86ac2369b5c3a367bc653339f77d119b166a46941c39a79686c6d97063"
+      },
+      "cost/05_chain_n0_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "32b21953a967147f42f441016eec689d7addfdaa43e1b8ae7ba6be9604d1c4ae"
+      },
+      "cost/06_chain_n0_bank0_leaf16/image.elf": {
+        "bytes": 4176,
+        "sha256": "987e491d57d7b8f466edc433017a409a4c44f75904e1b46c6714c0be7e1f4d71"
+      },
+      "cost/06_chain_n0_bank0_leaf16/manifest.json": {
+        "bytes": 2254,
+        "sha256": "232e2a9bfa5ee1f7c477c66ede8843b58165ed8628a7ca783827c428ead782e2"
+      },
+      "cost/06_chain_n0_bank0_leaf16/sample.json": {
+        "bytes": 1459,
+        "sha256": "6f34ee2af8f93bd0972e915ece9283ad600f40b7175cc8c241a1a207990e1392"
+      },
+      "cost/06_chain_n0_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "32b21953a967147f42f441016eec689d7addfdaa43e1b8ae7ba6be9604d1c4ae"
+      },
+      "cost/07_chain_n0_bank0_legacy/image.elf": {
+        "bytes": 4200,
+        "sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f"
+      },
+      "cost/07_chain_n0_bank0_legacy/manifest.json": {
+        "bytes": 2331,
+        "sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+      },
+      "cost/07_chain_n0_bank0_legacy/sample.json": {
+        "bytes": 1464,
+        "sha256": "f365209c84b910faf751cfab8b617e730801820e6e6644d3e7c541542088c751"
+      },
+      "cost/07_chain_n0_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "1a471a77dff78297e7b32a3e129c0a4f4f08b81ea76c36b525d88a669658d013"
+      },
+      "cost/08_chain_n0_bank0_legacy/image.elf": {
+        "bytes": 4200,
+        "sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f"
+      },
+      "cost/08_chain_n0_bank0_legacy/manifest.json": {
+        "bytes": 2331,
+        "sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+      },
+      "cost/08_chain_n0_bank0_legacy/sample.json": {
+        "bytes": 1462,
+        "sha256": "6c8be27746df5dcd86edb4223cd7ec67ad915f09f616449d7c4fc3c05a66dc17"
+      },
+      "cost/08_chain_n0_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "1a471a77dff78297e7b32a3e129c0a4f4f08b81ea76c36b525d88a669658d013"
+      },
+      "cost/09_chain_n0_bank0_leaf16/image.elf": {
+        "bytes": 4176,
+        "sha256": "987e491d57d7b8f466edc433017a409a4c44f75904e1b46c6714c0be7e1f4d71"
+      },
+      "cost/09_chain_n0_bank0_leaf16/manifest.json": {
+        "bytes": 2254,
+        "sha256": "232e2a9bfa5ee1f7c477c66ede8843b58165ed8628a7ca783827c428ead782e2"
+      },
+      "cost/09_chain_n0_bank0_leaf16/sample.json": {
+        "bytes": 1463,
+        "sha256": "8b45b1857d50568b30591d0d0397df8a90defb70c98258f48e2e06efec563174"
+      },
+      "cost/09_chain_n0_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "32b21953a967147f42f441016eec689d7addfdaa43e1b8ae7ba6be9604d1c4ae"
+      },
+      "cost/10_chain_n1_bank0_legacy/image.elf": {
+        "bytes": 4208,
+        "sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c"
+      },
+      "cost/10_chain_n1_bank0_legacy/manifest.json": {
+        "bytes": 2449,
+        "sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+      },
+      "cost/10_chain_n1_bank0_legacy/sample.json": {
+        "bytes": 1462,
+        "sha256": "8fab84f8c68aca66f44356920eb34965c51a698b5d85591a8fefd806c6a45dbc"
+      },
+      "cost/10_chain_n1_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "4233e4a0af228931b3959f438f56b8bc2bbecec787866eac6713562345970677"
+      },
+      "cost/11_chain_n1_bank0_leaf16/image.elf": {
+        "bytes": 4184,
+        "sha256": "bde9c42c51d9dadb653d0e35292588668f03f9bd2c7cda6a80625200429a9dff"
+      },
+      "cost/11_chain_n1_bank0_leaf16/manifest.json": {
+        "bytes": 2372,
+        "sha256": "7ea12b09ae7963bc1cc9c0bd93a92a3de345ba0d18c916b52409f1ca882f3170"
+      },
+      "cost/11_chain_n1_bank0_leaf16/sample.json": {
+        "bytes": 1459,
+        "sha256": "340cc7946013d58e477c937b4ef5ca640b7b1ede96514098b4a5a50652e06e00"
+      },
+      "cost/11_chain_n1_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "dcd82fb102e7d449185dc88d4fe7e250c417bc751939abb7384429473c8c2d66"
+      },
+      "cost/12_chain_n1_bank0_leaf16/image.elf": {
+        "bytes": 4184,
+        "sha256": "bde9c42c51d9dadb653d0e35292588668f03f9bd2c7cda6a80625200429a9dff"
+      },
+      "cost/12_chain_n1_bank0_leaf16/manifest.json": {
+        "bytes": 2372,
+        "sha256": "7ea12b09ae7963bc1cc9c0bd93a92a3de345ba0d18c916b52409f1ca882f3170"
+      },
+      "cost/12_chain_n1_bank0_leaf16/sample.json": {
+        "bytes": 1461,
+        "sha256": "0695d02221c47c7b7c1e8ff57cd96255d0297747d426b6676ecef31ea239af7b"
+      },
+      "cost/12_chain_n1_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "dcd82fb102e7d449185dc88d4fe7e250c417bc751939abb7384429473c8c2d66"
+      },
+      "cost/13_chain_n1_bank0_legacy/image.elf": {
+        "bytes": 4208,
+        "sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c"
+      },
+      "cost/13_chain_n1_bank0_legacy/manifest.json": {
+        "bytes": 2449,
+        "sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+      },
+      "cost/13_chain_n1_bank0_legacy/sample.json": {
+        "bytes": 1460,
+        "sha256": "54451098720b4625049e785f766be4b314778fe72c65a441c736b33d06ad4fea"
+      },
+      "cost/13_chain_n1_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "4233e4a0af228931b3959f438f56b8bc2bbecec787866eac6713562345970677"
+      },
+      "cost/14_chain_n1_bank0_legacy/image.elf": {
+        "bytes": 4208,
+        "sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c"
+      },
+      "cost/14_chain_n1_bank0_legacy/manifest.json": {
+        "bytes": 2449,
+        "sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+      },
+      "cost/14_chain_n1_bank0_legacy/sample.json": {
+        "bytes": 1460,
+        "sha256": "7de9bd9b72acc642628165609c87bd6e8f468c545b50d87ecbe996ae84fe7e7d"
+      },
+      "cost/14_chain_n1_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "4233e4a0af228931b3959f438f56b8bc2bbecec787866eac6713562345970677"
+      },
+      "cost/15_chain_n1_bank0_leaf16/image.elf": {
+        "bytes": 4184,
+        "sha256": "bde9c42c51d9dadb653d0e35292588668f03f9bd2c7cda6a80625200429a9dff"
+      },
+      "cost/15_chain_n1_bank0_leaf16/manifest.json": {
+        "bytes": 2372,
+        "sha256": "7ea12b09ae7963bc1cc9c0bd93a92a3de345ba0d18c916b52409f1ca882f3170"
+      },
+      "cost/15_chain_n1_bank0_leaf16/sample.json": {
+        "bytes": 1459,
+        "sha256": "9070aea3cf3bb463ec013cfc4895dfc12707448728e03c3370875d0cb18fe079"
+      },
+      "cost/15_chain_n1_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "dcd82fb102e7d449185dc88d4fe7e250c417bc751939abb7384429473c8c2d66"
+      },
+      "cost/16_chain_n1_bank0_leaf16/image.elf": {
+        "bytes": 4184,
+        "sha256": "bde9c42c51d9dadb653d0e35292588668f03f9bd2c7cda6a80625200429a9dff"
+      },
+      "cost/16_chain_n1_bank0_leaf16/manifest.json": {
+        "bytes": 2372,
+        "sha256": "7ea12b09ae7963bc1cc9c0bd93a92a3de345ba0d18c916b52409f1ca882f3170"
+      },
+      "cost/16_chain_n1_bank0_leaf16/sample.json": {
+        "bytes": 1459,
+        "sha256": "b28782089cdd29240455149ebc9977fb8719e2d52bd4f0f79763fa45af088c5a"
+      },
+      "cost/16_chain_n1_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "dcd82fb102e7d449185dc88d4fe7e250c417bc751939abb7384429473c8c2d66"
+      },
+      "cost/17_chain_n1_bank0_legacy/image.elf": {
+        "bytes": 4208,
+        "sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c"
+      },
+      "cost/17_chain_n1_bank0_legacy/manifest.json": {
+        "bytes": 2449,
+        "sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+      },
+      "cost/17_chain_n1_bank0_legacy/sample.json": {
+        "bytes": 1460,
+        "sha256": "e938904e60dc66c4035f004f0fa9d1cc0af264695d4b8966691e31300dc47c69"
+      },
+      "cost/17_chain_n1_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "4233e4a0af228931b3959f438f56b8bc2bbecec787866eac6713562345970677"
+      },
+      "cost/18_chain_n1_bank0_legacy/image.elf": {
+        "bytes": 4208,
+        "sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c"
+      },
+      "cost/18_chain_n1_bank0_legacy/manifest.json": {
+        "bytes": 2449,
+        "sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+      },
+      "cost/18_chain_n1_bank0_legacy/sample.json": {
+        "bytes": 1460,
+        "sha256": "56b2b0026a9709e4d6ef8cdf3d5ee5e1f75c6e3cd35d429c95068c569a4fad13"
+      },
+      "cost/18_chain_n1_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "4233e4a0af228931b3959f438f56b8bc2bbecec787866eac6713562345970677"
+      },
+      "cost/19_chain_n1_bank0_leaf16/image.elf": {
+        "bytes": 4184,
+        "sha256": "bde9c42c51d9dadb653d0e35292588668f03f9bd2c7cda6a80625200429a9dff"
+      },
+      "cost/19_chain_n1_bank0_leaf16/manifest.json": {
+        "bytes": 2372,
+        "sha256": "7ea12b09ae7963bc1cc9c0bd93a92a3de345ba0d18c916b52409f1ca882f3170"
+      },
+      "cost/19_chain_n1_bank0_leaf16/sample.json": {
+        "bytes": 1463,
+        "sha256": "2ee32a7cdc7e14c6329493cf227544a4537fcbd1f5cc89fd8cea7d2bd12adb9f"
+      },
+      "cost/19_chain_n1_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "dcd82fb102e7d449185dc88d4fe7e250c417bc751939abb7384429473c8c2d66"
+      },
+      "cost/20_chain_n8_bank0_legacy/image.elf": {
+        "bytes": 4264,
+        "sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0"
+      },
+      "cost/20_chain_n8_bank0_legacy/manifest.json": {
+        "bytes": 3182,
+        "sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+      },
+      "cost/20_chain_n8_bank0_legacy/sample.json": {
+        "bytes": 1460,
+        "sha256": "cb71bdf7de2bbe26440cd7661ee68445cfe7750b92687de3f4a94d7f8ec96218"
+      },
+      "cost/20_chain_n8_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "c971d87670690812571ebfc1de471cdd9ce39260e826e9118f66ab2754681645"
+      },
+      "cost/21_chain_n8_bank0_leaf16/image.elf": {
+        "bytes": 4240,
+        "sha256": "2155818a6444dc8669cf316e7acaa4bcb351c63de6c2cb7b30fb0fedb2bd407c"
+      },
+      "cost/21_chain_n8_bank0_leaf16/manifest.json": {
+        "bytes": 3108,
+        "sha256": "097f48543eb6b8ce0679e03e6770a47b834cd620a5235d38f9151cff4ab38c4a"
+      },
+      "cost/21_chain_n8_bank0_leaf16/sample.json": {
+        "bytes": 1460,
+        "sha256": "c8955a491989b38b7773ae14c8b8844466b8815c86b254dd18f595a47cc8ac9b"
+      },
+      "cost/21_chain_n8_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "a16728ead8b14966ac0ee39deb3b88bc8d0f4090a77240f81b492648e2460a8e"
+      },
+      "cost/22_chain_n8_bank0_leaf16/image.elf": {
+        "bytes": 4240,
+        "sha256": "2155818a6444dc8669cf316e7acaa4bcb351c63de6c2cb7b30fb0fedb2bd407c"
+      },
+      "cost/22_chain_n8_bank0_leaf16/manifest.json": {
+        "bytes": 3108,
+        "sha256": "097f48543eb6b8ce0679e03e6770a47b834cd620a5235d38f9151cff4ab38c4a"
+      },
+      "cost/22_chain_n8_bank0_leaf16/sample.json": {
+        "bytes": 1460,
+        "sha256": "5f14a869af652bda2052e9b81fa0e7977727afffe7cc46872caa51e24820087e"
+      },
+      "cost/22_chain_n8_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "a16728ead8b14966ac0ee39deb3b88bc8d0f4090a77240f81b492648e2460a8e"
+      },
+      "cost/23_chain_n8_bank0_legacy/image.elf": {
+        "bytes": 4264,
+        "sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0"
+      },
+      "cost/23_chain_n8_bank0_legacy/manifest.json": {
+        "bytes": 3182,
+        "sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+      },
+      "cost/23_chain_n8_bank0_legacy/sample.json": {
+        "bytes": 1468,
+        "sha256": "e8ad26e051025f3f0dca3ce547ed5475722a8ea7be8ef6a5d46f9236b8005581"
+      },
+      "cost/23_chain_n8_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "c971d87670690812571ebfc1de471cdd9ce39260e826e9118f66ab2754681645"
+      },
+      "cost/24_chain_n8_bank0_legacy/image.elf": {
+        "bytes": 4264,
+        "sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0"
+      },
+      "cost/24_chain_n8_bank0_legacy/manifest.json": {
+        "bytes": 3182,
+        "sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+      },
+      "cost/24_chain_n8_bank0_legacy/sample.json": {
+        "bytes": 1464,
+        "sha256": "7de95046cb9804d7bcfd74801dd20afbd370be79ea5b69d1687908d22339b78a"
+      },
+      "cost/24_chain_n8_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "c971d87670690812571ebfc1de471cdd9ce39260e826e9118f66ab2754681645"
+      },
+      "cost/25_chain_n8_bank0_leaf16/image.elf": {
+        "bytes": 4240,
+        "sha256": "2155818a6444dc8669cf316e7acaa4bcb351c63de6c2cb7b30fb0fedb2bd407c"
+      },
+      "cost/25_chain_n8_bank0_leaf16/manifest.json": {
+        "bytes": 3108,
+        "sha256": "097f48543eb6b8ce0679e03e6770a47b834cd620a5235d38f9151cff4ab38c4a"
+      },
+      "cost/25_chain_n8_bank0_leaf16/sample.json": {
+        "bytes": 1462,
+        "sha256": "9d073f73b6c6c80fe1c31e3da4f1024e7431b3b629480ac41c6edb99d85d19da"
+      },
+      "cost/25_chain_n8_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "a16728ead8b14966ac0ee39deb3b88bc8d0f4090a77240f81b492648e2460a8e"
+      },
+      "cost/26_chain_n8_bank0_leaf16/image.elf": {
+        "bytes": 4240,
+        "sha256": "2155818a6444dc8669cf316e7acaa4bcb351c63de6c2cb7b30fb0fedb2bd407c"
+      },
+      "cost/26_chain_n8_bank0_leaf16/manifest.json": {
+        "bytes": 3108,
+        "sha256": "097f48543eb6b8ce0679e03e6770a47b834cd620a5235d38f9151cff4ab38c4a"
+      },
+      "cost/26_chain_n8_bank0_leaf16/sample.json": {
+        "bytes": 1462,
+        "sha256": "5c7f884f9d1202bea102e6dd2da36e4eef0e2e8bf97644fcca86c18e6b141ef7"
+      },
+      "cost/26_chain_n8_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "a16728ead8b14966ac0ee39deb3b88bc8d0f4090a77240f81b492648e2460a8e"
+      },
+      "cost/27_chain_n8_bank0_legacy/image.elf": {
+        "bytes": 4264,
+        "sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0"
+      },
+      "cost/27_chain_n8_bank0_legacy/manifest.json": {
+        "bytes": 3182,
+        "sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+      },
+      "cost/27_chain_n8_bank0_legacy/sample.json": {
+        "bytes": 1460,
+        "sha256": "354c16a851d54b29a4316400ede1bd3badb9a2460bb7ec218fe4f813a5d95f8b"
+      },
+      "cost/27_chain_n8_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "c971d87670690812571ebfc1de471cdd9ce39260e826e9118f66ab2754681645"
+      },
+      "cost/28_chain_n8_bank0_legacy/image.elf": {
+        "bytes": 4264,
+        "sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0"
+      },
+      "cost/28_chain_n8_bank0_legacy/manifest.json": {
+        "bytes": 3182,
+        "sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+      },
+      "cost/28_chain_n8_bank0_legacy/sample.json": {
+        "bytes": 1462,
+        "sha256": "a19ab562b41fe6589df1aa6c41fbbe8e6e9c3e8df974c172b786d932d65c44bf"
+      },
+      "cost/28_chain_n8_bank0_legacy/verdict.json": {
+        "bytes": 743,
+        "sha256": "c971d87670690812571ebfc1de471cdd9ce39260e826e9118f66ab2754681645"
+      },
+      "cost/29_chain_n8_bank0_leaf16/image.elf": {
+        "bytes": 4240,
+        "sha256": "2155818a6444dc8669cf316e7acaa4bcb351c63de6c2cb7b30fb0fedb2bd407c"
+      },
+      "cost/29_chain_n8_bank0_leaf16/manifest.json": {
+        "bytes": 3108,
+        "sha256": "097f48543eb6b8ce0679e03e6770a47b834cd620a5235d38f9151cff4ab38c4a"
+      },
+      "cost/29_chain_n8_bank0_leaf16/sample.json": {
+        "bytes": 1460,
+        "sha256": "c5c2b040d4c4ed2c8453b0bc6e339d21ef47169e7daaf206b645d32dadc5688f"
+      },
+      "cost/29_chain_n8_bank0_leaf16/verdict.json": {
+        "bytes": 770,
+        "sha256": "a16728ead8b14966ac0ee39deb3b88bc8d0f4090a77240f81b492648e2460a8e"
+      },
+      "cost/30_chain_n64_bank0_legacy/image.elf": {
+        "bytes": 4712,
+        "sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522"
+      },
+      "cost/30_chain_n64_bank0_legacy/manifest.json": {
+        "bytes": 9062,
+        "sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+      },
+      "cost/30_chain_n64_bank0_legacy/sample.json": {
+        "bytes": 1468,
+        "sha256": "3c7611dde2d4141f48d18016dd5d2dfbd58d9469b5d69eee8d0342391cda29df"
+      },
+      "cost/30_chain_n64_bank0_legacy/verdict.json": {
+        "bytes": 745,
+        "sha256": "089810294b9cc808397dd8b23f5ef6812bcc53c116d1f33b4f5a6d42fb448e8c"
+      },
+      "cost/31_chain_n64_bank0_leaf16/image.elf": {
+        "bytes": 4688,
+        "sha256": "6d58270a39bb654dd0259a8f4f2eba0d4e0be1ec0b38cff99fb613fabaa49b70"
+      },
+      "cost/31_chain_n64_bank0_leaf16/manifest.json": {
+        "bytes": 8988,
+        "sha256": "fc9a3557421a79ff021b767a10c4ade0d0cc1e09e121422f26efa4c484bd18d9"
+      },
+      "cost/31_chain_n64_bank0_leaf16/sample.json": {
+        "bytes": 1472,
+        "sha256": "d0e9489ec05740a355e15f2630dea39f1be3a9c1aff22ab23cad6aa1790d7c0f"
+      },
+      "cost/31_chain_n64_bank0_leaf16/verdict.json": {
+        "bytes": 772,
+        "sha256": "e8f4a353af6c61b5e1f4fdec83a2cd44aeb7138df3dea472a5a001b55b9d4605"
+      },
+      "cost/32_chain_n64_bank0_leaf16/image.elf": {
+        "bytes": 4688,
+        "sha256": "6d58270a39bb654dd0259a8f4f2eba0d4e0be1ec0b38cff99fb613fabaa49b70"
+      },
+      "cost/32_chain_n64_bank0_leaf16/manifest.json": {
+        "bytes": 8988,
+        "sha256": "fc9a3557421a79ff021b767a10c4ade0d0cc1e09e121422f26efa4c484bd18d9"
+      },
+      "cost/32_chain_n64_bank0_leaf16/sample.json": {
+        "bytes": 1466,
+        "sha256": "6f2427c3b36bacd1a2ae36f723c2ccaec77001c89b0a87e75f1920c1be6fbaab"
+      },
+      "cost/32_chain_n64_bank0_leaf16/verdict.json": {
+        "bytes": 772,
+        "sha256": "e8f4a353af6c61b5e1f4fdec83a2cd44aeb7138df3dea472a5a001b55b9d4605"
+      },
+      "cost/33_chain_n64_bank0_legacy/image.elf": {
+        "bytes": 4712,
+        "sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522"
+      },
+      "cost/33_chain_n64_bank0_legacy/manifest.json": {
+        "bytes": 9062,
+        "sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+      },
+      "cost/33_chain_n64_bank0_legacy/sample.json": {
+        "bytes": 1466,
+        "sha256": "f7c26bf32e75f01532c4d604fd22496b37674ef61a32102be4ea1cdd19424519"
+      },
+      "cost/33_chain_n64_bank0_legacy/verdict.json": {
+        "bytes": 745,
+        "sha256": "089810294b9cc808397dd8b23f5ef6812bcc53c116d1f33b4f5a6d42fb448e8c"
+      },
+      "cost/34_chain_n64_bank0_legacy/image.elf": {
+        "bytes": 4712,
+        "sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522"
+      },
+      "cost/34_chain_n64_bank0_legacy/manifest.json": {
+        "bytes": 9062,
+        "sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+      },
+      "cost/34_chain_n64_bank0_legacy/sample.json": {
+        "bytes": 1466,
+        "sha256": "9b239644e00a9d25a3484498f4b61d1b71ec32fa8ef75782520f526d789b18a7"
+      },
+      "cost/34_chain_n64_bank0_legacy/verdict.json": {
+        "bytes": 745,
+        "sha256": "089810294b9cc808397dd8b23f5ef6812bcc53c116d1f33b4f5a6d42fb448e8c"
+      },
+      "cost/35_chain_n64_bank0_leaf16/image.elf": {
+        "bytes": 4688,
+        "sha256": "6d58270a39bb654dd0259a8f4f2eba0d4e0be1ec0b38cff99fb613fabaa49b70"
+      },
+      "cost/35_chain_n64_bank0_leaf16/manifest.json": {
+        "bytes": 8988,
+        "sha256": "fc9a3557421a79ff021b767a10c4ade0d0cc1e09e121422f26efa4c484bd18d9"
+      },
+      "cost/35_chain_n64_bank0_leaf16/sample.json": {
+        "bytes": 1468,
+        "sha256": "b5ea12c013e14a2620dfe67501a339c3c536667dd72fecf41c702e8d680c3dbc"
+      },
+      "cost/35_chain_n64_bank0_leaf16/verdict.json": {
+        "bytes": 772,
+        "sha256": "e8f4a353af6c61b5e1f4fdec83a2cd44aeb7138df3dea472a5a001b55b9d4605"
+      },
+      "cost/36_chain_n64_bank0_leaf16/image.elf": {
+        "bytes": 4688,
+        "sha256": "6d58270a39bb654dd0259a8f4f2eba0d4e0be1ec0b38cff99fb613fabaa49b70"
+      },
+      "cost/36_chain_n64_bank0_leaf16/manifest.json": {
+        "bytes": 8988,
+        "sha256": "fc9a3557421a79ff021b767a10c4ade0d0cc1e09e121422f26efa4c484bd18d9"
+      },
+      "cost/36_chain_n64_bank0_leaf16/sample.json": {
+        "bytes": 1468,
+        "sha256": "63ef69f5eba5ec8daa16ce05fbbf0d2ad1395189bc5eb71b2d1d2d6a23bda886"
+      },
+      "cost/36_chain_n64_bank0_leaf16/verdict.json": {
+        "bytes": 772,
+        "sha256": "e8f4a353af6c61b5e1f4fdec83a2cd44aeb7138df3dea472a5a001b55b9d4605"
+      },
+      "cost/37_chain_n64_bank0_legacy/image.elf": {
+        "bytes": 4712,
+        "sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522"
+      },
+      "cost/37_chain_n64_bank0_legacy/manifest.json": {
+        "bytes": 9062,
+        "sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+      },
+      "cost/37_chain_n64_bank0_legacy/sample.json": {
+        "bytes": 1466,
+        "sha256": "865c4d2be7df5245428d8285e000c1c8739eeb88d3553480661628c31f8d3f36"
+      },
+      "cost/37_chain_n64_bank0_legacy/verdict.json": {
+        "bytes": 745,
+        "sha256": "089810294b9cc808397dd8b23f5ef6812bcc53c116d1f33b4f5a6d42fb448e8c"
+      },
+      "cost/38_chain_n64_bank0_legacy/image.elf": {
+        "bytes": 4712,
+        "sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522"
+      },
+      "cost/38_chain_n64_bank0_legacy/manifest.json": {
+        "bytes": 9062,
+        "sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+      },
+      "cost/38_chain_n64_bank0_legacy/sample.json": {
+        "bytes": 1468,
+        "sha256": "a1a677db241a772396f04b009afed01352a3eef683f4b24a08cb32658e25775f"
+      },
+      "cost/38_chain_n64_bank0_legacy/verdict.json": {
+        "bytes": 745,
+        "sha256": "089810294b9cc808397dd8b23f5ef6812bcc53c116d1f33b4f5a6d42fb448e8c"
+      },
+      "cost/39_chain_n64_bank0_leaf16/image.elf": {
+        "bytes": 4688,
+        "sha256": "6d58270a39bb654dd0259a8f4f2eba0d4e0be1ec0b38cff99fb613fabaa49b70"
+      },
+      "cost/39_chain_n64_bank0_leaf16/manifest.json": {
+        "bytes": 8988,
+        "sha256": "fc9a3557421a79ff021b767a10c4ade0d0cc1e09e121422f26efa4c484bd18d9"
+      },
+      "cost/39_chain_n64_bank0_leaf16/sample.json": {
+        "bytes": 1468,
+        "sha256": "1a6a16d3743113a40588b6e7b990b490d8640a8dee76f81e4c7af4375ef86053"
+      },
+      "cost/39_chain_n64_bank0_leaf16/verdict.json": {
+        "bytes": 772,
+        "sha256": "e8f4a353af6c61b5e1f4fdec83a2cd44aeb7138df3dea472a5a001b55b9d4605"
+      },
+      "costs.json": {
+        "bytes": 63276,
+        "sha256": "5a8bc3c2b8134009a35b7e6592b23c9692cec41dfaa568d22e8f95718cf18747"
+      },
+      "freeze.json": {
+        "bytes": 5439,
+        "sha256": "271ea4672e489f3beb860d82384f67744d1aac42ed31a03a5485c8f0f2a71782"
+      },
+      "leaf16/chain_n0_bank0/image.elf": {
+        "bytes": 4176,
+        "sha256": "987e491d57d7b8f466edc433017a409a4c44f75904e1b46c6714c0be7e1f4d71"
+      },
+      "leaf16/chain_n0_bank0/manifest.json": {
+        "bytes": 2254,
+        "sha256": "232e2a9bfa5ee1f7c477c66ede8843b58165ed8628a7ca783827c428ead782e2"
+      },
+      "leaf16/chain_n0_bank0/source.veyra": {
+        "bytes": 134,
+        "sha256": "4e8d819495e0ab9922fde8acc1122ec7fa1909db903a659f0b28c91a385594dc"
+      },
+      "leaf16/chain_n0_bank0/stats.json": {
+        "bytes": 815,
+        "sha256": "e96ed1db5d12cb9fb92066abd8eeaa01938f41d7e95d308b51925aa3dc803d39"
+      },
+      "leaf16/chain_n1_bank0/image.elf": {
+        "bytes": 4184,
+        "sha256": "bde9c42c51d9dadb653d0e35292588668f03f9bd2c7cda6a80625200429a9dff"
+      },
+      "leaf16/chain_n1_bank0/manifest.json": {
+        "bytes": 2372,
+        "sha256": "7ea12b09ae7963bc1cc9c0bd93a92a3de345ba0d18c916b52409f1ca882f3170"
+      },
+      "leaf16/chain_n1_bank0/source.veyra": {
+        "bytes": 151,
+        "sha256": "ce93ff48c373c0ab7d30680150637b8d873296f9ba53869085adbd2d98a9b103"
+      },
+      "leaf16/chain_n1_bank0/stats.json": {
+        "bytes": 821,
+        "sha256": "9664691d271ee61714b53c30d684a8a7581eb679bc7e81aace4cad61f23e5b21"
+      },
+      "leaf16/chain_n64_bank0/image.elf": {
+        "bytes": 4688,
+        "sha256": "6d58270a39bb654dd0259a8f4f2eba0d4e0be1ec0b38cff99fb613fabaa49b70"
+      },
+      "leaf16/chain_n64_bank0/manifest.json": {
+        "bytes": 8988,
+        "sha256": "fc9a3557421a79ff021b767a10c4ade0d0cc1e09e121422f26efa4c484bd18d9"
+      },
+      "leaf16/chain_n64_bank0/source.veyra": {
+        "bytes": 1222,
+        "sha256": "c414bf382d12488ffeecaa9e671c4966a57da6343707a4a8d172b83d2dae53b4"
+      },
+      "leaf16/chain_n64_bank0/stats.json": {
+        "bytes": 1272,
+        "sha256": "a660ab2f03deb64dd961fa9ae65e4c6e86a7574634d6f09a5272c51eb1639eef"
+      },
+      "leaf16/chain_n8_bank0/image.elf": {
+        "bytes": 4240,
+        "sha256": "2155818a6444dc8669cf316e7acaa4bcb351c63de6c2cb7b30fb0fedb2bd407c"
+      },
+      "leaf16/chain_n8_bank0/manifest.json": {
+        "bytes": 3108,
+        "sha256": "097f48543eb6b8ce0679e03e6770a47b834cd620a5235d38f9151cff4ab38c4a"
+      },
+      "leaf16/chain_n8_bank0/source.veyra": {
+        "bytes": 270,
+        "sha256": "1235b58cecc7f1a56dc23f7c0b45ac0dcd5dcd1930d4336ca97ec55a2d12d6b3"
+      },
+      "leaf16/chain_n8_bank0/stats.json": {
+        "bytes": 877,
+        "sha256": "73cafd6d57dfccf2fefd551672d936e4df608d1d5271088ac362aa27fc50735a"
+      },
+      "legacy/chain_n0_bank0/image.elf": {
+        "bytes": 4200,
+        "sha256": "367b174b3db355feab8471e40a178915bb84da8658e83ce15f33d4bfe79fef5f"
+      },
+      "legacy/chain_n0_bank0/manifest.json": {
+        "bytes": 2331,
+        "sha256": "f3d0710222de1286fb50401fdb4d03c168ab391dfa534cf76b16ade1a93f49c3"
+      },
+      "legacy/chain_n0_bank0/source.veyra": {
+        "bytes": 118,
+        "sha256": "a7e90831c41b034d50370f42840d1c729abab87d5eb2f2ce212daa2cae344ea2"
+      },
+      "legacy/chain_n0_bank0/stats.json": {
+        "bytes": 817,
+        "sha256": "055a4cc52be019e96135c9bf732434f500c7a230d9b080ec4cd11bb58efafe3b"
+      },
+      "legacy/chain_n1_bank0/image.elf": {
+        "bytes": 4208,
+        "sha256": "5ce09dbd4e2db146a54bbbd6df10ea6046a4eba829d10aa070d227401ae0ca9c"
+      },
+      "legacy/chain_n1_bank0/manifest.json": {
+        "bytes": 2449,
+        "sha256": "812b7d1c731bc79dbff65a3b3b0cfba442cf82b32de760a2abaf86299168c187"
+      },
+      "legacy/chain_n1_bank0/source.veyra": {
+        "bytes": 135,
+        "sha256": "7ac3a2c911ec7cdd3894a1103c13bf84239fe848a5c0b18822bed06b07ee2ad5"
+      },
+      "legacy/chain_n1_bank0/stats.json": {
+        "bytes": 823,
+        "sha256": "3e8c81c28ffb3a64139fdb4ef064ff7acc080df66bb3e2268a15f43d4972dca3"
+      },
+      "legacy/chain_n64_bank0/image.elf": {
+        "bytes": 4712,
+        "sha256": "8ecbfcc02d5e56937687eb7bbc2b8082837ce59e1fa578184aa40cec51af7522"
+      },
+      "legacy/chain_n64_bank0/manifest.json": {
+        "bytes": 9062,
+        "sha256": "22ef71475b3c91156e7dd6948b0bb56884f8864ee256b1611d772819bd2fa419"
+      },
+      "legacy/chain_n64_bank0/source.veyra": {
+        "bytes": 1206,
+        "sha256": "6ac5b93741febe5b8f4936a44d3a586fbc2f052bec3ef9fdf372a6dafd41a8d5"
+      },
+      "legacy/chain_n64_bank0/stats.json": {
+        "bytes": 1272,
+        "sha256": "e22ffeb4e86a7ababd512db2831b509d4942350cc44d2af13c0e9723b45cf95e"
+      },
+      "legacy/chain_n8_bank0/image.elf": {
+        "bytes": 4264,
+        "sha256": "dc2e7f88eeb0c98716b9788f88735984a71a7b557d404feae1ecd278822e58c0"
+      },
+      "legacy/chain_n8_bank0/manifest.json": {
+        "bytes": 3182,
+        "sha256": "dd3789e4b940d2b24f8a2f4683ddfe63c4966081ee513bbbe7352fe4ea9d920f"
+      },
+      "legacy/chain_n8_bank0/source.veyra": {
+        "bytes": 254,
+        "sha256": "3a6860ed4aa53bdd62ba5d1f2109418c2704116add148ce3dae465d63b98c83a"
+      },
+      "legacy/chain_n8_bank0/stats.json": {
+        "bytes": 877,
+        "sha256": "0d442e543ed2f21319a47b5c676e02e33ddad784a56f97a09407b9a356574e02"
+      },
+      "observations.jsonl": {
+        "bytes": 14390034,
+        "sha256": "a4d244647bef7d429ddca6da892a6b93dd229b3b21f2cafdecb03a465a9e7871"
+      },
+      "reference/n0/kernel.c": {
+        "bytes": 367,
+        "sha256": "a8cab48f2d363c1cc889afb6b9d6b7d0ced1f0202eea4ddf6efa10772eeee91d"
+      },
+      "reference/n0/reference.elf": {
+        "bytes": 4136,
+        "sha256": "2a367a393bcfc2a444a029145cdfdf143e921b77988cfd3f0c3de76e4fec432e"
+      },
+      "reference/n0/reference.manifest.json": {
+        "bytes": 1421,
+        "sha256": "0dd23982a9ff5190eede044629218151c0b6a6d05c92b7f5c6468402b23adbed"
+      },
+      "reference/n0/reference.o": {
+        "bytes": 752,
+        "sha256": "1e8d7ac233028bb5ad6c9c8fbfa7a86797a2d8dba0752f0dd5e76833cea10064"
+      },
+      "reference/n0/reference.stats.json": {
+        "bytes": 467,
+        "sha256": "e1692353c5a240945f9102e35ec12dcc4279df3f694a9f3c02ac22678505869e"
+      },
+      "reference/n1/kernel.c": {
+        "bytes": 488,
+        "sha256": "307a7815e3df1d8cc90becf8af920d2cc72be6854bfe7942b47bf56709c710b7"
+      },
+      "reference/n1/reference.elf": {
+        "bytes": 4144,
+        "sha256": "f1e83aa0944eb46b3e4ac75f7d8f0846b433f5b6bc3f01f209104dd73e95105c"
+      },
+      "reference/n1/reference.manifest.json": {
+        "bytes": 1421,
+        "sha256": "aea306c03c9a8942c9419d69faa0e7eb668dd211be717763d0e85929c9e2a4d1"
+      },
+      "reference/n1/reference.o": {
+        "bytes": 760,
+        "sha256": "2ec51291562ebc1113ca97e783754bab1eff45228aa5ad4de2a11537d8a889f2"
+      },
+      "reference/n1/reference.stats.json": {
+        "bytes": 469,
+        "sha256": "07ef8e9883a47e57e270702d56bccaa06118c5c621cfc4ad1424eaf73b1b71c2"
+      },
+      "reference/n64/kernel.c": {
+        "bytes": 7229,
+        "sha256": "a77aec93cfdf294a29d8d63eaae0f5f4db0931c09cfc57f7bafdda15bf1731d9"
+      },
+      "reference/n64/reference.elf": {
+        "bytes": 4660,
+        "sha256": "821b23406ab62aa130620c20867b5be997bbbfeb85e7dc97bd4a9c2b1b50b869"
+      },
+      "reference/n64/reference.manifest.json": {
+        "bytes": 1424,
+        "sha256": "dbbbb2cd0fb5b8916209b7fbaa17ba4da227a4ef13c4443250075541edfbd50c"
+      },
+      "reference/n64/reference.o": {
+        "bytes": 1280,
+        "sha256": "10d801988c3acd8bfe1e5b97defbb075b2f97d57ce2af203d6f6764ebb8aa804"
+      },
+      "reference/n64/reference.stats.json": {
+        "bytes": 476,
+        "sha256": "3be935c005d5d7c175fded7810e68ba2073c2d90bdbb9b0de41fd223482ec313"
+      },
+      "reference/n8/kernel.c": {
+        "bytes": 1237,
+        "sha256": "7ee2387ce3dfb15d76240c18e3436bd4ba09ce3d28d3c730f9ea2ead25c9e9d7"
+      },
+      "reference/n8/reference.elf": {
+        "bytes": 4212,
+        "sha256": "5de4f15036f90ffa8ce53368a6375b387acf260e69458c9f313f1732d8f47b98"
+      },
+      "reference/n8/reference.manifest.json": {
+        "bytes": 1422,
+        "sha256": "cce2696267ecef73e2aa7ddeda06366f05a111e6d5e7277d52f3ad711256c8ef"
+      },
+      "reference/n8/reference.o": {
+        "bytes": 832,
+        "sha256": "a777e3ecc2f20af6f61c087b26c9b96e6e35a7ad572c3e75d2807023ce0d1646"
+      },
+      "reference/n8/reference.stats.json": {
+        "bytes": 471,
+        "sha256": "809846fd62b60f76c163e22608aa94ea903af277ff8308445e86de847361451f"
+      }
+    },
+    "observation_count": 3969,
+    "plan_sha256": "1e8ff73ef2d26b66d106a7998af42f4812f2623aace6c8e61d4bcae73ccc5cb9",
+    "protocol_sha256": "4488233f80db778f9c0d8ead00d2543df30575d65c9d982084fd0d04b07c07b5",
+    "replay_count": 3969,
+    "sizes": {
+      "leaf16/chain_n0_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4176,
+        "manifest_bytes": 2254,
+        "text_bytes": 80
+      },
+      "leaf16/chain_n1_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4184,
+        "manifest_bytes": 2372,
+        "text_bytes": 88
+      },
+      "leaf16/chain_n64_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4688,
+        "manifest_bytes": 8988,
+        "text_bytes": 592
+      },
+      "leaf16/chain_n8_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4240,
+        "manifest_bytes": 3108,
+        "text_bytes": 144
+      },
+      "legacy/chain_n0_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4200,
+        "manifest_bytes": 2331,
+        "text_bytes": 104
+      },
+      "legacy/chain_n1_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4208,
+        "manifest_bytes": 2449,
+        "text_bytes": 112
+      },
+      "legacy/chain_n64_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4712,
+        "manifest_bytes": 9062,
+        "text_bytes": 616
+      },
+      "legacy/chain_n8_bank0": {
+        "B": 256,
+        "E": 256,
+        "F": 16,
+        "K": 240,
+        "elf_bytes": 4264,
+        "manifest_bytes": 3182,
+        "text_bytes": 168
+      },
+      "reference/n0": {
+        "E": 256,
+        "F": 0,
+        "adapter_bytes": 32,
+        "body_bytes": 8,
+        "elf_bytes": 4136,
+        "text_bytes": 40
+      },
+      "reference/n1": {
+        "E": 256,
+        "F": 0,
+        "adapter_bytes": 32,
+        "body_bytes": 16,
+        "elf_bytes": 4144,
+        "text_bytes": 48
+      },
+      "reference/n64": {
+        "E": 256,
+        "F": 0,
+        "adapter_bytes": 32,
+        "body_bytes": 532,
+        "elf_bytes": 4660,
+        "text_bytes": 564
+      },
+      "reference/n8": {
+        "E": 256,
+        "F": 0,
+        "adapter_bytes": 32,
+        "body_bytes": 84,
+        "elf_bytes": 4212,
+        "text_bytes": 116
+      }
+    },
+    "status": "pass",
+    "triple_count": 1323
+  },
+  "layers": {
+    "external_execution_requested": true,
+    "layers": [
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "spike/emitter_tests.py",
+          "--log",
+          "/tmp/veyra-ci-pqw7rg4d/source/results/emitter_unittest.log",
+          "--json",
+          "/tmp/veyra-ci-pqw7rg4d/source/results/emitter_unittest.json"
+        ],
+        "exit": 0,
+        "log": "results/emitter_unittest_runner.log",
+        "name": "emitter_unittest"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "spike/checker_tests.py"
+        ],
+        "exit": 0,
+        "log": "results/checker_unittest_runner.log",
+        "name": "checker_unittest"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "spike/fixup_tests.py"
+        ],
+        "exit": 0,
+        "log": "results/scalar_fixup_schema_runner.log",
+        "name": "scalar_fixup_schema"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "ownership/run_checks.py"
+        ],
+        "exit": 0,
+        "log": "results/ownership_runner.log",
+        "name": "ownership"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "run_experiments.py"
+        ],
+        "exit": 0,
+        "log": "results/native_runner.log",
+        "name": "native"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/emitter_tests.py",
+          "--log",
+          "/tmp/veyra-ci-pqw7rg4d/source/native_owner/results/emitter_unittest.log",
+          "--json",
+          "/tmp/veyra-ci-pqw7rg4d/source/native_owner/results/emitter_unittest.json"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_emitter_runner.log",
+        "name": "native_owner_emitter"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/checker_tests.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_checker_runner.log",
+        "name": "native_owner_checker"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/body_preservation_tests.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_body_preservation_runner.log",
+        "name": "native_owner_body_preservation"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/cleanup_preservation_tests.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_cleanup_preservation_runner.log",
+        "name": "native_owner_cleanup_preservation"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/admission_tests.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_admission_runner.log",
+        "name": "native_owner_admission"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/run_native.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_execution_runner.log",
+        "name": "native_owner_execution"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "native_owner/decoder_audit.py"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_decoder_audit_runner.log",
+        "name": "native_owner_decoder_audit"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "review/run_gemini_cases.py",
+          "--target-root",
+          "/tmp/veyra-ci-pqw7rg4d/source",
+          "--mode",
+          "fixed",
+          "--output",
+          "/tmp/veyra-ci-pqw7rg4d/source/review/gemini_fixed_suite.json"
+        ],
+        "exit": 0,
+        "log": "native_owner/results/native_owner_gemini_cases_runner.log",
+        "name": "native_owner_gemini_cases"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "call_module/tests.py"
+        ],
+        "exit": 0,
+        "log": "results/call_module_runner.log",
+        "name": "call_module"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "boot/tests.py",
+          "--qemu",
+          "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64"
+        ],
+        "exit": 0,
+        "log": "results/boot_runner.log",
+        "name": "boot"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "mmu_boot/tests.py",
+          "--qemu",
+          "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64"
+        ],
+        "exit": 0,
+        "log": "results/mmu_boot_runner.log",
+        "name": "mmu_boot"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "context_boot/tests.py",
+          "--qemu",
+          "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64"
+        ],
+        "exit": 0,
+        "log": "results/context_boot_runner.log",
+        "name": "context_boot"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "user_boot/tests.py",
+          "--qemu",
+          "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64"
+        ],
+        "exit": 0,
+        "log": "results/user_boot_runner.log",
+        "name": "user_boot"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "irq_boot/tests.py",
+          "--qemu",
+          "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64"
+        ],
+        "exit": 0,
+        "log": "results/irq_boot_runner.log",
+        "name": "irq_boot"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "dispatch_boot/tests.py",
+          "--qemu",
+          "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64"
+        ],
+        "exit": 0,
+        "log": "results/dispatch_boot_runner.log",
+        "name": "dispatch_boot"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "cost_baseline.tests"
+        ],
+        "exit": 0,
+        "log": "results/cost_baseline_tests_runner.log",
+        "name": "cost_baseline_tests"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "cost_baseline.comparison_tests"
+        ],
+        "exit": 0,
+        "log": "results/cost_baseline_comparison_runner.log",
+        "name": "cost_baseline_comparison"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "cost_baseline.runner",
+          "--mode",
+          "smoke",
+          "--out",
+          "/tmp/veyra-ci-pqw7rg4d/source/cost_baseline/results"
+        ],
+        "exit": 0,
+        "log": "results/cost_baseline_smoke_runner.log",
+        "name": "cost_baseline_smoke"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "execution_cost.reference_tests",
+          "execution_cost.execution_tests",
+          "execution_cost.runner_tests"
+        ],
+        "exit": 0,
+        "log": "results/execution_cost_tests_runner.log",
+        "name": "execution_cost_tests"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "execution_cost.runner",
+          "--clang",
+          "/workspace/scratch/dda1332b12b8/r14_tools/clang18/bin/clang-18",
+          "--out",
+          "/tmp/veyra-ci-pqw7rg4d/source/execution_cost/results"
+        ],
+        "exit": 0,
+        "log": "results/execution_cost_runner.log",
+        "name": "execution_cost"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "spike.leaf_emitter_tests",
+          "spike.leaf_checker_tests",
+          "spike.leaf_execution_tests",
+          "leaf_entry.tests"
+        ],
+        "exit": 0,
+        "log": "results/leaf_entry_tests_runner.log",
+        "name": "leaf_entry_tests"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "leaf_entry.runner",
+          "--clang",
+          "/workspace/scratch/dda1332b12b8/r14_tools/clang18/bin/clang-18",
+          "--out",
+          "/tmp/veyra-ci-pqw7rg4d/source/leaf_entry/results"
+        ],
+        "exit": 0,
+        "log": "results/leaf_entry_runner.log",
+        "name": "leaf_entry"
+      },
+      {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "model/run_models.py",
+          "--download-tlc"
+        ],
+        "exit": 0,
+        "log": "results/model_runner.log",
+        "name": "model"
+      }
+    ],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.16",
+    "qemu_requested": true,
+    "reference_compiler_requested": true,
+    "scope": "Scalar native, closed typed-arena ownership and callable composition, decoded preservation audits, one-CPU cold pre-MMU and static Normal-memory boot, ownership import, terminal permission probes and one-shot synchronous EL1t/EL1h continuation and separate EL0/kernel records with EL0 permission probes, one controlled physical timer IRQ with checked GIC/device ordering, two-task one-CPU dispatch with separate records and a finite token-transfer model, frozen checked-add chains compared with pinned test-only Clang using actual executed instruction counts, abstract rules and finite lifecycle models; no general allocator/linker, dynamic mapping, native SMP, physical hardware timing, general performance result or soundness theorem.",
+    "status": "passed",
+    "tlc_requested": true
+  },
+  "logs": {
+    "execution_cost_validation.log": "replayed 1000/7938 observations\nreplayed 2000/7938 observations\nreplayed 3000/7938 observations\nreplayed 4000/7938 observations\nreplayed 5000/7938 observations\nreplayed 6000/7938 observations\nreplayed 7000/7938 observations\n{\"accepted\": true, \"format\": \"veyra-execution-cost-1\", \"observation_count\": 7938, \"pair_count\": 3969, \"replay_count\": 7938, \"result_sha256\": \"e44fc8eccc8c82d1e2eb848fd42a2369dc898b594f4c7a396d9988592b1156b9\"}\n",
+    "leaf_entry_tests_runner.log": "........................................................\n----------------------------------------------------------------------\nRan 56 tests in 1.498s\n\nOK\n",
+    "leaf_entry_validation.log": "R14 replayed 1200/3969\nR14 replayed 2400/3969\nR14 replayed 3600/3969\n{\"accepted\": true, \"build_sample_count\": 40, \"format\": \"veyra-leaf-entry-cost-1\", \"observation_count\": 3969, \"replay_count\": 3969, \"result_sha256\": \"b9f9635ad646d46c52a97e5e62965095e1d93f5683a860d5b3b21fe4e23c312d\", \"triple_count\": 1323}\n"
+  },
+  "observation_stream": {
+    "bytes": 14390034,
+    "sha256": "a4d244647bef7d429ddca6da892a6b93dd229b3b21f2cafdecb03a465a9e7871"
+  },
+  "observations_match_standalone": true,
+  "provenance": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "run_all.py",
+      "--download-tlc",
+      "--qemu",
+      "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64",
+      "--reference-clang",
+      "/workspace/scratch/dda1332b12b8/r14_tools/clang18/bin/clang-18",
+      "--deps",
+      "/workspace/scratch/dda1332b12b8/veyra_test_deps"
+    ],
+    "finished_at_utc": "2026-12-11T20:05:27.725228+00:00",
+    "git": {
+      "commit": "2aad85ace55b36ddbd755d39d30fd5a2cffdbe6b",
+      "tree": "530cfc0238df6f1ee8219bd2e62f8dab8ee931a0",
+      "working_tree_status": "M .gitignore\n M IMPLEMENTATION_PLAN.md\n M README.md\n M run_all.py\n M spike/FORMAT.md\n M spike/checker.py\n M spike/emitter.py\n M tools/ci_verify.py\n M tools/ci_verify_tests.py\n?? leaf_entry/CONTRACT.md\n?? leaf_entry/PROTOCOL.md\n?? leaf_entry/__init__.py\n?? leaf_entry/corpus.py\n?? leaf_entry/protocol.json\n?? leaf_entry/runner.py\n?? leaf_entry/tests.py\n?? leaf_entry/worker.py\n?? spike/leaf_checker_tests.py\n?? spike/leaf_emitter_tests.py\n?? spike/leaf_execution_tests.py"
+    },
+    "github": {},
+    "input_scope": "Current working-tree files copied before execution, excluding historical outputs, root SHA256SUMS, dependencies and caches.",
+    "qemu": {
+      "build_record": {
+        "bytes": 3308,
+        "scope": "Observed build record; not a signed build attestation.",
+        "sha256": "720fc60e68086f8b1bb5c7b52890fe93b90d3e855588a4362369254b8bce961a",
+        "source_commit": "ae35f033b874c627d81d51070187fbf55f0bf1a7"
+      },
+      "bytes": 101938448,
+      "path": "/workspace/scratch/dda1332b12b8/r14_tools/qemu/build/qemu-system-aarch64",
+      "sha256": "2651cec97c01f735450763f5677a369309347775ef7889d56f09962ed77c329b",
+      "version": "QEMU emulator version 9.2.0 (v9.2.0)"
+    },
+    "reference_clang": {
+      "bytes": 192791536,
+      "path": "/workspace/scratch/dda1332b12b8/r14_tools/clang18/bin/clang-18",
+      "sha256": "7cb5d097969e46eb669a3f834825e426e3661974dfa0749a3928923476891837",
+      "toolchain": {
+        "archive_sha256": "54ec30358afcc9fb8aa74307db3046f5187f9fb89fb37064cdde906e062ebf36",
+        "clang_path": "/workspace/scratch/dda1332b12b8/r14_tools/clang18/bin/clang-18",
+        "files": {
+          "bin/clang-18": {
+            "bytes": 192791536,
+            "sha256": "7cb5d097969e46eb669a3f834825e426e3661974dfa0749a3928923476891837"
+          },
+          "lib/libtinfo.so.5.9": {
+            "bytes": 195888,
+            "sha256": "8f4b85599bc2bf2f98b5007f85e5502c26b823df687f95964e454c41f8676416"
+          },
+          "libtinfo5-copyright.txt": {
+            "bytes": 4670,
+            "sha256": "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"
+          }
+        },
+        "format": "veyra-reference-clang-installation-1",
+        "library_package_sha256": "dd347f794e651039e7b4c391f86c674fed7f415b3dca6b0937beb0d470f09c1a",
+        "pins_sha256": "c9c167d42c1a8f08175b9add37515a8673d0c70dfa11ec9740704f27f85c5703",
+        "prefix": "/workspace/scratch/dda1332b12b8/r14_tools/clang18",
+        "symlinks": {
+          "bin/clang": "clang-18",
+          "lib/libtinfo.so.5": "libtinfo.so.5.9"
+        },
+        "version": "clang version 18.1.8\nTarget: x86_64-unknown-linux-gnu\nThread model: posix"
+      }
+    },
+    "runtime": {
+      "deps_directory": "/workspace/scratch/dda1332b12b8/veyra_test_deps",
+      "java": "openjdk version \"21.0.13.1\" 2026-11-17\nOpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)\nOpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)",
+      "packages": {
+        "capstone": "5.0.6",
+        "unicorn": "2.1.4"
+      },
+      "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+      "python": "3.12.16",
+      "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python"
+    },
+    "source_root": "/workspace/scratch/dda1332b12b8/veyra",
+    "started_at_utc": "2026-12-11T19:57:58.047837+00:00",
+    "tlc": {
+      "cache_source": "/workspace/scratch/dda1332b12b8/output/veyra_v05_native_r1/model/tla2tools.jar",
+      "expected_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "observed_sha256": "936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88",
+      "url": "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar"
+    }
+  },
+  "recorded_date": "2026-12-11",
+  "runtime_source_identity_matches_final": {
+    "cost_baseline/__init__.py": true,
+    "cost_baseline/worker.py": true,
+    "execution_cost/__init__.py": true,
+    "execution_cost/corpus.py": true,
+    "execution_cost/execution.py": true,
+    "execution_cost/protocol.json": true,
+    "execution_cost/reference.py": true,
+    "execution_cost/runner.py": true,
+    "leaf_entry/__init__.py": true,
+    "leaf_entry/corpus.py": true,
+    "leaf_entry/protocol.json": true,
+    "leaf_entry/runner.py": true,
+    "leaf_entry/worker.py": true,
+    "reports/R13_EXECUTION_EVIDENCE.tar.gz": true,
+    "spike/checker.py": true,
+    "spike/emitter.py": true,
+    "tools/reference_clang18.json": true,
+    "tools/setup_reference_clang.py": true
+  },
+  "verification": {
+    "changed_inputs": [],
+    "errors": [],
+    "expected_layers": [
+      "emitter_unittest",
+      "checker_unittest",
+      "scalar_fixup_schema",
+      "ownership",
+      "native",
+      "native_owner_emitter",
+      "native_owner_checker",
+      "native_owner_body_preservation",
+      "native_owner_cleanup_preservation",
+      "native_owner_admission",
+      "native_owner_execution",
+      "native_owner_decoder_audit",
+      "native_owner_gemini_cases",
+      "call_module",
+      "boot",
+      "mmu_boot",
+      "context_boot",
+      "user_boot",
+      "irq_boot",
+      "dispatch_boot",
+      "cost_baseline_tests",
+      "cost_baseline_comparison",
+      "cost_baseline_smoke",
+      "execution_cost_tests",
+      "execution_cost",
+      "leaf_entry_tests",
+      "leaf_entry",
+      "model"
+    ],
+    "full_gate": true,
+    "runner_exit": 0,
+    "source_unchanged": true,
+    "status": "passed"
+  }
+}
