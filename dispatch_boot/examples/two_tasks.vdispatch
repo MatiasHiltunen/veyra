@@ -1,0 +1,27 @@
+veyra-dispatch-boot 1
+platform a53-qemu-9.2-dispatch
+seed 0x123456789abcdef0
+nzcv 10
+generation 7
+stack_extent 15872
+probe none
+fn a_user
+frame
+syscall
+return
+end
+fn a_kernel
+frame
+timer_irq
+return
+end
+fn b_user
+frame
+syscall
+return
+end
+fn b_kernel
+frame
+timer_irq
+return
+end

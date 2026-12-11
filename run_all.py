@@ -18,7 +18,7 @@ EXPECTED_LAYERS = (
     'native_owner_emitter', 'native_owner_checker',
     'native_owner_body_preservation', 'native_owner_cleanup_preservation', 'native_owner_admission',
     'native_owner_execution', 'native_owner_decoder_audit',
-    'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot', 'model',
+    'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot', 'dispatch_boot', 'model',
 )
 
 
@@ -64,6 +64,7 @@ def main():
         ('context_boot', ['context_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('user_boot', ['user_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('irq_boot', ['irq_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
+        ('dispatch_boot', ['dispatch_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
     ]
     if tuple(name for name, _ in commands) != EXPECTED_LAYERS:
@@ -91,7 +92,7 @@ def main():
             (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
             return proc.returncode
     report['status'] = 'passed'
-    report['scope'] = 'Scalar native, closed typed-arena ownership and callable composition, decoded preservation audits, one-CPU cold pre-MMU and static Normal-memory boot, ownership import, terminal permission probes and one-shot synchronous EL1t/EL1h continuation and separate EL0/kernel records with EL0 permission probes, one controlled physical timer IRQ with checked GIC/device ordering, abstract rules and finite lifecycle models; no general allocator/linker, dynamic mapping, native SMP, physical hardware test or soundness theorem.'
+    report['scope'] = 'Scalar native, closed typed-arena ownership and callable composition, decoded preservation audits, one-CPU cold pre-MMU and static Normal-memory boot, ownership import, terminal permission probes and one-shot synchronous EL1t/EL1h continuation and separate EL0/kernel records with EL0 permission probes, one controlled physical timer IRQ with checked GIC/device ordering, two-task one-CPU dispatch with separate records and a finite token-transfer model, abstract rules and finite lifecycle models; no general allocator/linker, dynamic mapping, native SMP, physical hardware test or soundness theorem.'
     (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
     return 0
 

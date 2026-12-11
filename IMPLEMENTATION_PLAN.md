@@ -196,6 +196,41 @@ IRQ boundary and disabled CNTP_CTL readback are emulator-profile premises;
 they establish neither general interrupt latency nor physical hardware behavior.
 Two-task scheduling and arbitrary owner suspension remain separate work.
 
+## R10 — two-task dispatch on one CPU
+
+R10 runs the closed schedule A fresh, B fresh, A resume, B resume. Each task
+has separate user/kernel code, stacks and 512-byte records. The two user
+records and two interrupted kernel records remain pending together after B's
+IRQ. The shared masked adapter validates the current task, dispatch step,
+phase, generation and token, then performs an explicitly modeled sequence of
+stores before handing authority to the next context. Each timer source is
+retired before handoff; the second timer is armed only after the first EOI and
+its completion barriers.
+
+The [R10 contract](dispatch_boot/CONTRACT.md) fixes the 73,728-byte image,
+10,240 instruction words, 236 typed branch fields, four forward-consumed
+bodies and the seven outcomes. The independently written checker follows
+actual decoded record and dispatch transfers; the observer reconstructs
+completed effects from actual QEMU traces. The separate
+[finite model](dispatch_boot/DISPATCH_MODEL.md) includes every intermediate
+dispatch store. Its successful path has 86 states and 85 transitions. It is
+explicitly deterministic after the profile is pinned, and supplies no SMP
+interleaving claim.
+
+The focused gate covers 112 source shapes, 258 image/metadata mutations
+(including 101 adapter-flow controls that bypass recipe matching), 2,312
+strict authority-type rejections, 31 forged/truncated traces and 33 actual
+QEMU cases. All six stale-token probes execute both IRQs before rejecting at
+the applicable dispatch/kernel/user validation boundary. The 21 model runs
+and nine model mutation controls are repeated in the mandatory test layer.
+See the [R10 execution report](reports/R10_EXECUTION_REPORT.md) for the full
+isolated run, exact counts, provenance and limits.
+
+The tasks share one static address space. Distinct stack/record ownership
+is not mutual process isolation. No arbitrary language owner is suspended by
+this profile, and no new claim is made for dynamic mapping, SMP, physical
+cache behavior or hardware latency.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -211,20 +246,23 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 6a — complete | One masked single-CPU kernel continuation with exact save/restore | R7 decoded record flow, actual SVC/ERET, stale/duplicate and return-state rejection, full CI | Retain the closed one-shot continuation as a regression gate |
 | 6b — complete | EL0 entry/return and distinct user/kernel records | R8 exact privilege/stack validation, retained UserTrapFrame through KernelContFrame suspension, actual EL0 permission faults and full CI | Maintain the synchronous dual-record gate |
 | 6c — complete | One controlled physical timer IRQ on one CPU | R9 actual GIC/timer entry, decoded acknowledgement/source-disable/EOI and dual-record restoration, mutation controls and full CI | Maintain the fixed interrupt boundary and emulator premises as a regression gate |
-| 6d — next | Two-task dispatch on one CPU | Unique dispatch-token ownership, separate stacks and pending user/kernel records; bounded model plus actual checked handoff/resume | Keep dispatch closed and single-CPU until ownership and record transitions close |
-| 7 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
+| 6d — complete | Two-task dispatch on one CPU | R10 decoded intermediate authority transfers, four saved records, finite model, two actual IRQ cycles and checked restores | Maintain the fixed schedule, shared address space and emulator premises as a regression gate |
+| 7 — next | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 6d must preserve both R8 record lifetimes and R9's source-disable/EOI
-ordering while transferring dispatch authority between two tasks. Give each
-task its own stack and records; establish which token is runnable, selected,
-consumed or suspended before adding a second context. Model the bounded handoff
-and resume transitions, then verify the actual emitted save/restore and dispatch
-instructions. The existing lifecycle model can guide these transitions but
-cannot substitute for that refinement and actual execution. Migration,
-four-CPU rendezvous and dynamic root retirement follow those smaller gates.
+Step 7 starts with a reproducible cost baseline for the implemented closed
+slices. Freeze the corpus, commands and input sizes before collecting paired
+emission, final-image validation, certificate/metadata size, peak memory and
+native-size measurements. Keep complete-image validation mandatory. Compare
+only matched work and preserve every configuration's complete result tuple;
+a faster emitter does not make checker work free. QEMU functional traces do
+not provide physical runtime or latency evidence, and measurements of these
+fixed grammars cannot establish the full RFC's C09 workload hypothesis.
 
-General closures, arbitrary owner containers, concurrent DMA, hostile device
-confinement, reusable certificates and optimizing IR remain outside that step.
+After that baseline, extending native dispatch to live owner-bearing frames,
+alternative scheduling, migration, four-CPU rendezvous or dynamic root
+retirement requires separately closed contracts and evidence. General
+closures, arbitrary owner containers, concurrent DMA, hostile-device
+confinement, reusable certificates and optimizing IR remain outside R10.
 New dependencies or broader native recipes need an explicit contract and a
 failing test that the change addresses.
 

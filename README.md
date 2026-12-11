@@ -5,19 +5,29 @@ independent checking of the final image. The implemented language is deliberatel
 small: scalar experiments, a closed native ownership family with typed views,
 spills and cleanup, a checked caller importing that ownership code, and a
 single-CPU cold boot, static MMU setup, separate user/kernel context
-restoration and one controlled timer interrupt for pinned QEMU.
+restoration, controlled timer interrupts and two-task dispatch for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R9 milestone](reports/R9_EXECUTION_REPORT.md) adds one actual
+The current [R10 milestone](reports/R10_EXECUTION_REPORT.md) runs two tasks on
+one CPU through the closed schedule A fresh, B fresh, A resume, B resume.
+Both user records and both interrupted kernel records remain pending together
+before the first kernel resumes. Dispatch authority passes through a checked,
+masked adapter with explicit intermediate stores. The emitter, native checker,
+source evaluator, finite protocol model and QEMU observer are separate
+implementations. Both tasks share one static address space; this does not add
+process isolation, arbitrary preemption or a general scheduler. GitHub Actions
+requires all twenty layers, retaining every earlier gate.
+
+The [R9 milestone](reports/R9_EXECUTION_REPORT.md) adds one actual
 physical timer IRQ while an EL1t syscall retains its pending user record.
 Two exact Device-nGnRnE pages expose only the GIC distributor and CPU interface.
 The handler saves registers before acknowledgement, records the actual IRQ ID,
 disables the timer before completing the interrupt, and validates/consumes the
 kernel continuation before restoring it. The user record remains separate and
 is consumed only at user return. The admitted interrupt boundary is deliberately
-fixed; this is not arbitrary preemption or a scheduler. GitHub Actions requires
-all nineteen layers, including the earlier synchronous and permission gates.
+fixed; this is not arbitrary preemption or a scheduler. The full gate retains
+the earlier synchronous and permission gates alongside its IRQ layer.
 
 The [R8 milestone](reports/R8_EXECUTION_REPORT.md) adds an actual EL0
 round trip with separate user and kernel records. The user trap frame stays
@@ -51,7 +61,9 @@ caller/callee composition and its 1,316 composed native executions.
 The [R3 report](reports/R3_EXECUTION_REPORT.md) records the preceding 86,208-case
 body correspondence gate; [R2](reports/R2_EXECUTION_REPORT.md) records cleanup
 preservation and continuous verification. Read
-[irq_boot/CONTRACT.md](irq_boot/CONTRACT.md) for the timer/IRQ boundary,
+[dispatch_boot/CONTRACT.md](dispatch_boot/CONTRACT.md) for two-task dispatch and
+[dispatch_boot/DISPATCH_MODEL.md](dispatch_boot/DISPATCH_MODEL.md) for the model
+refinement boundary, [irq_boot/CONTRACT.md](irq_boot/CONTRACT.md) for the timer/IRQ boundary,
 [user_boot/CONTRACT.md](user_boot/CONTRACT.md) for the dual-context and EL0
 permission boundary, [context_boot/CONTRACT.md](context_boot/CONTRACT.md) for continuation ownership
 and exact save/restore, [mmu_boot/CONTRACT.md](mmu_boot/CONTRACT.md) for static translation and
@@ -110,7 +122,7 @@ checks that tests did not alter inputs or the QEMU executable. A supplied build
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The nineteen-layer runner can also be called directly as
+the hash-pinned JAR. The twenty-layer runner can also be called directly as
 `run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
@@ -140,6 +152,7 @@ python mmu_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python context_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python user_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python irq_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
+python dispatch_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
 ```
 
@@ -156,6 +169,10 @@ against modified source or regenerated reports.
 
 ## Implemented boundaries
 
+- The R10 dispatch image binds `ExpectedDispatch` before execution. Its decoded
+  dispatch stores, separate task records and two actual IRQ retirements are
+  checked against the closed model. The observer derives events from completed
+  instructions; the model cannot replace native checking.
 - The R9 IRQ image binds `ExpectedIRQ` before execution. Its decoded record
   walker derives the acknowledged IRQ identity and timer-disable-before-EOI
   ordering from actual instructions. The trace observer checks the asynchronous
@@ -230,7 +247,32 @@ against modified source or regenerated reports.
 
 ## Closed scope
 
-The current R9 source retains two fixed three-operation bodies. The kernel's
+### R10 two-task dispatch
+
+The R10 source has four fixed three-operation bodies and separate user/kernel
+stacks for each task. Its second timer interrupt suspends B while A remains
+saved; A then finishes before B resumes. Six deliberate stale-token inputs
+must reject before the affected authority is consumed.
+
+```bash
+python -m dispatch_boot.demo --out .ci-artifacts/dispatch-demo
+python -m dispatch_boot.model --output .ci-artifacts/dispatch-model.json
+```
+
+The model enumerates the declared single-CPU schedule, including individual
+transfer stores. It is not an SMP interleaving result. The full native and
+trace checks remain required even when the abstract model accepts.
+
+Its caller-pinned interface is `ExpectedDispatch(seed, nzcv, generation,
+stack_extent, probe)`. The 73,728-byte image has six segments, 10,240 code
+words and 236 typed branch fixups. All four saved records occupy distinct
+512-byte regions. The contexts have separate stacks, but share the same static
+address space. This gate does not carry a language-level allocation owner
+across suspension.
+
+### Retained R9 IRQ regression
+
+The R9 source retains two fixed three-operation bodies. The kernel's
 `timer_irq` operation configures an expired physical timer while IRQs are masked,
 restores its flags and scratch register, then unmasks IRQ at the one admitted
 boundary. A real GICv2 IRQ enters the resident exception stack. The handler
@@ -411,6 +453,13 @@ proof for this native code.
 | `context_boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Actual SVC/ERET observations, record reconstruction, independent source outcomes and mutations |
 | `user_boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | EL0 mappings, separate user/kernel records, strict return authority and decoded dual-record flow |
 | `user_boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Actual EL0/syscall/continuation returns, permission faults, source outcomes and adversarial mutations |
+| `irq_boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Closed physical timer IRQ profile, exact GIC setup and decoded retirement/record validation |
+| `irq_boot/run_qemu.py`, `oracle.py`, `tests.py` | Actual IRQ, device ordering and dual-context observations with mutation controls |
+| `dispatch_boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Two-task closed dispatch, four records, exact image and store-level authority |
+| `dispatch_boot/run_qemu.py`, `oracle.py`, `tests.py` | Two IRQ cycles, independent source outcomes, actual task restores and negative controls |
+| `dispatch_boot/model.py`, `DISPATCH_MODEL.md` | Finite store-granular protocol and explicit native refinement boundary |
+| `reports/R10_EXECUTION_REPORT.md` | Executed two-task dispatch milestone |
+| `reports/R9_EXECUTION_REPORT.md` | Executed controlled physical timer milestone |
 | `tools/setup_qemu.py` | Pinned QEMU source build, validated cache and build provenance |
 | `reports/R8_EXECUTION_REPORT.md` | Executed EL0/dual-context and user-permission milestone |
 | `reports/R7_EXECUTION_REPORT.md` | Executed single-CPU kernel context milestone |
