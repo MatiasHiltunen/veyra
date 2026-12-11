@@ -126,14 +126,42 @@ The checker derives save/copy/consume/restore field identities from decoded
 native instructions. The QEMU observer checks all actual register transitions
 and completed memory operations against an independent source outcome. The
 [R7 report](reports/R7_EXECUTION_REPORT.md) records the focused and full gates.
-This establishes a kernel-context boundary only; the user trap frame and its
-coexistence with an interrupted syscall continuation are not yet implemented.
+This establishes a kernel-context boundary only. R8 adds the user trap frame
+and its coexistence with a suspended syscall continuation as a separate gate.
 
 The completed gate passed17 tests,112 static configurations,348 image/record
 mutations,434 exact-type regressions and39 actual QEMU boots. The full isolated
 run passed all seventeen repository layers without skips. Six record mutations
 also reject in the decoded derivation independently of the fixed recipe, and
 seven corrupted/truncated trace controls demonstrate observer sensitivity.
+
+## R8 — separate user and kernel contexts
+
+R8 adds a checked EL0 code page and stack, a user trap record, and a distinct
+kernel continuation record. A user SVC retains its pending user frame while
+the EL1t kernel body takes a second SVC and resumes. Kernel completion then
+validates and consumes the user record before returning to EL0. A separate
+completion SVC confirms the return without overwriting either consumed record.
+User x28 is ordinary saved data; only the adapter installs the kernel floor.
+
+The independent checker reads all 5,120 final instructions, every page-table
+descriptor, both records and strict manifest authority. Its decoded record
+walker tracks separate opaque origins and field-version-specific guards;
+the actual QEMU observer checks all completed stores/loads, privilege changes,
+stack selection, TLS and register restoration. EL0 kernel-data reads, user-text
+writes and user-stack execution are named permission probes. The
+[R8 report](reports/R8_EXECUTION_REPORT.md) records the completed evidence.
+
+The focused gate passes 17 tests, 240 static configurations, 530 image/record
+mutations, 915 exact-type regressions and 49 actual QEMU boots. Ten record-flow
+mutations reject without template matching, and twelve corrupted/truncated
+trace controls reject. The full isolated run passes all eighteen layers;
+all 71 current Python inputs match its snapshot and all 1,989 fresh artifact
+files pass inventory verification.
+
+This remains a closed single-CPU synchronous experiment. It does not turn the
+fixture into a general user ABI or implement timer preemption, two-task
+scheduling, migration, root retirement or native SMP.
 
 ## Subsequent milestones
 
@@ -148,17 +176,18 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 4 — complete | First independently checked single-CPU freestanding scalar artifact | R5 exact-image checking, actual stack/floor/control/return traces, 30 pinned-QEMU boots and full CI | Maintain the cold pre-MMU profile as a regression gate |
 | 5 — complete | Checked single-CPU MMU enablement, static Normal-memory permissions and R4 ownership import | R6 final-image/table/arena checking, 42 actual QEMU executions, six fault kinds and full integration | Keep the fixed static mapping profile as a regression gate |
 | 6a — complete | One masked single-CPU kernel continuation with exact save/restore | R7 decoded record flow, actual SVC/ERET, stale/duplicate and return-state rejection, full CI | Retain the closed one-shot continuation as a regression gate |
-| 6b — next | Add EL0 entry/return and distinct user/kernel records, then controlled preemption | Exact mode/stack validation, user-state isolation, a suspended syscall retaining both records, then model-bound one-/four-CPU tests before native SMP revocation | Keep the demonstrator single-CPU and synchronous until both record lifetimes close |
+| 6b — complete | EL0 entry/return and distinct user/kernel records | R8 exact privilege/stack validation, retained UserTrapFrame through KernelContFrame suspension, actual EL0 permission faults and full CI | Maintain the synchronous dual-record gate |
+| 6c — next | One controlled timer-IRQ preemption, then two-task scheduling on one CPU | Exact IRQ entry/return and full state restoration at admitted instruction boundaries; unique run-token consumption and preserved pending user records; model-bound tests before migration | Keep one CPU and reject unmodeled contexts until IRQ and scheduling transitions close |
 | 7 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 6b must preserve R6's initial-state/mapping premises and R7's checked
-continuation consumption. EL0 entry introduces different saved-state trust:
-user x28 is untrusted, user SP_EL0 must survive kernel execution, and return
-must validate privilege/mode as well as PC and stack authority. A pending user
-frame must coexist with a separately owned suspended kernel continuation before
-syscalls become preemptible. The existing lifecycle model can guide these
-transitions but cannot substitute for instruction-level refinement and actual
-execution. Migration and dynamic root retirement follow those smaller gates.
+Step 6c must preserve the initial-state/mapping premises and both R8 record
+lifetimes. Start with one explicitly configured timer/interrupt-controller
+recipe and a bounded interruptible context; establish save-before-clobber,
+stack reserve and return-mode rules on actual interrupt entries. Two-task
+scheduling then needs unique dispatch ownership and explicit pending-record
+handling. The existing lifecycle model can guide these transitions but cannot
+substitute for instruction-level refinement and actual execution. Migration,
+four-CPU rendezvous and dynamic root retirement follow those smaller gates.
 
 General closures, arbitrary owner containers, concurrent DMA, hostile device
 confinement, reusable certificates and optimizing IR remain outside that step.

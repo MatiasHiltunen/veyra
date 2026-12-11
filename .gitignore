@@ -8,3 +8,4 @@ __pycache__/
 /boot/results/
 /mmu_boot/results/
 /context_boot/results/
+/user_boot/results/
