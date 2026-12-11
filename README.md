@@ -4,18 +4,27 @@ VEYRA explores one forward source traversal, direct AArch64 emission and
 independent checking of the final image. The implemented language is deliberately
 small: scalar experiments, a closed native ownership family with typed views,
 spills and cleanup, a checked caller importing that ownership code, and a
-single-CPU cold boot and static MMU setup for pinned QEMU.
+single-CPU cold boot, static MMU setup and one-shot kernel context restoration
+for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R6 milestone](reports/R6_EXECUTION_REPORT.md) adds independently
+The current [R7 milestone](reports/R7_EXECUTION_REPORT.md) adds a deliberately
+synchronous EL1t-to-EL1h context save and checked ERET return. It preserves all
+31 general registers, the task stack, flags and thread-ID state across handler
+clobbering. A concrete phase/generation/token protocol rejects stale or duplicate
+use and corrupted return fields before restoration. The task runs with a live
+64-byte frame on a stack separate from the resident exception stack. This is a
+kernel-only, one-CPU gate; it does not yet implement IRQ preemption, EL0, a
+scheduler or migration. GitHub Actions requires all seventeen layers.
+
+The [R6 milestone](reports/R6_EXECUTION_REPORT.md) adds independently
 checked static page tables, MMU enablement into Normal Non-cacheable memory,
 and the existing caller/owner module running in that environment. Its 42 QEMU
 cases cover ownership cleanup, unaligned reads, failure priority, insufficient
 stack and actual read-only, non-executable and unmapped-page faults. Caches stay
 disabled. This is a fixed single-CPU mapping profile, with no dynamic mapping
-or hardware-platform claim. GitHub Actions reruns all sixteen layers on the
-published commit.
+or hardware-platform claim. It remains a separate required regression layer.
 The [R5 report](reports/R5_EXECUTION_REPORT.md) records the preceding pre-MMU
 scalar boot and 30 execution cases, retained as a separate regression gate.
 The [R4 report](reports/R4_EXECUTION_REPORT.md) records the preceding checked
@@ -23,7 +32,8 @@ caller/callee composition and its 1,316 composed native executions.
 The [R3 report](reports/R3_EXECUTION_REPORT.md) records the preceding 86,208-case
 body correspondence gate; [R2](reports/R2_EXECUTION_REPORT.md) records cleanup
 preservation and continuous verification. Read
-[mmu_boot/CONTRACT.md](mmu_boot/CONTRACT.md) for the static translation and
+[context_boot/CONTRACT.md](context_boot/CONTRACT.md) for continuation ownership
+and exact save/restore, [mmu_boot/CONTRACT.md](mmu_boot/CONTRACT.md) for static translation and
 ownership-import boundary, [boot/CONTRACT.md](boot/CONTRACT.md) for cold boot,
 [call_module/CONTRACT.md](call_module/CONTRACT.md) for callable composition,
 [native_owner/CONTRACT.md](native_owner/CONTRACT.md)
@@ -79,7 +89,7 @@ checks that tests did not alter inputs or the QEMU executable. A supplied build
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The sixteen-layer runner can also be called directly as
+the hash-pinned JAR. The seventeen-layer runner can also be called directly as
 `run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
@@ -106,6 +116,7 @@ python native_owner/decoder_audit.py
 python call_module/tests.py
 python boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python mmu_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
+python context_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
 ```
 
@@ -122,6 +133,14 @@ against modified source or regenerated reports.
 
 ## Implemented boundaries
 
+- The R7 context image is a 32,768-byte ET_EXEC file with separate task and
+  exception stacks. Its checker follows actual decoded save, copy, publication,
+  consumption and restore operations, preserving opaque register/field identities
+  and immutable per-entry system-state versions. Its normal execution API binds
+  an external `ExpectedContext` before starting QEMU. Actual traces check SVC
+  vector/stack selection, every register effect, record memory, phase/token
+  transitions and exact ERET restoration. Unexpected EL1h exceptions terminate
+  without recursively allocating another raw record.
 - The R6 MMU image is a 28,672-byte ET_EXEC file with separate code, report,
   arena and page-table segments. Its checker validates every table entry,
   effective permission, physical alias, control-register value and transition
@@ -174,6 +193,27 @@ against modified source or regenerated reports.
   length, and distinguishes live counters from declared-zero architecture fields.
 
 ## Closed scope
+
+The R7 source has three ordered body operations: `frame`, `suspend`, `return`.
+It initializes register patterns and six local values, takes SVC with a live
+64-byte task frame, saves a 296-byte context within a 512-byte raw reservation,
+and copies it into one task-owned record. A separate token and generation must
+match before the record is consumed. The adapter deliberately clobbers registers
+and inactive task state, then restores from initialized memory. A second SVC
+after consumption cannot overwrite or reuse the saved record. Named stale and
+bad-return probes terminate while retaining the suspended resources.
+
+Build the example:
+
+```sh
+python -m context_boot.demo --out .ci-artifacts/context-demo
+```
+
+The example's expected interface is `ExpectedContext(seed, nzcv, generation,
+stack_extent, probe)`. Static identity mappings use R6's Normal Non-cacheable,
+cache-off policy with the extra task stack and code page. A kernel continuation
+record is implemented here; coexistence with a separate user trap record,
+interrupt delivery, scheduling and address-space retirement remain later work.
 
 The R6 front end admits three body operations in one fixed order: enable the
 MMU, call the already compiled R4 module, and report. It emits the bootstrap,
@@ -291,7 +331,10 @@ proof for this native code.
 | `boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Fixed launch, actual CPU-trace checks, independent scalar evaluation and boot/mutation corpus |
 | `mmu_boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | Static Normal-memory translation, concrete arena/import checking and fixed physical image |
 | `mmu_boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Actual MMU/permission observations, trace-driven arena reconstruction, source comparison and mutations |
+| `context_boot/CONTRACT.md`, `emitter.py`, `checker.py`, `admission.py` | One-shot kernel continuation, exact-image validation and decoded opaque record flow |
+| `context_boot/run_qemu.py`, `oracle.py`, `tests.py`, `demo.py` | Actual SVC/ERET observations, record reconstruction, independent source outcomes and mutations |
 | `tools/setup_qemu.py` | Pinned QEMU source build, validated cache and build provenance |
+| `reports/R7_EXECUTION_REPORT.md` | Executed single-CPU kernel context milestone |
 | `reports/R6_EXECUTION_REPORT.md` | Executed static-MMU and freestanding ownership milestone |
 | `reports/R5_EXECUTION_REPORT.md` | Executed single-CPU cold-boot milestone |
 | `reports/R4_EXECUTION_REPORT.md` | Executed caller/callee composition milestone |

@@ -18,7 +18,7 @@ EXPECTED_LAYERS = (
     'native_owner_emitter', 'native_owner_checker',
     'native_owner_body_preservation', 'native_owner_cleanup_preservation', 'native_owner_admission',
     'native_owner_execution', 'native_owner_decoder_audit',
-    'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'model',
+    'native_owner_gemini_cases', 'call_module', 'boot', 'mmu_boot', 'context_boot', 'model',
 )
 
 
@@ -61,6 +61,7 @@ def main():
         ('call_module', ['call_module/tests.py'] + (['--without-external'] if args.without_external else [])),
         ('boot', ['boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('mmu_boot', ['mmu_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
+        ('context_boot', ['context_boot/tests.py'] + (['--without-qemu'] if args.without_qemu else ['--qemu', str(qemu)])),
         ('model', ['model/run_models.py'] + (['--python-only'] if args.without_tlc else ['--download-tlc'] if args.download_tlc else [])),
     ]
     if tuple(name for name, _ in commands) != EXPECTED_LAYERS:
@@ -88,7 +89,7 @@ def main():
             (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
             return proc.returncode
     report['status'] = 'passed'
-    report['scope'] = 'Scalar native, closed typed-arena ownership and callable composition, decoded preservation audits, one-CPU cold pre-MMU scalar boot and static Normal-memory MMU boot with ownership import and terminal permission probes, abstract rules and finite lifecycle models; no general allocator/linker, dynamic mapping, native SMP, physical hardware test or soundness theorem.'
+    report['scope'] = 'Scalar native, closed typed-arena ownership and callable composition, decoded preservation audits, one-CPU cold pre-MMU and static Normal-memory boot, ownership import, terminal permission probes and one-shot synchronous EL1t/EL1h continuation, abstract rules and finite lifecycle models; no general allocator/linker, dynamic mapping, native SMP, physical hardware test or soundness theorem.'
     (results/'all_runs.json').write_text(json.dumps(report, indent=2)+'\n')
     return 0
 

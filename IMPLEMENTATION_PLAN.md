@@ -113,6 +113,28 @@ from R5 and rejects missing execution evidence in either. The
 [R6 report](reports/R6_EXECUTION_REPORT.md) records complete integration results
 and the trace-driven memory observer's boundary.
 
+## R7 — one-shot kernel continuation
+
+R7 starts the next stage with one masked EL1t task, one synchronous SVC and a
+separate resident EL1h exception stack. The adapter saves all enabled task state,
+publishes one initialized task record, validates its generation and token,
+consumes it and restores through ERET. The task's live frame, all GPRs, flags
+and thread-ID registers survive deliberate handler clobbering. Stale tokens,
+duplicate use and bad SP/PC/PSTATE/floor fields are named terminal probes.
+
+The checker derives save/copy/consume/restore field identities from decoded
+native instructions. The QEMU observer checks all actual register transitions
+and completed memory operations against an independent source outcome. The
+[R7 report](reports/R7_EXECUTION_REPORT.md) records the focused and full gates.
+This establishes a kernel-context boundary only; the user trap frame and its
+coexistence with an interrupted syscall continuation are not yet implemented.
+
+The completed gate passed17 tests,112 static configurations,348 image/record
+mutations,434 exact-type regressions and39 actual QEMU boots. The full isolated
+run passed all seventeen repository layers without skips. Six record mutations
+also reject in the decoded derivation independently of the fixed recipe, and
+seven corrupted/truncated trace controls demonstrate observer sensitivity.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -125,16 +147,18 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 3 — complete | One checked scalar caller around the native-owner import | R4 final-prefix verification, predeclared stack/interface binding, 1,316 native differential cases and full integration | Keep the call recipe and owner representation closed; retain full-image checking |
 | 4 — complete | First independently checked single-CPU freestanding scalar artifact | R5 exact-image checking, actual stack/floor/control/return traces, 30 pinned-QEMU boots and full CI | Maintain the cold pre-MMU profile as a regression gate |
 | 5 — complete | Checked single-CPU MMU enablement, static Normal-memory permissions and R4 ownership import | R6 final-image/table/arena checking, 42 actual QEMU executions, six fault kinds and full integration | Keep the fixed static mapping profile as a regression gate |
-| 6 — next | Refine entry and resumable context transfer, beginning with one CPU and distinct saved user/kernel records | Instruction-level adapter validation, exact register/stack/continuation restoration, then model-bound one-/four-CPU tests before native SMP revocation | Keep the first demonstrator single-CPU; do not infer SMP safety from an abstract model |
+| 6a — complete | One masked single-CPU kernel continuation with exact save/restore | R7 decoded record flow, actual SVC/ERET, stale/duplicate and return-state rejection, full CI | Retain the closed one-shot continuation as a regression gate |
+| 6b — next | Add EL0 entry/return and distinct user/kernel records, then controlled preemption | Exact mode/stack validation, user-state isolation, a suspended syscall retaining both records, then model-bound one-/four-CPU tests before native SMP revocation | Keep the demonstrator single-CPU and synchronous until both record lifetimes close |
 | 7 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 6 must preserve R6's explicit initial-state and mapping premises. The next
-small gate should establish an exact save/restore adapter and single-consumer
-continuation before adding preemption, migration or dynamic root retirement.
-User and kernel records, entry origin, SP selection, x28, permitted SPSR/ELR
-values and live resource retention must be checked together. The existing
-lifecycle model can guide its state machine but cannot substitute for an
-instruction-level refinement or actual execution.
+Step 6b must preserve R6's initial-state/mapping premises and R7's checked
+continuation consumption. EL0 entry introduces different saved-state trust:
+user x28 is untrusted, user SP_EL0 must survive kernel execution, and return
+must validate privilege/mode as well as PC and stack authority. A pending user
+frame must coexist with a separately owned suspended kernel continuation before
+syscalls become preemptible. The existing lifecycle model can guide these
+transitions but cannot substitute for instruction-level refinement and actual
+execution. Migration and dynamic root retirement follow those smaller gates.
 
 General closures, arbitrary owner containers, concurrent DMA, hostile device
 confinement, reusable certificates and optimizing IR remain outside that step.
