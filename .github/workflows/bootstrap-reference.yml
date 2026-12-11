@@ -17,7 +17,9 @@ jobs:
         shell: bash
         run: |
           curl --fail --location --retry 3 'https://github.com/llvm/llvm-project/releases/download/llvmorg-18.1.8/clang%2Bllvm-18.1.8-x86_64-linux-gnu-ubuntu-18.04.tar.xz' -o llvm.tar.xz
-          sha256sum llvm.tar.xz
+          printf '54ec30358afcc9fb8aa74307db3046f5187f9fb89fb37064cdde906e062ebf36  llvm.tar.xz\n' | sha256sum --check
+          curl --fail --location --retry 3 'https://deb.debian.org/debian/pool/main/n/ncurses/libtinfo5_6.4-4_amd64.deb' -o libtinfo5.deb
+          printf 'dd347f794e651039e7b4c391f86c674fed7f415b3dca6b0937beb0d470f09c1a  libtinfo5.deb\n' | sha256sum --check
       - name: Extract minimal header-free C comparator toolchain
         shell: bash
         run: |
@@ -32,7 +34,7 @@ jobs:
                   if len(parts)<3 or '..' in parts or parts[0]=='/':continue
                   rel=PurePosixPath(*parts[1:])
                   name=rel.name
-                  keep=(str(rel) in ('bin/clang','bin/clang-18') or (str(rel).startswith('lib/') and (name.startswith('libLLVM') or name.startswith('libclang-cpp')) and '.so' in name))
+                  keep=str(rel) in ('bin/clang','bin/clang-18')
                   if not keep:continue
                   out=dest/str(rel);out.parent.mkdir(parents=True,exist_ok=True)
                   if member.isfile():
@@ -48,6 +50,11 @@ jobs:
               resolved=out.parent/target
               assert resolved.is_file(),(rel,target)
               out.symlink_to(target)
+          subprocess.run(['dpkg-deb','--extract','libtinfo5.deb','libtinfo-unpacked'],check=True)
+          (dest/'lib').mkdir(exist_ok=True)
+          shutil.copyfile('libtinfo-unpacked/lib/x86_64-linux-gnu/libtinfo.so.5.9',dest/'lib/libtinfo.so.5.9')
+          (dest/'lib/libtinfo.so.5').symlink_to('libtinfo.so.5.9')
+          shutil.copyfile('libtinfo-unpacked/usr/share/doc/libtinfo5/copyright',dest/'libtinfo5-copyright.txt')
           binary=dest/'bin/clang-18'
           if not binary.exists():binary=dest/'bin/clang'
           env=dict(os.environ,LD_LIBRARY_PATH=str((dest/'lib').resolve()))
@@ -63,7 +70,7 @@ jobs:
           files={}
           for p in sorted(dest.rglob('*')):
               if p.is_file():files[str(p.relative_to(dest))]={'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'symlink':os.readlink(p) if p.is_symlink() else None}
-          record={'format':'veyra-reference-clang-bootstrap-1','origin':'official LLVM llvmorg-18.1.8 release asset over HTTPS; initial digest observed before R13 protocol freeze','archive_sha256':hashlib.file_digest(Path('llvm.tar.xz').open('rb'),'sha256').hexdigest(),'version':version.stdout,'command':command,'files':files}
+          record={'format':'veyra-reference-clang-bootstrap-1','origin':'official LLVM llvmorg-18.1.8 release asset over HTTPS; initial digest observed before R13 protocol freeze','archive_sha256':hashlib.file_digest(Path('llvm.tar.xz').open('rb'),'sha256').hexdigest(),'libtinfo_package_url':'https://deb.debian.org/debian/pool/main/n/ncurses/libtinfo5_6.4-4_amd64.deb','libtinfo_package_sha256':'dd347f794e651039e7b4c391f86c674fed7f415b3dca6b0937beb0d470f09c1a','version':version.stdout,'command':command,'files':files}
           (dest/'bootstrap.json').write_text(json.dumps(record,indent=2)+'\n')
           print(json.dumps(record,indent=2))
           PYCODE
