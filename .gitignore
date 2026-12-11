@@ -9,3 +9,5 @@ __pycache__/
 /mmu_boot/results/
 /context_boot/results/
 /user_boot/results/
+
+/irq_boot/results/

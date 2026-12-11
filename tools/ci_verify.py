@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "model/results")
+RESULT_DIRS = ("results", "native_owner/results", "call_module/results", "boot/results", "mmu_boot/results", "context_boot/results", "user_boot/results", "irq_boot/results", "model/results")
 REVIEW_SUFFIXES = (".json", ".raw.json", ".supplement.json", ".stderr.txt")
 REVIEW_OUTPUTS = tuple("review/gemini_fixed_suite" + suffix for suffix in REVIEW_SUFFIXES)
 EXCLUDED_PATHS = set(RESULT_DIRS) | {
@@ -200,7 +200,7 @@ def validate_summary(snapshot, expected):
                     or relative != expected_log
                     or not (snapshot / relative).is_file()):
                 errors.append(f"layer {name} has no fresh runner log")
-        for name in ('boot', 'mmu_boot', 'context_boot', 'user_boot'):
+        for name in ('boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot'):
             if name not in expected:
                 continue
             boot = json.loads((snapshot / name / 'results/summary.json').read_text(encoding='utf-8'))

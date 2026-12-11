@@ -4,12 +4,22 @@ VEYRA explores one forward source traversal, direct AArch64 emission and
 independent checking of the final image. The implemented language is deliberately
 small: scalar experiments, a closed native ownership family with typed views,
 spills and cleanup, a checked caller importing that ownership code, and a
-single-CPU cold boot, static MMU setup and separate user/kernel context
-restoration for pinned QEMU.
+single-CPU cold boot, static MMU setup, separate user/kernel context
+restoration and one controlled timer interrupt for pinned QEMU.
 It is not yet a general compiler, linker or operating system.
 
 The current implementation plan is in [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
-The current [R8 milestone](reports/R8_EXECUTION_REPORT.md) adds an actual EL0
+The current [R9 milestone](reports/R9_EXECUTION_REPORT.md) adds one actual
+physical timer IRQ while an EL1t syscall retains its pending user record.
+Two exact Device-nGnRnE pages expose only the GIC distributor and CPU interface.
+The handler saves registers before acknowledgement, records the actual IRQ ID,
+disables the timer before completing the interrupt, and validates/consumes the
+kernel continuation before restoring it. The user record remains separate and
+is consumed only at user return. The admitted interrupt boundary is deliberately
+fixed; this is not arbitrary preemption or a scheduler. GitHub Actions requires
+all nineteen layers, including the earlier synchronous and permission gates.
+
+The [R8 milestone](reports/R8_EXECUTION_REPORT.md) adds an actual EL0
 round trip with separate user and kernel records. The user trap frame stays
 pending while an EL1t syscall saves and resumes its own continuation. Each
 return consumes its own generation/token before restoring all general
@@ -17,8 +27,7 @@ registers, stack, flags and thread-ID state. User x28 remains untrusted data;
 the kernel installs its own floor. Three actual EL0 fault probes check that
 kernel records cannot be read, user code cannot be written, and the user stack
 cannot execute. This is still synchronous and single-CPU, with no scheduler,
-timer preemption, migration or dynamic mapping. GitHub Actions requires all
-eighteen layers.
+timer preemption, migration or dynamic mapping within that earlier profile.
 
 The [R7 milestone](reports/R7_EXECUTION_REPORT.md) adds a deliberately
 synchronous EL1t-to-EL1h context save and checked ERET return. It preserves all
@@ -42,6 +51,7 @@ caller/callee composition and its 1,316 composed native executions.
 The [R3 report](reports/R3_EXECUTION_REPORT.md) records the preceding 86,208-case
 body correspondence gate; [R2](reports/R2_EXECUTION_REPORT.md) records cleanup
 preservation and continuous verification. Read
+[irq_boot/CONTRACT.md](irq_boot/CONTRACT.md) for the timer/IRQ boundary,
 [user_boot/CONTRACT.md](user_boot/CONTRACT.md) for the dual-context and EL0
 permission boundary, [context_boot/CONTRACT.md](context_boot/CONTRACT.md) for continuation ownership
 and exact save/restore, [mmu_boot/CONTRACT.md](mmu_boot/CONTRACT.md) for static translation and
@@ -100,7 +110,7 @@ checks that tests did not alter inputs or the QEMU executable. A supplied build
 record must bind the current setup recipe, pinned source and actual executable;
 the record is retained as observed provenance, not a signed build attestation.
 Optional `--deps` and `--tlc-jar` arguments reuse an installed package target and
-the hash-pinned JAR. The eighteen-layer runner can also be called directly as
+the hash-pinned JAR. The nineteen-layer runner can also be called directly as
 `run_all.py --download-tlc --qemu /path/to/qemu-system-aarch64`, but it writes
 results in place and changes historical result files in a checkout.
 `--without-external`, `--without-tlc` and `--without-qemu` explicitly omit the
@@ -129,6 +139,7 @@ python boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python mmu_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python context_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python user_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
+python irq_boot/tests.py --qemu ../veyra-qemu/build/qemu-system-aarch64
 python review/run_gemini_cases.py --target-root . --mode fixed --output review/review_rerun.json
 ```
 
@@ -145,6 +156,13 @@ against modified source or regenerated reports.
 
 ## Implemented boundaries
 
+- The R9 IRQ image binds `ExpectedIRQ` before execution. Its decoded record
+  walker derives the acknowledged IRQ identity and timer-disable-before-EOI
+  ordering from actual instructions. The trace observer checks the asynchronous
+  edge after the unmask instruction, preserves inherited ESR, observes the
+  actual IAR read, and reconstructs both records from completed memory effects.
+  Corrupted record probes reject after source disable/deactivation. The exact
+  interrupt boundary and disabled-timer readback are pinned emulator premises.
 - The R8 dual-context image binds `ExpectedUser` before execution. Its checker
   keeps separate opaque user/kernel field origins and field-version-specific
   guards, and verifies that kernel capture/resume preserves the pending user
@@ -211,6 +229,25 @@ against modified source or regenerated reports.
   length, and distinguishes live counters from declared-zero architecture fields.
 
 ## Closed scope
+
+The current R9 source retains two fixed three-operation bodies. The kernel's
+`timer_irq` operation configures an expired physical timer while IRQs are masked,
+restores its flags and scratch register, then unmasks IRQ at the one admitted
+boundary. A real GICv2 IRQ enters the resident exception stack. The handler
+acknowledges INTID30, retires the source, and preserves both the interrupted
+kernel record and the still-pending user record through their separate returns.
+
+```sh
+python -m irq_boot.demo --out .ci-artifacts/irq-demo
+```
+
+Its external interface is `ExpectedIRQ(seed, nzcv, generation, stack_extent,
+probe)`. The image is 53,248 bytes, with six segments, five table pages,
+5,120 decoded instructions and 96 typed branch fixups. It uses no source-body
+replay, optimizing IR, production assembler or linker. Caches remain disabled;
+QEMU instruction traces provide functional evidence, not hardware timing.
+
+### Retained R8 regression
 
 The R8 source has two fixed bodies, each with three operations. A separate
 read-only EL0 code page and writable/non-executable EL0 stack run under the

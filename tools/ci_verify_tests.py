@@ -41,6 +41,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.write("mmu_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("context_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("user_boot/results/summary.json", '{"status":"passed","old":true}\n')
+        self.write("irq_boot/results/summary.json", '{"status":"passed","old":true}\n')
         self.write("model/results/summary.json", '{"old":true}\n')
         for kind in ("baseline", "fixed"):
             for suffix in ci_verify.REVIEW_SUFFIXES:
@@ -78,6 +79,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((snapshot / "mmu_boot/results").exists())
         self.assertFalse((snapshot / "context_boot/results").exists())
         self.assertFalse((snapshot / "user_boot/results").exists())
+        self.assertFalse((snapshot / "irq_boot/results").exists())
         self.assertFalse((snapshot / "model/results").exists())
         self.assertFalse((snapshot / "review/gemini_fixed_suite.json").exists())
         self.assertFalse((snapshot / "review/gemini_baseline_suite.json").exists())
@@ -98,6 +100,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         ci_verify.write_json(snapshot / "mmu_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "context_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "user_boot/results/summary.json", {"fresh": True})
+        ci_verify.write_json(snapshot / "irq_boot/results/summary.json", {"fresh": True})
         ci_verify.write_json(snapshot / "model/results/summary.json", {"fresh": True})
         for name in ci_verify.REVIEW_OUTPUTS:
             (snapshot / name).write_text("fresh reviewer output\n", encoding="utf-8")
@@ -153,6 +156,7 @@ class EvidenceIsolationTests(unittest.TestCase):
         self.assertFalse((artifacts / "mmu_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "context_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "user_boot/results/summary.json").exists())
+        self.assertFalse((artifacts / "irq_boot/results/summary.json").exists())
         self.assertFalse((artifacts / "review/gemini_fixed_suite.json").exists())
         self.assertEqual((artifacts / "results/first_runner.log").read_text(), "fresh failure\n")
 
@@ -325,13 +329,13 @@ class EvidenceIsolationTests(unittest.TestCase):
                 self.assertIn('boot layer lacks a positive matching set of passed QEMU cases',report['errors'])
 
     def test_all_boot_layers_require_their_own_execution_evidence(self):
-        self.write('run_all.py',"EXPECTED_LAYERS = ('first', 'second', 'boot', 'mmu_boot', 'context_boot', 'user_boot')\n")
-        for empty_layer in (None,'boot','mmu_boot','context_boot','user_boot'):
+        self.write('run_all.py',"EXPECTED_LAYERS = ('first', 'second', 'boot', 'mmu_boot', 'context_boot', 'user_boot', 'irq_boot')\n")
+        for empty_layer in (None,'boot','mmu_boot','context_boot','user_boot','irq_boot'):
             with self.subTest(empty_layer=empty_layer):
                 def boot_runs(snapshot,command,logfile):
                     self.fresh_success(snapshot,command,logfile)
                     report = self.success_summary()
-                    for name in ('boot','mmu_boot','context_boot','user_boot'):
+                    for name in ('boot','mmu_boot','context_boot','user_boot','irq_boot'):
                         report['layers'].append({'name':name,'exit':0,'log':f'results/{name}_runner.log'})
                         (snapshot / f'results/{name}_runner.log').write_text('fresh boot evidence\n')
                         cases = [] if name == empty_layer else [{'execution':{'passed':True}}]

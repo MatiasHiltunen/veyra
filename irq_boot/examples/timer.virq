@@ -1,0 +1,17 @@
+veyra-irq-boot 1
+platform a53-qemu-9.2-irq
+seed 0x123456789abcdef0
+nzcv 10
+generation 7
+stack_extent 15872
+probe none
+fn user
+frame
+syscall
+return
+end
+fn kernel
+frame
+timer_irq
+return
+end

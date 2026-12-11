@@ -163,6 +163,39 @@ This remains a closed single-CPU synchronous experiment. It does not turn the
 fixture into a general user ABI or implement timer preemption, two-task
 scheduling, migration, root retirement or native SMP.
 
+## R9 — controlled physical timer IRQ
+
+R9 replaces the kernel's synchronous suspension with one real physical timer
+IRQ under a separate closed profile. The user syscall record remains pending
+while the interrupt saves and resumes the kernel continuation. Only the GICv2
+distributor and CPU-interface pages are added as privileged, non-executable
+Device-nGnRnE mappings. The adapter saves every interrupted GPR before reading
+IAR, derives the IRQ ID from that actual read, disables the level source before
+EOIR, and consumes the kernel token before ERET. IRQ entry does not fabricate a
+fresh ESR; the user record retains its distinct synchronous syndrome.
+
+The shared [R9 contract](irq_boot/CONTRACT.md) pins the controller/timer recipe,
+unmask boundary, device access widths, six-segment image and exact record rules.
+Its separately implemented checker, source evaluator and QEMU observer retain
+full-image admission and an independently pinned interface. Actual decoded
+record-flow mutations exercise the new disable/acknowledge/completion ordering
+without relying solely on the exact template matcher. The
+[R9 execution report](reports/R9_EXECUTION_REPORT.md) records the completed gate.
+
+The focused gate passes19 tests,176 source configurations,663 rejected image
+mutations,971 exact-type regressions and41 actual QEMU executions. Twenty-six
+record-flow mutations reject independently of recipe matching, and24 corrupted
+or truncated traces reject. The full isolated run passes all nineteen layers;
+all79 current Python input hashes match the executed snapshot and all2,484
+generated evidence files pass inventory verification. The five boot layers
+complete201 actual QEMU cases in that full run.
+
+The first source enables an already-expired timer while masked, restores flags
+changed by the status check, then unmasks at a fixed instruction. Its immediate
+IRQ boundary and disabled CNTP_CTL readback are emulator-profile premises;
+they establish neither general interrupt latency nor physical hardware behavior.
+Two-task scheduling and arbitrary owner suspension remain separate work.
+
 ## Subsequent milestones
 
 These are ordered gates, not concurrent promises of a full OS implementation.
@@ -177,16 +210,17 @@ Each should land as a reviewable commit with its own acceptance evidence.
 | 5 — complete | Checked single-CPU MMU enablement, static Normal-memory permissions and R4 ownership import | R6 final-image/table/arena checking, 42 actual QEMU executions, six fault kinds and full integration | Keep the fixed static mapping profile as a regression gate |
 | 6a — complete | One masked single-CPU kernel continuation with exact save/restore | R7 decoded record flow, actual SVC/ERET, stale/duplicate and return-state rejection, full CI | Retain the closed one-shot continuation as a regression gate |
 | 6b — complete | EL0 entry/return and distinct user/kernel records | R8 exact privilege/stack validation, retained UserTrapFrame through KernelContFrame suspension, actual EL0 permission faults and full CI | Maintain the synchronous dual-record gate |
-| 6c — next | One controlled timer-IRQ preemption, then two-task scheduling on one CPU | Exact IRQ entry/return and full state restoration at admitted instruction boundaries; unique run-token consumption and preserved pending user records; model-bound tests before migration | Keep one CPU and reject unmodeled contexts until IRQ and scheduling transitions close |
+| 6c — complete | One controlled physical timer IRQ on one CPU | R9 actual GIC/timer entry, decoded acknowledgement/source-disable/EOI and dual-record restoration, mutation controls and full CI | Maintain the fixed interrupt boundary and emulator premises as a regression gate |
+| 6d — next | Two-task dispatch on one CPU | Unique dispatch-token ownership, separate stacks and pending user/kernel records; bounded model plus actual checked handoff/resume | Keep dispatch closed and single-CPU until ownership and record transitions close |
 | 7 | Evaluate the frozen compiler/runtime cost hypotheses | Paired build, verification, size, memory and runtime measurements under matched contracts | Improve local recipes or narrow workloads while preserving the compilation constraint |
 
-Step 6c must preserve the initial-state/mapping premises and both R8 record
-lifetimes. Start with one explicitly configured timer/interrupt-controller
-recipe and a bounded interruptible context; establish save-before-clobber,
-stack reserve and return-mode rules on actual interrupt entries. Two-task
-scheduling then needs unique dispatch ownership and explicit pending-record
-handling. The existing lifecycle model can guide these transitions but cannot
-substitute for instruction-level refinement and actual execution. Migration,
+Step 6d must preserve both R8 record lifetimes and R9's source-disable/EOI
+ordering while transferring dispatch authority between two tasks. Give each
+task its own stack and records; establish which token is runnable, selected,
+consumed or suspended before adding a second context. Model the bounded handoff
+and resume transitions, then verify the actual emitted save/restore and dispatch
+instructions. The existing lifecycle model can guide these transitions but
+cannot substitute for that refinement and actual execution. Migration,
 four-CPU rendezvous and dynamic root retirement follow those smaller gates.
 
 General closures, arbitrary owner containers, concurrent DMA, hostile device
